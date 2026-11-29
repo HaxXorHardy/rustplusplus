@@ -1008,7 +1008,7 @@
     "deathMapTitle": "Ölüm haritası: {count} ölüm(ler)",
     "deathMapMost": "En çok ölüm",
     "wipeChecklistTitle": "{server}'da silme haritası: kontrol listesi",
-    "wipeChecklistPair": "Akıllı cihazları oyunda yeniden eşleştirin (eski haritanın {switches} anahtarı/anahtarları, {alarms} alarmı/alarmları, {monitors} depolama monitörü/monitörleri).",
+    "wipeChecklistPair": "Yeni akıllı cihazları oyunda yerleştirin ve eşleştirin. Eski haritada {switches} anahtar, {alarms} alarm, {monitors} depolama monitörü vardı.",
     "wipeChecklistGroups": "{groups} anahtar grubunu/gruplarını kontrol edin: yeni anahtarları ekleyin, eskilerini kaldırın.",
     "wipeChecklistAlerts": "Yeni cihazların depolama uyarılarını ve alarm tetikleyicilerini ayarlayın.",
     "wipeChecklistCleared": "Bot tarafından yapılan işlem: ölüm haritası, zamanlayıcılar ve eski haritanın raid durumu silindi.",

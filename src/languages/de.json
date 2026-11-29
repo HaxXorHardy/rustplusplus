@@ -1008,7 +1008,7 @@
     "deathMapTitle": "Todeskarte: {count} Tod/Tode",
     "deathMapMost": "Die meisten Tode",
     "wipeChecklistTitle": "Map-Wipe auf {server}: Checkliste",
-    "wipeChecklistPair": "Smart-Geräte im Spiel neu paaren ({switches} Schalter, {alarms} Alarm(e), {monitors} Storage Monitor(e) der alten Karte).",
+    "wipeChecklistPair": "Neue Smart-Geräte im Spiel platzieren und paaren. Die alte Karte hatte {switches} Schalter, {alarms} Alarm(e), {monitors} Storage Monitor(e).",
     "wipeChecklistGroups": "Die {groups} Schaltergruppe(n) prüfen: neue Schalter hinzufügen, alte entfernen.",
     "wipeChecklistAlerts": "Lager-Alarme und Alarm-Auslöser der neuen Geräte einstellen.",
     "wipeChecklistCleared": "Vom Bot erledigt: Todeskarte, Schalter-Timer und Raid-Zustand der alten Karte wurden gelöscht.",

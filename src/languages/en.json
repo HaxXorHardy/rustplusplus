@@ -1008,7 +1008,7 @@
     "deathMapTitle": "Death map: {count} death(s)",
     "deathMapMost": "Most deaths",
     "wipeChecklistTitle": "Map wipe on {server}: checklist",
-    "wipeChecklistPair": "Pair the smart devices again in game ({switches} switch(es), {alarms} alarm(s), {monitors} storage monitor(s) of the old map).",
+    "wipeChecklistPair": "Place and pair the new smart devices in game. The old map had {switches} switch(es), {alarms} alarm(s), {monitors} storage monitor(s).",
     "wipeChecklistGroups": "Check the {groups} switch group(s): add the new switches, remove the old ones.",
     "wipeChecklistAlerts": "Set the storage alerts and the alarm triggers of the new devices.",
     "wipeChecklistCleared": "Done by the bot: death map, switch timers and raid state of the old map were cleared.",

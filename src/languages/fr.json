@@ -1008,7 +1008,7 @@
     "deathMapTitle": "Carte des morts : {count} mort(s)",
     "deathMapMost": "Le plus grand nombre de morts",
     "wipeChecklistTitle": "Effacement de la carte sur {server} : liste de contrôle",
-    "wipeChecklistPair": "Appairez à nouveau les appareils connectés dans le jeu (commutateur(s) {switches}, alarme(s) {alarms}, moniteur(s) de stockage {monitors} de l'ancienne carte).",
+    "wipeChecklistPair": "Placez et appairez les nouveaux appareils connectés dans le jeu. L'ancienne carte comptait {switches} commutateur(s), {alarms} alarme(s), {monitors} moniteur(s) de stockage.",
     "wipeChecklistGroups": "Vérifiez le(s) groupe(s) de commutateurs {groups} : ajoutez les nouveaux commutateurs, supprimez les anciens.",
     "wipeChecklistAlerts": "Configurez les alertes de stockage et les seuils de déclenchement des alarmes pour les nouveaux périphériques.",
     "wipeChecklistCleared": "Opération effectuée par le bot : la carte des morts, les minuteurs de commutation et l'état de raid de l'ancienne carte ont été effacés.",

@@ -1008,7 +1008,7 @@
     "deathMapTitle": "Mapa de mortes: {count} morte(s)",
     "deathMapMost": "Maior número de mortes",
     "wipeChecklistTitle": "Limpar mapa em {server}: lista de verificação",
-    "wipeChecklistPair": "Emparelhe novamente os dispositivos inteligentes no jogo ({switches} interruptor(es), {alarms} alarme(s), {monitors} monitor(es) de armazenamento do mapa antigo).",
+    "wipeChecklistPair": "Coloque e emparelhe os novos dispositivos inteligentes no jogo. O mapa antigo tinha {switches} interruptor(es), {alarms} alarme(s), {monitors} monitor(es) de armazenamento.",
     "wipeChecklistGroups": "Verifique o(s) grupo(s) de opções {groups}: adicione as novas opções e remova as antigas.",
     "wipeChecklistAlerts": "Defina os alertas de armazenamento e os critérios de ativação dos alarmes dos novos dispositivos.",
     "wipeChecklistCleared": "Feito pelo bot: o mapa de morte, os temporizadores de mudança e o estado de raid do mapa antigo foram apagados.",

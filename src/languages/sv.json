@@ -1008,7 +1008,7 @@
     "deathMapTitle": "Dödskarta: {count} dödsfall",
     "deathMapMost": "Flest dödsfall",
     "wipeChecklistTitle": "Rensa karta på {server}: checklista",
-    "wipeChecklistPair": "Koppla ihop de smarta enheterna igen i spelet ({switches} strömbrytare, {alarms} larm, {monitors} lagringsmonitorer från den gamla kartan).",
+    "wipeChecklistPair": "Placera ut och koppla ihop de nya smarta enheterna i spelet. Den gamla kartan hade {switches} strömbrytare, {alarms} larm, {monitors} lagringsmonitorer.",
     "wipeChecklistGroups": "Kontrollera {groups}-switchgruppen/-grupperna: lägg till de nya switcharna, ta bort de gamla.",
     "wipeChecklistAlerts": "Ställ in lagringsvarningar och larmtriggers för de nya enheterna.",
     "wipeChecklistCleared": "Utfört av boten: dödskartan, växlingstiderna och raidstatusen för den gamla kartan har rensats.",

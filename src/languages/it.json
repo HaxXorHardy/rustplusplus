@@ -1008,7 +1008,7 @@
     "deathMapTitle": "Mappa delle morti: {count} morte(i)",
     "deathMapMost": "Maggior numero di morti",
     "wipeChecklistTitle": "Cancellazione mappa su {server}: lista di controllo",
-    "wipeChecklistPair": "Accoppiare nuovamente i dispositivi intelligenti nel gioco ({switches} interruttori, {alarms} allarmi, {monitors} monitor di stoccaggio della vecchia mappa).",
+    "wipeChecklistPair": "Posiziona e accoppia i nuovi dispositivi intelligenti nel gioco. La vecchia mappa aveva {switches} interruttori, {alarms} allarmi, {monitors} monitor di stoccaggio.",
     "wipeChecklistGroups": "Controlla i gruppi di switch {groups}: aggiungi i nuovi switch, rimuovi quelli vecchi.",
     "wipeChecklistAlerts": "Imposta gli avvisi di archiviazione e le condizioni di attivazione degli allarmi dei nuovi dispositivi.",
     "wipeChecklistCleared": "Operazioni eseguite dal bot: mappa della morte, timer di commutazione e stato del raid della vecchia mappa sono stati azzerati.",

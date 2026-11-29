@@ -1008,7 +1008,7 @@
     "deathMapTitle": "Mapa śmierci: {count} zgon(ów)",
     "deathMapMost": "Najwięcej zgonów",
     "wipeChecklistTitle": "Wyczyść mapę na {server}: lista kontrolna",
-    "wipeChecklistPair": "Ponownie sparuj urządzenia inteligentne w grze (przełączniki {switches}, alarmy {alarms}, monitory pamięci masowej {monitors} ze starej mapy).",
+    "wipeChecklistPair": "Postaw i sparuj nowe urządzenia inteligentne w grze. Stara mapa miała przełączniki {switches}, alarmy {alarms}, monitory pamięci masowej {monitors}.",
     "wipeChecklistGroups": "Sprawdź grupę (grupy) przełączników {groups}: dodaj nowe przełączniki, usuń stare.",
     "wipeChecklistAlerts": "Skonfiguruj alerty dotyczące pamięci masowej oraz warunki uruchamiania alarmów dla nowych urządzeń.",
     "wipeChecklistCleared": "Wykonane przez bota: mapa śmierci, liczniki przełączników oraz stan rajdu na starej mapie zostały wyczyszczone.",

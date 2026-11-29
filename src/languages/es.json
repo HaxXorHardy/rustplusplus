@@ -1008,7 +1008,7 @@
     "deathMapTitle": "Mapa de muertes: {count} muerte(s)",
     "deathMapMost": "La mayoría de las muertes",
     "wipeChecklistTitle": "Borrado del mapa en {server}: lista de comprobación",
-    "wipeChecklistPair": "Vuelve a emparejar los dispositivos inteligentes en el juego ({switches} interruptor(es), {alarms} alarma(s), {monitors} monitor(es) de almacenamiento del mapa anterior).",
+    "wipeChecklistPair": "Coloca y empareja los nuevos dispositivos inteligentes en el juego. El mapa anterior tenía {switches} interruptor(es), {alarms} alarma(s), {monitors} monitor(es) de almacenamiento.",
     "wipeChecklistGroups": "Comprueba los grupos de opciones {groups}: añade las nuevas opciones y elimina las antiguas.",
     "wipeChecklistAlerts": "Configura las alertas de almacenamiento y los umbrales de activación de las alarmas de los nuevos dispositivos.",
     "wipeChecklistCleared": "Realizado por el bot: se han borrado el mapa de muerte, los temporizadores de cambio y el estado de incursión del mapa antiguo.",

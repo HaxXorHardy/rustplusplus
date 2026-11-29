@@ -1008,7 +1008,7 @@
     "deathMapTitle": "사망 지도: {count} 사망(들)",
     "deathMapMost": "가장 많은 사망자 수",
     "wipeChecklistTitle": "{server}에서 맵 초기화: 체크리스트",
-    "wipeChecklistPair": "게임 내에서 스마트 기기를 다시 페어링하세요(이전 맵의 {switches} 스위치, {alarms} 알람, {monitors} 저장소 모니터).",
+    "wipeChecklistPair": "게임에서 새 스마트 기기를 설치하고 페어링하세요. 이전 맵에는 {switches} 스위치, {alarms} 알람, {monitors} 저장소 모니터가 있었습니다.",
     "wipeChecklistGroups": "{groups} 스위치 그룹을 확인하십시오: 새로운 스위치를 추가하고, 기존 스위치를 제거하십시오.",
     "wipeChecklistAlerts": "새 장치의 스토리지 알림 및 알람 트리거를 설정합니다.",
     "wipeChecklistCleared": "봇이 수행한 작업: 죽음의 지도, 기존 지도의 타이머 및 레이드 상태가 초기화되었습니다.",

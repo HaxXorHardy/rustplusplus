@@ -1008,7 +1008,7 @@
     "deathMapTitle": "Mapa úmrtí: {count} úmrtí",
     "deathMapMost": "Nejvíce úmrtí",
     "wipeChecklistTitle": "Vymazání mapy na {server}: kontrolní seznam",
-    "wipeChecklistPair": "Znovu spárujte chytrá zařízení ve hře ({switches} spínač(e), {alarms} budík(y), {monitors} monitor(y) úložiště ze staré mapy).",
+    "wipeChecklistPair": "Umístěte a znovu spárujte nová chytrá zařízení ve hře. Stará mapa měla {switches} spínač(e), {alarms} budík(y), {monitors} monitor(y) úložiště.",
     "wipeChecklistGroups": "Zkontrolujte skupinu (skupiny) přepínačů {groups}: přidejte nové přepínače, odstraňte staré.",
     "wipeChecklistAlerts": "Nastavte upozornění na úložiště a spouštěče alarmů u nových zařízení.",
     "wipeChecklistCleared": "Provedeno botem: mapa smrti, časovače přepínání a stav raidu na staré mapě byly vymazány.",
