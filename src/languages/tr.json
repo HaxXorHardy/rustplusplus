@@ -651,6 +651,8 @@
     "playerJustDisconnected": "{name} oyundan çıktı.",
     "playerJustDisconnectedFrom": "{name} oyundan çıktı - {server}.",
     "playerJustDisconnectedTracker": "{name} izleyicisi'nin {tracker} ile olan bağlantısı az önce kesildi.",
+    "playerChangedNameGlobal": "{oldName} adını {newName} olarak değiştirdi.",
+    "playerChangedNameTracker": "{tracker} takipçisindeki {oldName} adını {newName} olarak değiştirdi.",
     "playerJustReturned": "{name} şimdi döndü - ({time}).",
     "playerJustWentAfk": "{name} AFK oldu.",
     "playerLeftTheTeam": "{name} takımdan ayrıldı.",

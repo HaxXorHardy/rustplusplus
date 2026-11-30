@@ -651,6 +651,8 @@
     "playerJustDisconnected": "{name} kopplade precis från.",
     "playerJustDisconnectedFrom": "{name} kopplade precis från servern {server}.",
     "playerJustDisconnectedTracker": "{name} kopplade just ned från spåraren {tracker}.",
+    "playerChangedNameGlobal": "{oldName} bytte namn till {newName}.",
+    "playerChangedNameTracker": "{oldName} från spåraren {tracker} bytte namn till {newName}.",
     "playerJustReturned": "{name} kom precis tillbaka ({time}).",
     "playerJustWentAfk": "{name} gick precis AFK.",
     "playerLeftTheTeam": "{name} lämnade laget.",

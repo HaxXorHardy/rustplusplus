@@ -651,6 +651,8 @@
     "playerJustDisconnected": "{name}의 연결이 끊겼습니다.",
     "playerJustDisconnectedFrom": "{name}이(가) {server}에서 연결이 끊겼습니다.",
     "playerJustDisconnectedTracker": "{tracker} 에 있는 {name} 이 오프라인 상태가 되었습니다.",
+    "playerChangedNameGlobal": "{oldName}님이 이름을 {newName}(으)로 변경했습니다.",
+    "playerChangedNameTracker": "트래커 {tracker}의 {oldName}님이 이름을 {newName}(으)로 변경했습니다.",
     "playerJustReturned": "{name}이(가) 방금 온라인 상태가 되었습니다 ({time}).",
     "playerJustWentAfk": "{name}이(가) 방금 자리비움 상태가 되었습니다.",
     "playerLeftTheTeam": "{name}이(가) 팀을 떠났습니다.",

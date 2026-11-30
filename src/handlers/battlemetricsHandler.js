@@ -24,6 +24,9 @@ const Config = require('../../config');
 const DiscordMessages = require('../discordTools/discordMessages.js');
 const Scrape = require('../util/scrape.js');
 
+/* Renames sent in game per round and server: a burst must not flood the team chat (Discord gets all of them). */
+const GLOBAL_NAME_CHANGES_IN_GAME_MAX = 5;
+
 module.exports = {
     handler: async function (client, firstTime = false) {
         if (!Config.battlemetrics.enabled) return;
@@ -339,6 +342,8 @@ module.exports = {
 
                 await DiscordMessages.sendBattlemetricsEventMessage(guildId, battlemetricsId, title,
                     description, fields);
+
+                module.exports.sendGlobalNameChangesInGame(client, guildId, battlemetricsId, bmInstance);
             }
 
             /* Players that just logged in */
@@ -498,11 +503,68 @@ module.exports = {
             if (report) {
                 await module.exports.trackerNewNameDetected(client, guildId, trackerId, tracker.battlemetricsId,
                     stored, newName);
+
+                /* In game like the logins and logouts of the tracker: its in-game setting, its server only. */
+                const rustplus = client.rustplusInstances ? client.rustplusInstances[guildId] : null;
+                if (rustplus && rustplus.serverId === tracker.serverId && tracker.inGame) {
+                    rustplus.sendInGameMessage(client.intlGet(guildId, 'playerChangedNameTracker', {
+                        oldName: stored,
+                        newName: newName,
+                        tracker: tracker.name
+                    }));
+                }
             }
         }
 
         if (changed !== 0) client.setInstance(guildId, instance);
         return changed;
+    },
+
+    /**
+     *  Sends the renames of the players of a Battlemetrics server in game, when it is the server the bot is
+     *  connected to. Players of a tracker that sends in game get the tracker message instead (not twice). At most
+     *  GLOBAL_NAME_CHANGES_IN_GAME_MAX per round, all of them are in the Discord message.
+     *  @return {number} The number of messages sent.
+     */
+    sendGlobalNameChangesInGame: function (client, guildId, battlemetricsId, bmInstance) {
+        const instance = client.getInstance(guildId);
+        if (!instance || !instance.generalSettings || !instance.generalSettings.battlemetricsGlobalNameChanges) return 0;
+        if (!bmInstance || !Array.isArray(bmInstance.nameChangedPlayers)) return 0;
+
+        const rustplus = client.rustplusInstances ? client.rustplusInstances[guildId] : null;
+        if (!rustplus || !rustplus.isOperational) return 0;
+
+        const server = instance.serverList ? instance.serverList[rustplus.serverId] : null;
+        if (!server || `${server.battlemetricsId}` !== `${battlemetricsId}`) return 0;
+
+        /*
+            Players whose rename the tracker sends in game (syncTrackerPlayerNames): tracker name changes on, the
+            tracker sends in game on this server, and the name comes from Battlemetrics (not from the Steam profile).
+        */
+        const trackedInGame = new Set();
+        if (instance.generalSettings.battlemetricsTrackerNameChanges !== false) {
+            for (const tracker of Object.values(instance.trackers || {})) {
+                if (!tracker.inGame || tracker.serverId !== rustplus.serverId) continue;
+                if (`${tracker.battlemetricsId}` !== `${battlemetricsId}`) continue;
+                for (const player of tracker.players || []) {
+                    const fromSteam = player.steamId !== null && player.steamId !== undefined;
+                    if (player.playerId && !fromSteam) trackedInGame.add(`${player.playerId}`);
+                }
+            }
+        }
+
+        let sent = 0;
+        for (const change of bmInstance.nameChangedPlayers) {
+            if (trackedInGame.has(`${change.id}`)) continue;
+            if (sent === GLOBAL_NAME_CHANGES_IN_GAME_MAX) break;
+
+            rustplus.sendInGameMessage(client.intlGet(guildId, 'playerChangedNameGlobal', {
+                oldName: change.from,
+                newName: change.to
+            }));
+            sent += 1;
+        }
+        return sent;
     },
 
     /**

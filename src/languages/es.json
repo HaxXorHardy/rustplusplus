@@ -651,6 +651,8 @@
     "playerJustDisconnected": "{name} acaba de desconectarse.",
     "playerJustDisconnectedFrom": "{name} acaba de desconectar de {server}.",
     "playerJustDisconnectedTracker": "El jugador {name} del rastreador {tracker} se acaba de desconectar.",
+    "playerChangedNameGlobal": "{oldName} cambió su nombre a {newName}.",
+    "playerChangedNameTracker": "{oldName} del rastreador {tracker} cambió su nombre a {newName}.",
     "playerJustReturned": "{name} acaba de regresar ({time}).",
     "playerJustWentAfk": "{name} acaba de irse AFK.",
     "playerLeftTheTeam": "{name} ha abandonado el grupo.",

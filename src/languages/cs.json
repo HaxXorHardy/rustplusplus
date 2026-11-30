@@ -651,6 +651,8 @@
     "playerJustDisconnected": "{name} se právě odpojil.",
     "playerJustDisconnectedFrom": "{name} se právě odpojil ze serveru {server}.",
     "playerJustDisconnectedTracker": "{name} se právě odpojil od trackeru {tracker}.",
+    "playerChangedNameGlobal": "{oldName} si změnil jméno na {newName}.",
+    "playerChangedNameTracker": "{oldName} z trackeru {tracker} si změnil jméno na {newName}.",
     "playerJustReturned": "{name} se právě vrátil ({time}).",
     "playerJustWentAfk": "{name} právě přešel do AFK.",
     "playerLeftTheTeam": "{name} opustil tým.",

@@ -33,16 +33,25 @@ const GUILD_ID = '100000000000000004';
 const TRACKER_ID = '739';
 
 function setup({ players, bmPlayers = {}, sinceWipe = null, sinceWipeFetchedAt = null, clanTag = '',
-    streamerMode = false, setting = true }) {
-    const tracker = { name: 'Tracker', battlemetricsId: '10998255', clanTag: clanTag, everyone: false,
-        players: players };
+    streamerMode = false, setting = true, inGame = false, rustplusServerId = null }) {
+    const tracker = { name: 'Tracker', battlemetricsId: '10998255', serverId: 'server-1', clanTag: clanTag,
+        everyone: false, inGame: inGame, players: players };
     const instance = { trackers: { [TRACKER_ID]: tracker },
         generalSettings: { battlemetricsTrackerNameChanges: setting } };
     const saved = [];
-    const client = { getInstance: () => instance, setInstance: (g, i) => saved.push(i) };
+    const inGameMessages = [];
+    const rustplusInstances = rustplusServerId === null ? {} : {
+        [GUILD_ID]: { serverId: rustplusServerId, sendInGameMessage: (text) => inGameMessages.push(text) }
+    };
+    const client = {
+        getInstance: () => instance,
+        setInstance: (g, i) => saved.push(i),
+        rustplusInstances: rustplusInstances,
+        intlGet: (g, key, vars) => `${key} ${JSON.stringify(vars)}`,
+    };
     const bmInstance = { streamerMode: streamerMode, players: bmPlayers, getCachedPlayersSinceWipe: () => sinceWipe,
         playersSinceWipeFetchedAt: sinceWipeFetchedAt };
-    return { tracker, instance, client, bmInstance, saved };
+    return { tracker, instance, client, bmInstance, saved, inGameMessages };
 }
 
 Test.describe('BattlemetricsHandler.syncTrackerPlayerNames', () => {
@@ -76,6 +85,39 @@ Test.describe('BattlemetricsHandler.syncTrackerPlayerNames', () => {
         Assert.deepStrictEqual(reported, [{ trackerId: TRACKER_ID, bmId: '10998255', oldName: 'Old Name',
             newName: 'New Name' }]);
         Assert.strictEqual(s.saved.length, 1);
+    });
+
+    Test.it('sends the rename in game when the tracker sends in game and the bot is on its server', async () => {
+        const s = setup({
+            inGame: true,
+            rustplusServerId: 'server-1',
+            players: [{ name: 'Old Name', steamId: null, playerId: '20' }],
+            bmPlayers: { '20': { name: 'New Name', status: true } },
+        });
+
+        await BattlemetricsHandler.syncTrackerPlayerNames(s.client, GUILD_ID, TRACKER_ID, s.tracker, s.bmInstance);
+
+        Assert.deepStrictEqual(s.inGameMessages, ['playerChangedNameTracker ' +
+            JSON.stringify({ oldName: 'Old Name', newName: 'New Name', tracker: 'Tracker' })]);
+    });
+
+    Test.it('does not send in game with the in-game setting off, on another server or with reports off', async () => {
+        const cases = [
+            { inGame: false, rustplusServerId: 'server-1', setting: true },
+            { inGame: true, rustplusServerId: 'server-2', setting: true },
+            { inGame: true, rustplusServerId: null, setting: true },
+            { inGame: true, rustplusServerId: 'server-1', setting: false },
+        ];
+        for (const c of cases) {
+            const s = setup({ ...c, players: [{ name: 'Old', steamId: null, playerId: '21' }],
+                bmPlayers: { '21': { name: 'New', status: true } } });
+
+            await BattlemetricsHandler.syncTrackerPlayerNames(s.client, GUILD_ID, TRACKER_ID, s.tracker,
+                s.bmInstance);
+
+            Assert.deepStrictEqual(s.inGameMessages, [], JSON.stringify(c));
+            Assert.strictEqual(s.tracker.players[0].name, 'New');
+        }
     });
 
     Test.it('reports a rename only once', async () => {
