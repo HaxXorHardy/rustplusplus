@@ -50,4 +50,26 @@ Test.describe('runtime data storage', () => {
         storage.setServerState('g', 's', 'k', { a: 1 });
         Assert.deepStrictEqual(storage.getServerState('g', 's', 'k'), { a: 1 });
     });
+
+    Test.it('reads and prunes the states of a key prefix only', () => {
+        storage.setServerState('g', 's', 'playerName:1', 'Alice');
+        storage.setServerState('g', 's', 'playerName:2', 'Bob');
+        storage.setServerState('g', 's', 'playerNameX', 'not a player');
+        storage.setServerState('g', 's', 'other', 'x');
+        storage.setServerState('g', 't', 'playerName:3', 'other server');
+        /* % and _ are no wildcards. */
+        storage.setServerState('g', 's', 'a%b_1', 'literal');
+
+        const states = storage.getServerStatesWithPrefix('g', 's', 'playerName:');
+        Assert.deepStrictEqual(states.map(e => [e.stateKey, e.value]).sort(),
+            [['playerName:1', 'Alice'], ['playerName:2', 'Bob']]);
+        Assert.deepStrictEqual(storage.getServerStatesWithPrefix('g', 's', 'a%b_').map(e => e.value), ['literal']);
+        Assert.strictEqual(storage.getServerStatesWithPrefix('g', 's', 'a__').length, 0);
+
+        Assert.strictEqual(storage.deleteServerStatesWithPrefixOlderThan('g', 's', 'playerName:', 0), 0);
+        Assert.strictEqual(storage.deleteServerStatesWithPrefixOlderThan('g', 's', 'playerName:', Date.now() + 1000), 2);
+        Assert.strictEqual(storage.getServerStatesWithPrefix('g', 's', 'playerName:').length, 0);
+        Assert.strictEqual(storage.getServerState('g', 's', 'other'), 'x');
+        Assert.strictEqual(storage.getServerState('g', 't', 'playerName:3'), 'other server');
+    });
 });

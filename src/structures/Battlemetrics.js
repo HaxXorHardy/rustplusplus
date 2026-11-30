@@ -22,6 +22,7 @@ const Axios = require('axios');
 
 const Client = require('./clientRegistry.js');
 const Config = require('../../config');
+const BattlemetricsNameStore = require('../util/battlemetricsNameStore.js');
 const BattlemetricsTime = require('../util/battlemetricsTime.js');
 const getStaticFilesStorage = require('../util/storage/getStaticFilesStorage.js');
 const Utils = require('../util/utils.js');
@@ -115,6 +116,14 @@ class Battlemetrics {
         this._offlinePlayers = [];      /* Player that are offline, updates every evaluation call. (id) */
 
         this._serverEvaluation = new Object();
+
+        /*
+            The last names of the players as stored on disk ({ playerId: name }), loaded by setup(); null keeps them
+            in memory only. Renames found by the first evaluation (nothing is reported then) wait for the next one.
+        */
+        this._knownNames = null;
+        this._pendingNameChanges = [];
+        this.nameStore = BattlemetricsNameStore;
 
         this._timePlayedCache = new Object();    /* { [playerId]: { seconds, fetchedAt } } */
         this._timePlayedPending = new Object();
@@ -540,8 +549,32 @@ class Battlemetrics {
 
         await this.updateStreamerMode();
 
+        this.loadKnownNames();
+
         this.lastUpdateSuccessful = true;
         await this.evaluation(null, true);
+    }
+
+    /**
+     *  Loads the last names of the players stored on disk, the baseline for renames across a restart.
+     */
+    loadKnownNames() {
+        if (this.id === null) return;
+        this._knownNames = this.nameStore.load(this.id);
+    }
+
+    /**
+     *  Stores the name of a player on disk when it is new or changed, or always with force (a login: keeps the
+     *  player from being forgotten).
+     */
+    #rememberName(id, name, force = false) {
+        if (this._knownNames === null) return;
+
+        const key = `${id}`;
+        if (!force && this._knownNames.get(key) === name) return;
+
+        this._knownNames.set(key, name);
+        this.nameStore.save(this.id, key, name);
     }
 
     /**
@@ -754,7 +787,11 @@ class Battlemetrics {
         this.newPlayers = [];
         this.loginPlayers = [];
         this.logoutPlayers = [];
-        this.nameChangedPlayers = [];
+        /* The handler does not report the first evaluation: its renames are reported with the next one. */
+        const carriedNameChanges = this._pendingNameChanges;
+        this._pendingNameChanges = [];
+        this.nameChangedPlayers = firstTime ? [] : carriedNameChanges;
+        const nameChanges = firstTime ? this._pendingNameChanges : this.nameChangedPlayers;
         const prevOnlinePlayers = this.onlinePlayers;
         this.onlinePlayers = [];
         this.offlinePlayers = [];
@@ -808,13 +845,23 @@ class Battlemetrics {
 
                 if (!firstTime) this.#updateConnectionLog(entity.id, { type: 0, time: time }); /* 0 = Login event */
 
+                /* New in memory, but maybe known from before a restart under another name. */
+                const known = this._knownNames !== null ? this._knownNames.get(`${entity.id}`) : undefined;
+                const bothRandom = randomUsernames.includes(known) && randomUsernames.includes(name);
+                if (known !== undefined && known !== name && !bothRandom) {
+                    nameChanges.push({ id: entity.id, from: known, to: name });
+                    this.#updateNameChangeHistory(entity.id, { from: known, to: name, time: time });
+                }
+                /* At startup only new or renamed players are written, later every login refreshes the row. */
+                this.#rememberName(entity.id, name, !firstTime);
+
                 this.newPlayers.push(entity.id);
             }
             else {  /* Existing Player */
                 /* From Battlemetrics */
                 this.players[entity.id]['id'] = entity.id;
                 if (this.players[entity.id]['name'] !== name) {
-                    this.nameChangedPlayers.push({
+                    nameChanges.push({
                         id: entity.id,
                         from: this.players[entity.id]['name'],
                         to: name
@@ -825,6 +872,7 @@ class Battlemetrics {
                         time: time
                     });
                     this.players[entity.id]['name'] = name;
+                    this.#rememberName(entity.id, name);
                 }
                 this.players[entity.id]['private'] = entity.attributes.private;
                 this.players[entity.id]['positiveMatch'] = entity.attributes.positiveMatch;
@@ -840,6 +888,7 @@ class Battlemetrics {
                     this.players[entity.id]['onlineSince'] = time;
                     delete this._sessionStartTried[entity.id];  /* A new session, look its start up again. */
                     this.#updateConnectionLog(entity.id, { type: 0, time: time }); /* 0 = Login event */
+                    this.#rememberName(entity.id, name, true);
                     this.loginPlayers.push(entity.id);
                 }
             }

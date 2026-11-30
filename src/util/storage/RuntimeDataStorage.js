@@ -135,6 +135,47 @@ class RuntimeDataStorage {
         );
     }
 
+    /**
+     *  All states of a server whose key starts with a prefix.
+     *  @return {Array<{ stateKey: string, value: *, updatedAt: number }>}
+     */
+    getServerStatesWithPrefix(guildId, serverId, prefix) {
+        const p = this.normalize(prefix);
+        const rows = this.getStatements().getServerStatesWithPrefix.all(
+            this.normalize(guildId),
+            this.normalize(serverId),
+            p.length,
+            p
+        );
+
+        const states = [];
+        for (const row of rows) {
+            try {
+                states.push({ stateKey: row.state_key, value: JSON.parse(row.value_json), updatedAt: row.updated_at });
+            }
+            catch (e) {
+                /* A broken row is skipped. */
+            }
+        }
+        return states;
+    }
+
+    /**
+     *  Deletes the states of a server whose key starts with a prefix and that were not written since a time.
+     *  @return {number} The number of deleted states.
+     */
+    deleteServerStatesWithPrefixOlderThan(guildId, serverId, prefix, updatedBefore) {
+        const p = this.normalize(prefix);
+        const result = this.getStatements().deleteServerStatesWithPrefixOlderThan.run(
+            this.normalize(guildId),
+            this.normalize(serverId),
+            p.length,
+            p,
+            updatedBefore
+        );
+        return Number(result.changes);
+    }
+
     prepareDatabase() {
         this.db.exec(`
             CREATE TABLE IF NOT EXISTS ${TABLE_NAME} (
@@ -164,6 +205,16 @@ class RuntimeDataStorage {
             deleteServerState: this.db.prepare(`
                 DELETE FROM ${TABLE_NAME}
                 WHERE guild_id = ? AND server_id = ? AND state_key = ?
+            `),
+            /* substr instead of LIKE: no escaping of % and _ in the prefix. */
+            getServerStatesWithPrefix: this.db.prepare(`
+                SELECT state_key, value_json, updated_at
+                FROM ${TABLE_NAME}
+                WHERE guild_id = ? AND server_id = ? AND substr(state_key, 1, ?) = ?
+            `),
+            deleteServerStatesWithPrefixOlderThan: this.db.prepare(`
+                DELETE FROM ${TABLE_NAME}
+                WHERE guild_id = ? AND server_id = ? AND substr(state_key, 1, ?) = ? AND updated_at < ?
             `)
         };
     }
