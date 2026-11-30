@@ -108,9 +108,16 @@ module.exports = {
                             await module.exports.trackerNewNameDetected(client, guildId, trackerId, battlemetricsId,
                                 player.name, name);
 
-                            const newPlayerId = Object.keys(bmInstance.players)
-                                .find(e => bmInstance.players[e]['name'] === name);
-                            player.playerId = newPlayerId ? newPlayerId : null;
+                            /*
+                                A rename does not change the Battlemetrics id: a known id is kept. Looking it up by
+                                the new name unlinked the player (null) whenever Battlemetrics did not show that name
+                                yet, and from then on no login, logout or rename of the player was reported.
+                            */
+                            if (!player.playerId) {
+                                const newPlayerId = Object.keys(bmInstance.players)
+                                    .find(e => bmInstance.players[e]['name'] === name);
+                                if (newPlayerId) player.playerId = newPlayerId;
+                            }
                             player.name = name;
                         }
                     }
@@ -125,15 +132,13 @@ module.exports = {
 
                 const trackerPlayerIds = content.players.map(e => e.playerId);
 
-                /* Check if Player just changed name */
-                for (const player of bmInstance.nameChangedPlayers.filter(e => trackerPlayerIds.includes(e.id))) {
-                    for (const playerT of content.players) {
-                        if (playerT.playerId !== player.id) continue;
-
-                        await module.exports.trackerNewNameDetected(client, guildId, trackerId, battlemetricsId,
-                            player.from, player.to);
-                    }
-                }
+                /*
+                    Check if Player changed name. Measured against the name stored in the tracker, which is kept in
+                    the instance file: the players of the Battlemetrics instance only live in memory and are built
+                    from scratch after a restart, so a rename across a restart was never reported and the tracker
+                    kept showing the old name.
+                */
+                await module.exports.syncTrackerPlayerNames(client, guildId, trackerId, content, bmInstance);
 
                 /* Check if Player just came online */
                 for (const playerId of trackerPlayerIds.filter(e => bmInstance.newPlayers.includes(e))) {
@@ -446,6 +451,72 @@ module.exports = {
                     description, outPutFields);
             }
         }
+    },
+
+    /**
+     *  Compares the names stored in a tracker with the current Battlemetrics names of its players, reports every
+     *  rename and stores the new name. The stored name is the baseline, so a rename while the bot was down is
+     *  reported as well. Players with a Steam id get their name from the Steam profile instead (one source per
+     *  player, two would undo each other while Battlemetrics still shows the old name).
+     *  @param {object} tracker The tracker (part of the instance, the caller stores the instance).
+     *  @param {object} bmInstance The Battlemetrics instance of the tracker.
+     *  @return {number} The number of players whose stored name changed.
+     */
+    syncTrackerPlayerNames: async function (client, guildId, trackerId, tracker, bmInstance) {
+        if (!tracker || !Array.isArray(tracker.players) || !bmInstance) return 0;
+
+        /* Streamer mode servers show random names that change every session. */
+        if (bmInstance.streamerMode) return 0;
+
+        const instance = client.getInstance(guildId);
+        const report = !instance || !instance.generalSettings ||
+            instance.generalSettings.battlemetricsTrackerNameChanges !== false;
+        const sinceWipe = bmInstance.getCachedPlayersSinceWipe() || [];
+        const prefix = (typeof tracker.clanTag === 'string' && tracker.clanTag !== '') ? `${tracker.clanTag} ` : '';
+
+        let changed = 0;
+        for (const player of tracker.players) {
+            if (player.steamId !== null && player.steamId !== undefined) continue;
+            if (!player.playerId) continue;
+
+            const current = module.exports.currentBattlemetricsName(bmInstance, sinceWipe, player.playerId);
+            if (!current) continue;
+
+            const stored = (typeof player.name === 'string') ? player.name : '';
+            if (stored === current || (prefix !== '' && stored === `${prefix}${current}`)) continue;
+
+            /* Keep the clan tag when the stored name has it. */
+            const newName = (prefix !== '' && stored.startsWith(prefix)) ? `${prefix}${current}` : current;
+            player.name = newName;
+            changed += 1;
+
+            /* The name was not known when the player was added ('-'), that is no rename. */
+            if (stored === '' || stored === '-') continue;
+
+            if (report) {
+                await module.exports.trackerNewNameDetected(client, guildId, trackerId, tracker.battlemetricsId,
+                    stored, newName);
+            }
+        }
+
+        if (changed !== 0) client.setInstance(guildId, instance);
+        return changed;
+    },
+
+    /**
+     *  The current Battlemetrics name of a player: from the online players while the player is online, else from
+     *  the players since the wipe (at most 10 minutes old), else the name the player had when last seen online.
+     *  @return {string|null}
+     */
+    currentBattlemetricsName: function (bmInstance, sinceWipe, playerId) {
+        const seen = (bmInstance.players && Object.prototype.hasOwnProperty.call(bmInstance.players, playerId)) ?
+            bmInstance.players[playerId] : null;
+        if (seen && seen.status === true && seen.name) return seen.name;
+
+        const sinceWipePlayer = (sinceWipe || []).find(e => e && `${e.id}` === `${playerId}`);
+        if (sinceWipePlayer && sinceWipePlayer.name) return sinceWipePlayer.name;
+
+        return (seen && seen.name) ? seen.name : null;
     },
 
     trackerNewNameDetected: async function (client, guildId, trackerId, battlemetricsId, oldName, newName) {
