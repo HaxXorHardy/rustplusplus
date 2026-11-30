@@ -644,6 +644,11 @@ class Battlemetrics {
         return this._playersSinceWipe ? this._playersSinceWipe.players : null;
     }
 
+    /** When the cached players since the last wipe were fetched (ms), or null. */
+    get playersSinceWipeFetchedAt() {
+        return this._playersSinceWipe ? this._playersSinceWipe.fetchedAt : null;
+    }
+
     /**
      *  Get the id of a server based on the name of that server.
      *  @param {string} name The name of the server.
@@ -792,6 +797,10 @@ class Battlemetrics {
         this._pendingNameChanges = [];
         this.nameChangedPlayers = firstTime ? [] : carriedNameChanges;
         const nameChanges = firstTime ? this._pendingNameChanges : this.nameChangedPlayers;
+        /* Stored only now that they are reported: a restart before that finds them again. */
+        if (!firstTime) {
+            for (const change of carriedNameChanges) this.#rememberName(change.id, change.to);
+        }
         const prevOnlinePlayers = this.onlinePlayers;
         this.onlinePlayers = [];
         this.offlinePlayers = [];
@@ -851,9 +860,13 @@ class Battlemetrics {
                 if (known !== undefined && known !== name && !bothRandom) {
                     nameChanges.push({ id: entity.id, from: known, to: name });
                     this.#updateNameChangeHistory(entity.id, { from: known, to: name, time: time });
+                    /* A rename of the first evaluation is stored when it is reported (next evaluation). */
+                    if (!firstTime) this.#rememberName(entity.id, name, true);
                 }
-                /* At startup only new or renamed players are written, later every login refreshes the row. */
-                this.#rememberName(entity.id, name, !firstTime);
+                else {
+                    /* At startup only new players are written, later every login refreshes the row. */
+                    this.#rememberName(entity.id, name, !firstTime);
+                }
 
                 this.newPlayers.push(entity.id);
             }

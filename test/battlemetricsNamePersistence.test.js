@@ -111,12 +111,16 @@ Test.describe('Battlemetrics player names across a restart', () => {
         Assert.deepStrictEqual(second.nameChangedPlayers, []);
     });
 
-    Test.it('writes only new or renamed players at startup, and every login later', async () => {
+    Test.it('writes only new players at startup, a rename when it is reported, and every login later', async () => {
         const store = fakeStore({ '1': 'Same', '2': 'Old' });
         const bm = newInstance(store);
 
         await bm.evaluation(serverResponse([player('1', 'Same'), player('2', 'New'), player('3', 'Fresh')]), true);
-        Assert.deepStrictEqual(store.writes.sort(), [['2', 'New'], ['3', 'Fresh']]);
+        Assert.deepStrictEqual(store.writes, [['3', 'Fresh']]);
+
+        store.writes.length = 0;
+        await bm.evaluation(serverResponse([player('1', 'Same'), player('2', 'New'), player('3', 'Fresh')]));
+        Assert.deepStrictEqual(store.writes, [['2', 'New']], 'the rename is stored when it is reported');
 
         store.writes.length = 0;
         await bm.evaluation(serverResponse([player('1', 'Same'), player('2', 'New'), player('3', 'Fresh')]));
@@ -125,6 +129,18 @@ Test.describe('Battlemetrics player names across a restart', () => {
         await bm.evaluation(serverResponse([player('2', 'New'), player('3', 'Fresh')]));  /* 1 logs out */
         await bm.evaluation(serverResponse([player('1', 'Same'), player('2', 'New'), player('3', 'Fresh')]));
         Assert.deepStrictEqual(store.writes, [['1', 'Same']], 'a login refreshes the row');
+    });
+
+    Test.it('finds a startup rename again when the bot restarts before reporting it', async () => {
+        const store = fakeStore({ '1': 'Old' });
+        const first = newInstance(store);
+        await first.evaluation(serverResponse([player('1', 'New')]), true);
+        /* Restart before the next evaluation (two deploys in a row). */
+
+        const second = newInstance(store);
+        await second.evaluation(serverResponse([player('1', 'New')]), true);
+        await second.evaluation(serverResponse([player('1', 'New')]));
+        Assert.deepStrictEqual(second.nameChangedPlayers, [{ id: '1', from: 'Old', to: 'New' }]);
     });
 
     Test.it('still reports a rename seen while the bot runs, and stores it', async () => {

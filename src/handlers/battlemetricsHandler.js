@@ -472,6 +472,7 @@ module.exports = {
         const report = !instance || !instance.generalSettings ||
             instance.generalSettings.battlemetricsTrackerNameChanges !== false;
         const sinceWipe = bmInstance.getCachedPlayersSinceWipe() || [];
+        const sinceWipeFetchedAt = bmInstance.playersSinceWipeFetchedAt;
         const prefix = (typeof tracker.clanTag === 'string' && tracker.clanTag !== '') ? `${tracker.clanTag} ` : '';
 
         let changed = 0;
@@ -479,7 +480,8 @@ module.exports = {
             if (player.steamId !== null && player.steamId !== undefined) continue;
             if (!player.playerId) continue;
 
-            const current = module.exports.currentBattlemetricsName(bmInstance, sinceWipe, player.playerId);
+            const current = module.exports.currentBattlemetricsName(bmInstance, sinceWipe, player.playerId,
+                sinceWipeFetchedAt);
             if (!current) continue;
 
             const stored = (typeof player.name === 'string') ? player.name : '';
@@ -504,19 +506,27 @@ module.exports = {
     },
 
     /**
-     *  The current Battlemetrics name of a player: from the online players while the player is online, else from
-     *  the players since the wipe (at most 10 minutes old), else the name the player had when last seen online.
+     *  The current Battlemetrics name of a player: the online name while the player is online. Offline, the newer of
+     *  the name when last seen online and the players since the wipe: that list is cached (and kept when a refresh
+     *  fails), a list fetched before the logout would undo a rename seen online and report it back and forth.
+     *  @param {number|null|undefined} sinceWipeFetchedAt When the players since the wipe were fetched (ms).
      *  @return {string|null}
      */
-    currentBattlemetricsName: function (bmInstance, sinceWipe, playerId) {
+    currentBattlemetricsName: function (bmInstance, sinceWipe, playerId, sinceWipeFetchedAt = null) {
         const seen = (bmInstance.players && Object.prototype.hasOwnProperty.call(bmInstance.players, playerId)) ?
             bmInstance.players[playerId] : null;
-        if (seen && seen.status === true && seen.name) return seen.name;
+        const seenName = (seen && seen.name) ? seen.name : null;
+        if (seenName && seen.status === true) return seenName;
 
         const sinceWipePlayer = (sinceWipe || []).find(e => e && `${e.id}` === `${playerId}`);
-        if (sinceWipePlayer && sinceWipePlayer.name) return sinceWipePlayer.name;
+        const sinceWipeName = (sinceWipePlayer && sinceWipePlayer.name) ? sinceWipePlayer.name : null;
 
-        return (seen && seen.name) ? seen.name : null;
+        const logout = (seen && seen.logoutDate) ? Date.parse(seen.logoutDate) : NaN;
+        const seenIsNewer = Number.isFinite(logout) &&
+            (!Number.isFinite(sinceWipeFetchedAt) || logout >= sinceWipeFetchedAt);
+        if (seenName && seenIsNewer) return seenName;
+
+        return sinceWipeName || seenName;
     },
 
     trackerNewNameDetected: async function (client, guildId, trackerId, battlemetricsId, oldName, newName) {

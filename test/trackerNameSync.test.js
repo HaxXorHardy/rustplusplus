@@ -32,14 +32,16 @@ const BattlemetricsHandler = require('../src/handlers/battlemetricsHandler.js');
 const GUILD_ID = '100000000000000004';
 const TRACKER_ID = '739';
 
-function setup({ players, bmPlayers = {}, sinceWipe = null, clanTag = '', streamerMode = false, setting = true }) {
+function setup({ players, bmPlayers = {}, sinceWipe = null, sinceWipeFetchedAt = null, clanTag = '',
+    streamerMode = false, setting = true }) {
     const tracker = { name: 'Tracker', battlemetricsId: '10998255', clanTag: clanTag, everyone: false,
         players: players };
     const instance = { trackers: { [TRACKER_ID]: tracker },
         generalSettings: { battlemetricsTrackerNameChanges: setting } };
     const saved = [];
     const client = { getInstance: () => instance, setInstance: (g, i) => saved.push(i) };
-    const bmInstance = { streamerMode: streamerMode, players: bmPlayers, getCachedPlayersSinceWipe: () => sinceWipe };
+    const bmInstance = { streamerMode: streamerMode, players: bmPlayers, getCachedPlayersSinceWipe: () => sinceWipe,
+        playersSinceWipeFetchedAt: sinceWipeFetchedAt };
     return { tracker, instance, client, bmInstance, saved };
 }
 
@@ -98,6 +100,37 @@ Test.describe('BattlemetricsHandler.syncTrackerPlayerNames', () => {
         await BattlemetricsHandler.syncTrackerPlayerNames(s.client, GUILD_ID, TRACKER_ID, s.tracker, s.bmInstance);
 
         Assert.strictEqual(s.tracker.players[0].name, 'New Name');
+        Assert.strictEqual(reported.length, 1);
+    });
+
+    Test.it('does not undo a rename with players since the wipe fetched before the logout', async () => {
+        const fetchedAt = Date.parse('2026-11-30T10:00:00Z');
+        const s = setup({
+            players: [{ name: 'New', steamId: null, playerId: '10' }],
+            bmPlayers: { '10': { name: 'New', status: false, logoutDate: '2026-11-30T10:05:00.000Z' } },
+            sinceWipe: [{ id: '10', name: 'Old', time: 100 }],
+            sinceWipeFetchedAt: fetchedAt,
+        });
+
+        const changed = await BattlemetricsHandler.syncTrackerPlayerNames(s.client, GUILD_ID, TRACKER_ID, s.tracker,
+            s.bmInstance);
+
+        Assert.strictEqual(changed, 0);
+        Assert.strictEqual(s.tracker.players[0].name, 'New');
+        Assert.strictEqual(reported.length, 0);
+    });
+
+    Test.it('takes players since the wipe fetched after the logout', async () => {
+        const s = setup({
+            players: [{ name: 'Old', steamId: null, playerId: '11' }],
+            bmPlayers: { '11': { name: 'Old', status: false, logoutDate: '2026-11-30T09:00:00.000Z' } },
+            sinceWipe: [{ id: '11', name: 'New', time: 100 }],
+            sinceWipeFetchedAt: Date.parse('2026-11-30T10:00:00Z'),
+        });
+
+        await BattlemetricsHandler.syncTrackerPlayerNames(s.client, GUILD_ID, TRACKER_ID, s.tracker, s.bmInstance);
+
+        Assert.strictEqual(s.tracker.players[0].name, 'New');
         Assert.strictEqual(reported.length, 1);
     });
 
