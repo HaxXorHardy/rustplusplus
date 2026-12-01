@@ -1512,18 +1512,6 @@
       "hp": 500,
       "hpString": "500"
     },
-    "-759279626": {
-      "decay": null,
-      "decayString": null,
-      "decayOutside": 36000,
-      "decayOutsideString": "10 hours",
-      "decayInside": null,
-      "decayInsideString": null,
-      "decayUnderwater": null,
-      "decayUnderwaterString": null,
-      "hp": 300,
-      "hpString": "300"
-    },
     "-733625651": {
       "decay": 28800,
       "decayString": "8 hours",
@@ -2234,6 +2222,18 @@
       "hp": 2000,
       "hpString": "2000"
     },
+    "Armored Stairs Spiral": {
+      "decay": 43200,
+      "decayString": "12 hours",
+      "decayOutside": null,
+      "decayOutsideString": null,
+      "decayInside": null,
+      "decayInsideString": null,
+      "decayUnderwater": null,
+      "decayUnderwaterString": null,
+      "hp": 2000,
+      "hpString": "2000"
+    },
     "Armored Stairs Spiral Triangle": {
       "decay": 43200,
       "decayString": "12 hours",
@@ -2451,6 +2451,18 @@
       "hpString": "1000"
     },
     "Metal Stairs L Shape": {
+      "decay": 28800,
+      "decayString": "8 hours",
+      "decayOutside": null,
+      "decayOutsideString": null,
+      "decayInside": null,
+      "decayInsideString": null,
+      "decayUnderwater": null,
+      "decayUnderwaterString": null,
+      "hp": 1000,
+      "hpString": "1000"
+    },
+    "Metal Stairs Spiral": {
       "decay": 28800,
       "decayString": "8 hours",
       "decayOutside": null,
@@ -2690,6 +2702,18 @@
       "hp": 500,
       "hpString": "500"
     },
+    "Stone Stairs Spiral": {
+      "decay": 18000,
+      "decayString": "5 hours",
+      "decayOutside": null,
+      "decayOutsideString": null,
+      "decayInside": null,
+      "decayInsideString": null,
+      "decayUnderwater": null,
+      "decayUnderwaterString": null,
+      "hp": 500,
+      "hpString": "500"
+    },
     "Stone Stairs Spiral Triangle": {
       "decay": 18000,
       "decayString": "5 hours",
@@ -2918,6 +2942,18 @@
       "hp": 10,
       "hpString": "10"
     },
+    "Twig Stairs Spiral": {
+      "decay": 3600,
+      "decayString": "1 hour",
+      "decayOutside": null,
+      "decayOutsideString": null,
+      "decayInside": null,
+      "decayInsideString": null,
+      "decayUnderwater": null,
+      "decayUnderwaterString": null,
+      "hp": 10,
+      "hpString": "10"
+    },
     "Twig Stairs Spiral Triangle": {
       "decay": 3600,
       "decayString": "1 hour",
@@ -3135,6 +3171,18 @@
       "hpString": "250"
     },
     "Wooden Stairs L Shape": {
+      "decay": 10800,
+      "decayString": "3 hours",
+      "decayOutside": null,
+      "decayOutsideString": null,
+      "decayInside": null,
+      "decayInsideString": null,
+      "decayUnderwater": null,
+      "decayUnderwaterString": null,
+      "hp": 250,
+      "hpString": "250"
+    },
+    "Wooden Stairs Spiral": {
       "decay": 10800,
       "decayString": "3 hours",
       "decayOutside": null,

@@ -5,19 +5,11 @@
   },
   "14241751": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 435
-    }
+    "workbench": null
   },
   "15388698": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 90
-    }
+    "workbench": null
   },
   "21402876": {
     "researchTable": 10,
@@ -25,19 +17,11 @@
   },
   "51984655": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 750
-    }
+    "workbench": null
   },
   "60528587": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 165
-    }
+    "workbench": null
   },
   "91167975": {
     "researchTable": 10,
@@ -49,35 +33,19 @@
   },
   "99588025": {
     "researchTable": 60,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 60,
-      "totalScrap": 270
-    }
+    "workbench": null
   },
   "140006625": {
     "researchTable": 30,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 30,
-      "totalScrap": 360
-    }
+    "workbench": null
   },
   "143803535": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 450
-    }
+    "workbench": null
   },
   "170758448": {
     "researchTable": 60,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 60,
-      "totalScrap": 300
-    }
+    "workbench": null
   },
   "171931394": {
     "researchTable": 10,
@@ -85,19 +53,11 @@
   },
   "184516676": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 60
-    }
+    "workbench": null
   },
   "190184021": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 60
-    }
+    "workbench": null
   },
   "196700171": {
     "researchTable": 10,
@@ -113,67 +73,35 @@
   },
   "210787554": {
     "researchTable": 60,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 60,
-      "totalScrap": 90
-    }
+    "workbench": null
   },
   "223891266": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 30
-    }
+    "workbench": null
   },
   "237239288": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 105
-    }
+    "workbench": null
   },
   "254522515": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 120
-    }
+    "workbench": null
   },
   "268565518": {
     "researchTable": 60,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 60,
-      "totalScrap": 420
-    }
+    "workbench": null
   },
   "304481038": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 360
-    }
+    "workbench": null
   },
   "352499047": {
     "researchTable": 60,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 60,
-      "totalScrap": 465
-    }
+    "workbench": null
   },
   "405905095": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 150
-    }
+    "workbench": null
   },
   "418081930": {
     "researchTable": 10,
@@ -181,27 +109,15 @@
   },
   "442289265": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 990
-    }
+    "workbench": null
   },
   "442886268": {
     "researchTable": 120,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 120,
-      "totalScrap": 1110
-    }
+    "workbench": null
   },
   "443432036": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 210
-    }
+    "workbench": null
   },
   "479143914": {
     "researchTable": 60,
@@ -209,35 +125,19 @@
   },
   "486661382": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 90
-    }
+    "workbench": null
   },
   "492357192": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 285
-    }
+    "workbench": null
   },
   "528668503": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 465
-    }
+    "workbench": null
   },
   "553270375": {
     "researchTable": 30,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 30,
-      "totalScrap": 435
-    }
+    "workbench": null
   },
   "556232090": {
     "researchTable": 10,
@@ -249,11 +149,7 @@
   },
   "567235583": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-1607980696",
-      "scrap": 60,
-      "totalScrap": 960
-    }
+    "workbench": null
   },
   "588596902": {
     "researchTable": 10,
@@ -261,27 +157,15 @@
   },
   "593465182": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 60
-    }
+    "workbench": null
   },
   "596469572": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 285
-    }
+    "workbench": null
   },
   "602628465": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 150
-    }
+    "workbench": null
   },
   "602741290": {
     "researchTable": 10,
@@ -289,27 +173,15 @@
   },
   "605467368": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-1607980696",
-      "scrap": 60,
-      "totalScrap": 300
-    }
+    "workbench": null
   },
   "607785075": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-1607980696",
-      "scrap": 60,
-      "totalScrap": 360
-    }
+    "workbench": null
   },
   "610102428": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 315
-    }
+    "workbench": null
   },
   "613961768": {
     "researchTable": 10,
@@ -317,83 +189,43 @@
   },
   "625599716": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 210
-    }
+    "workbench": null
   },
   "649912614": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 420
-    }
+    "workbench": null
   },
   "656371026": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 285
-    }
+    "workbench": null
   },
   "656371027": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 270
-    }
+    "workbench": null
   },
   "656371028": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 255
-    }
+    "workbench": null
   },
   "665332906": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 150
-    }
+    "workbench": null
   },
   "671063303": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 90
-    }
+    "workbench": null
   },
   "671706427": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-1607980696",
-      "scrap": 60,
-      "totalScrap": 60
-    }
+    "workbench": null
   },
   "742745918": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 330
-    }
+    "workbench": null
   },
   "762289806": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 150
-    }
+    "workbench": null
   },
   "777041831": {
     "researchTable": 10,
@@ -401,11 +233,7 @@
   },
   "785728077": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 390
-    }
+    "workbench": null
   },
   "789540413": {
     "researchTable": 10,
@@ -421,11 +249,7 @@
   },
   "795371088": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 300
-    }
+    "workbench": null
   },
   "803222026": {
     "researchTable": 10,
@@ -433,19 +257,11 @@
   },
   "818877484": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 420
-    }
+    "workbench": null
   },
   "829641693": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 165
-    }
+    "workbench": null
   },
   "832133926": {
     "researchTable": 10,
@@ -457,91 +273,47 @@
   },
   "850280505": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 45
-    }
+    "workbench": null
   },
   "866889860": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 135
-    }
+    "workbench": null
   },
   "884424049": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 225
-    }
+    "workbench": null
   },
   "888415708": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 285
-    }
+    "workbench": null
   },
   "895374329": {
     "researchTable": 60,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 60,
-      "totalScrap": 300
-    }
+    "workbench": null
   },
   "926800282": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 270
-    }
+    "workbench": null
   },
   "935692442": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 60
-    }
+    "workbench": null
   },
   "936496778": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 165
-    }
+    "workbench": null
   },
   "952603248": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 435
-    }
+    "workbench": null
   },
   "962186730": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 240
-    }
+    "workbench": null
   },
   "963150711": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 960
-    }
+    "workbench": null
   },
   "963906841": {
     "researchTable": 10,
@@ -549,11 +321,7 @@
   },
   "969768382": {
     "researchTable": 60,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 60,
-      "totalScrap": 195
-    }
+    "workbench": null
   },
   "980333378": {
     "researchTable": 10,
@@ -561,27 +329,15 @@
   },
   "988652725": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 285
-    }
+    "workbench": null
   },
   "1072924620": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 285
-    }
+    "workbench": null
   },
   "1079279582": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 90
-    }
+    "workbench": null
   },
   "1099314009": {
     "researchTable": 10,
@@ -589,83 +345,43 @@
   },
   "1104520648": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 450
-    }
+    "workbench": null
   },
   "1110385766": {
     "researchTable": 120,
-    "workbench": {
-      "type": "-1607980696",
-      "scrap": 120,
-      "totalScrap": 540
-    }
+    "workbench": null
   },
   "1142993169": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 135
-    }
+    "workbench": null
   },
   "1143376304": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 75
-    }
+    "workbench": null
   },
   "1145722690": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 630
-    }
+    "workbench": null
   },
   "1149964039": {
     "researchTable": 30,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 30,
-      "totalScrap": 300
-    }
+    "workbench": null
   },
   "1153652756": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 120
-    }
+    "workbench": null
   },
   "1158340331": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 270
-    }
+    "workbench": null
   },
   "1158340332": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 285
-    }
+    "workbench": null
   },
   "1158340334": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 255
-    }
+    "workbench": null
   },
   "1159991980": {
     "researchTable": 10,
@@ -677,59 +393,31 @@
   },
   "1168856825": {
     "researchTable": 30,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 30,
-      "totalScrap": 150
-    }
+    "workbench": null
   },
   "1168916338": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 75
-    }
+    "workbench": null
   },
   "1171735914": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 300
-    }
+    "workbench": null
   },
   "1174484438": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 135
-    }
+    "workbench": null
   },
   "1177596584": {
     "researchTable": 60,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 60,
-      "totalScrap": 495
-    }
+    "workbench": null
   },
   "1181207482": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 195
-    }
+    "workbench": null
   },
   "1186655046": {
     "researchTable": 60,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 60,
-      "totalScrap": 360
-    }
+    "workbench": null
   },
   "1199391518": {
     "researchTable": 30,
@@ -737,19 +425,11 @@
   },
   "1221063409": {
     "researchTable": 120,
-    "workbench": {
-      "type": "-1607980696",
-      "scrap": 120,
-      "totalScrap": 300
-    }
+    "workbench": null
   },
   "1234878710": {
     "researchTable": 30,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 30,
-      "totalScrap": 195
-    }
+    "workbench": null
   },
   "1234880403": {
     "researchTable": 30,
@@ -761,83 +441,43 @@
   },
   "1248356124": {
     "researchTable": 120,
-    "workbench": {
-      "type": "-1607980696",
-      "scrap": 120,
-      "totalScrap": 720
-    }
+    "workbench": null
   },
   "1259919256": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 90
-    }
+    "workbench": null
   },
   "1263920163": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 840
-    }
+    "workbench": null
   },
   "1266491000": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 60
-    }
+    "workbench": null
   },
   "1293102274": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 195
-    }
+    "workbench": null
   },
   "1296788329": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 1110
-    }
+    "workbench": null
   },
   "1318558775": {
     "researchTable": 120,
-    "workbench": {
-      "type": "-1607980696",
-      "scrap": 120,
-      "totalScrap": 420
-    }
+    "workbench": null
   },
   "1326180354": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 135
-    }
+    "workbench": null
   },
   "1330084809": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 255
-    }
+    "workbench": null
   },
   "1353298668": {
     "researchTable": 120,
-    "workbench": {
-      "type": "-1607980696",
-      "scrap": 120,
-      "totalScrap": 180
-    }
+    "workbench": null
   },
   "1366282552": {
     "researchTable": 10,
@@ -845,43 +485,23 @@
   },
   "1371909803": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 345
-    }
+    "workbench": null
   },
   "1373240771": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 75
-    }
+    "workbench": null
   },
   "1373971859": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 510
-    }
+    "workbench": null
   },
   "1376065505": {
     "researchTable": 60,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 60,
-      "totalScrap": 240
-    }
+    "workbench": null
   },
   "1382263453": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 165
-    }
+    "workbench": null
   },
   "1401987718": {
     "researchTable": 30,
@@ -889,11 +509,7 @@
   },
   "1413014235": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 270
-    }
+    "workbench": null
   },
   "1414245162": {
     "researchTable": 10,
@@ -901,27 +517,15 @@
   },
   "1424075905": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 15
-    }
+    "workbench": null
   },
   "1428574144": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 360
-    }
+    "workbench": null
   },
   "1430085198": {
     "researchTable": 30,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 30,
-      "totalScrap": 390
-    }
+    "workbench": null
   },
   "1443579727": {
     "researchTable": 10,
@@ -929,43 +533,23 @@
   },
   "1451568081": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 135
-    }
+    "workbench": null
   },
   "1456143403": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 420
-    }
+    "workbench": null
   },
   "1459828804": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 930
-    }
+    "workbench": null
   },
   "1478091698": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 750
-    }
+    "workbench": null
   },
   "1491189398": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 45
-    }
+    "workbench": null
   },
   "1516985844": {
     "researchTable": 10,
@@ -985,19 +569,11 @@
   },
   "1534542921": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 45
-    }
+    "workbench": null
   },
   "1538126328": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 345
-    }
+    "workbench": null
   },
   "1540934679": {
     "researchTable": 10,
@@ -1005,27 +581,15 @@
   },
   "1545779598": {
     "researchTable": 120,
-    "workbench": {
-      "type": "-1607980696",
-      "scrap": 120,
-      "totalScrap": 780
-    }
+    "workbench": null
   },
   "1556365900": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 450
-    }
+    "workbench": null
   },
   "1559779253": {
     "researchTable": 60,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 60,
-      "totalScrap": 240
-    }
+    "workbench": null
   },
   "1569882109": {
     "researchTable": 10,
@@ -1033,27 +597,15 @@
   },
   "1581210395": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 30
-    }
+    "workbench": null
   },
   "1588298435": {
     "researchTable": 120,
-    "workbench": {
-      "type": "-1607980696",
-      "scrap": 120,
-      "totalScrap": 900
-    }
+    "workbench": null
   },
   "1588492232": {
     "researchTable": 60,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 60,
-      "totalScrap": 390
-    }
+    "workbench": null
   },
   "1602646136": {
     "researchTable": 10,
@@ -1065,35 +617,19 @@
   },
   "1608640313": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 15
-    }
+    "workbench": null
   },
   "1619039771": {
     "researchTable": 30,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 30,
-      "totalScrap": 195
-    }
+    "workbench": null
   },
   "1638322904": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 1170
-    }
+    "workbench": null
   },
   "1655650836": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 225
-    }
+    "workbench": null
   },
   "1658229558": {
     "researchTable": 10,
@@ -1105,11 +641,7 @@
   },
   "1675639563": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 30
-    }
+    "workbench": null
   },
   "1680793490": {
     "researchTable": 10,
@@ -1117,11 +649,7 @@
   },
   "1696050067": {
     "researchTable": 60,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 60,
-      "totalScrap": 180
-    }
+    "workbench": null
   },
   "1711033574": {
     "researchTable": 10,
@@ -1129,11 +657,7 @@
   },
   "1712070256": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-1607980696",
-      "scrap": 60,
-      "totalScrap": 240
-    }
+    "workbench": null
   },
   "1714496074": {
     "researchTable": 10,
@@ -1141,19 +665,11 @@
   },
   "1714509152": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 570
-    }
+    "workbench": null
   },
   "1719587208": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 1050
-    }
+    "workbench": null
   },
   "1722154847": {
     "researchTable": 10,
@@ -1169,19 +685,11 @@
   },
   "1751045826": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 90
-    }
+    "workbench": null
   },
   "1796682209": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 810
-    }
+    "workbench": null
   },
   "1814288539": {
     "researchTable": 10,
@@ -1189,43 +697,23 @@
   },
   "1831249347": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 660
-    }
+    "workbench": null
   },
   "1840822026": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 450
-    }
+    "workbench": null
   },
   "1849887541": {
     "researchTable": 30,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 30,
-      "totalScrap": 255
-    }
+    "workbench": null
   },
   "1850456855": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 135
-    }
+    "workbench": null
   },
   "1874610722": {
     "researchTable": 60,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 60,
-      "totalScrap": 360
-    }
+    "workbench": null
   },
   "1877339384": {
     "researchTable": 10,
@@ -1237,27 +725,15 @@
   },
   "1883981798": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 255
-    }
+    "workbench": null
   },
   "1883981800": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 285
-    }
+    "workbench": null
   },
   "1883981801": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 270
-    }
+    "workbench": null
   },
   "1946219319": {
     "researchTable": 10,
@@ -1265,35 +741,19 @@
   },
   "1948067030": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 300
-    }
+    "workbench": null
   },
   "1950721418": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 75
-    }
+    "workbench": null
   },
   "1951603367": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 15
-    }
+    "workbench": null
   },
   "1954597876": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 690
-    }
+    "workbench": null
   },
   "1965232394": {
     "researchTable": 10,
@@ -1305,19 +765,11 @@
   },
   "1983621560": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 195
-    }
+    "workbench": null
   },
   "1989785143": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 195
-    }
+    "workbench": null
   },
   "1992974553": {
     "researchTable": 10,
@@ -1325,27 +777,15 @@
   },
   "1993693904": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 90
-    }
+    "workbench": null
   },
   "2005491391": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 990
-    }
+    "workbench": null
   },
   "2023888403": {
     "researchTable": 30,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 30,
-      "totalScrap": 225
-    }
+    "workbench": null
   },
   "2036395619": {
     "researchTable": 30,
@@ -1353,59 +793,31 @@
   },
   "2040726127": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 375
-    }
+    "workbench": null
   },
   "2041899972": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 270
-    }
+    "workbench": null
   },
   "2047789913": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 210
-    }
+    "workbench": null
   },
   "2083256995": {
     "researchTable": 60,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 60,
-      "totalScrap": 480
-    }
+    "workbench": null
   },
   "2087678962": {
     "researchTable": 30,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 30,
-      "totalScrap": 180
-    }
+    "workbench": null
   },
   "2090395347": {
     "researchTable": 30,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 30,
-      "totalScrap": 105
-    }
+    "workbench": null
   },
   "2100007442": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 165
-    }
+    "workbench": null
   },
   "2114754781": {
     "researchTable": 10,
@@ -1413,35 +825,19 @@
   },
   "-1685290200": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 240
-    }
+    "workbench": null
   },
   "-1036635990": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 300
-    }
+    "workbench": null
   },
   "-727717969": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 270
-    }
+    "workbench": null
   },
   "-1211166256": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 870
-    }
+    "workbench": null
   },
   "-2124352573": {
     "researchTable": 15,
@@ -1449,43 +845,23 @@
   },
   "-1814195745": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 45
-    }
+    "workbench": null
   },
   "-1615281216": {
     "researchTable": 60,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 60,
-      "totalScrap": 420
-    }
+    "workbench": null
   },
   "-478923685": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-1607980696",
-      "scrap": 60,
-      "totalScrap": 360
-    }
+    "workbench": null
   },
   "-903796529": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 150
-    }
+    "workbench": null
   },
   "-2139580305": {
     "researchTable": 120,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 120,
-      "totalScrap": 555
-    }
+    "workbench": null
   },
   "-2072273936": {
     "researchTable": 10,
@@ -1493,51 +869,27 @@
   },
   "-187304968": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 540
-    }
+    "workbench": null
   },
   "-1104881824": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 135
-    }
+    "workbench": null
   },
   "-1273339005": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 105
-    }
+    "workbench": null
   },
   "-1262185308": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 405
-    }
+    "workbench": null
   },
   "-1661343913": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 105
-    }
+    "workbench": null
   },
   "-690968985": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 165
-    }
+    "workbench": null
   },
   "-851288382": {
     "researchTable": 30,
@@ -1545,11 +897,7 @@
   },
   "-321247698": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 120
-    }
+    "workbench": null
   },
   "-1903165497": {
     "researchTable": 10,
@@ -1557,11 +905,7 @@
   },
   "-1549739227": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 90
-    }
+    "workbench": null
   },
   "-761829530": {
     "researchTable": 10,
@@ -1569,67 +913,35 @@
   },
   "-1778897469": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 180
-    }
+    "workbench": null
   },
   "-1040518150": {
     "researchTable": 60,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 60,
-      "totalScrap": 480
-    }
+    "workbench": null
   },
   "-34498533": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 225
-    }
+    "workbench": null
   },
   "-411735114": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 210
-    }
+    "workbench": null
   },
   "-1117626326": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 120
-    }
+    "workbench": null
   },
   "-2018158920": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 45
-    }
+    "workbench": null
   },
   "-1501451746": {
     "researchTable": 60,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 60,
-      "totalScrap": 240
-    }
+    "workbench": null
   },
   "-803263829": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 120
-    }
+    "workbench": null
   },
   "-1488398114": {
     "researchTable": 10,
@@ -1637,27 +949,15 @@
   },
   "-1588628467": {
     "researchTable": 30,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 30,
-      "totalScrap": 330
-    }
+    "workbench": null
   },
   "-1950721390": {
     "researchTable": 15,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 15,
-      "totalScrap": 165
-    }
+    "workbench": null
   },
   "-216999575": {
     "researchTable": 30,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 30,
-      "totalScrap": 210
-    }
+    "workbench": null
   },
   "-1882497808": {
     "researchTable": 10,
@@ -1685,59 +985,31 @@
   },
   "-1056824343": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 180
-    }
+    "workbench": null
   },
   "-502177121": {
     "researchTable": 30,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 30,
-      "totalScrap": 180
-    }
+    "workbench": null
   },
   "-765183617": {
     "researchTable": 60,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 60,
-      "totalScrap": 405
-    }
+    "workbench": null
   },
   "-1519126340": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 210
-    }
+    "workbench": null
   },
   "-1196547867": {
     "researchTable": 30,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 30,
-      "totalScrap": 285
-    }
+    "workbench": null
   },
   "-784870360": {
     "researchTable": 30,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 30,
-      "totalScrap": 165
-    }
+    "workbench": null
   },
   "-1448252298": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 150
-    }
+    "workbench": null
   },
   "-1673693549": {
     "researchTable": 30,
@@ -1749,51 +1021,27 @@
   },
   "-1321651331": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-1607980696",
-      "scrap": 60,
-      "totalScrap": 480
-    }
+    "workbench": null
   },
   "-592016202": {
     "researchTable": 120,
-    "workbench": {
-      "type": "-1607980696",
-      "scrap": 120,
-      "totalScrap": 600
-    }
+    "workbench": null
   },
   "-484006286": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 690
-    }
+    "workbench": null
   },
   "-1215753368": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 690
-    }
+    "workbench": null
   },
   "-936921910": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 480
-    }
+    "workbench": null
   },
   "-939424778": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 150
-    }
+    "workbench": null
   },
   "-196667575": {
     "researchTable": 10,
@@ -1801,35 +1049,19 @@
   },
   "-1880231361": {
     "researchTable": 60,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 60,
-      "totalScrap": 240
-    }
+    "workbench": null
   },
   "-265292885": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 180
-    }
+    "workbench": null
   },
   "-1166712463": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 195
-    }
+    "workbench": null
   },
   "-486432631": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 960
-    }
+    "workbench": null
   },
   "-1999722522": {
     "researchTable": 10,
@@ -1837,19 +1069,11 @@
   },
   "-148794216": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 240
-    }
+    "workbench": null
   },
   "-1767794021": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 1050
-    }
+    "workbench": null
   },
   "-265876753": {
     "researchTable": 10,
@@ -1857,51 +1081,27 @@
   },
   "-19318653": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 600
-    }
+    "workbench": null
   },
   "-839576748": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 240
-    }
+    "workbench": null
   },
   "-1252059217": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 60
-    }
+    "workbench": null
   },
   "-1507239837": {
     "researchTable": 30,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 30,
-      "totalScrap": 210
-    }
+    "workbench": null
   },
   "-1102429027": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 195
-    }
+    "workbench": null
   },
   "-1778159885": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 195
-    }
+    "workbench": null
   },
   "-1773144852": {
     "researchTable": 10,
@@ -1909,43 +1109,23 @@
   },
   "-92315244": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 570
-    }
+    "workbench": null
   },
   "-691113464": {
     "researchTable": 120,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 120,
-      "totalScrap": 690
-    }
+    "workbench": null
   },
   "-967648160": {
     "researchTable": 120,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 120,
-      "totalScrap": 570
-    }
+    "workbench": null
   },
   "-335089230": {
     "researchTable": 60,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 60,
-      "totalScrap": 330
-    }
+    "workbench": null
   },
   "-1802083073": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 285
-    }
+    "workbench": null
   },
   "-1023065463": {
     "researchTable": 10,
@@ -1953,75 +1133,39 @@
   },
   "-1841918730": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 1170
-    }
+    "workbench": null
   },
   "-1214542497": {
     "researchTable": 120,
-    "workbench": {
-      "type": "-1607980696",
-      "scrap": 120,
-      "totalScrap": 660
-    }
+    "workbench": null
   },
   "-1663759755": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 360
-    }
+    "workbench": null
   },
   "-218009552": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 1050
-    }
+    "workbench": null
   },
   "-1989600732": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 60
-    }
+    "workbench": null
   },
   "-143132326": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 165
-    }
+    "workbench": null
   },
   "-1691396643": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 690
-    }
+    "workbench": null
   },
   "-44876289": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 195
-    }
+    "workbench": null
   },
   "-2012470695": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 45
-    }
+    "workbench": null
   },
   "-963819285": {
     "researchTable": 30,
@@ -2029,19 +1173,11 @@
   },
   "-1987565603": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 600
-    }
+    "workbench": null
   },
   "-1163532624": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 90
-    }
+    "workbench": null
   },
   "-850982208": {
     "researchTable": 10,
@@ -2049,51 +1185,27 @@
   },
   "-1693832478": {
     "researchTable": 60,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 60,
-      "totalScrap": 300
-    }
+    "workbench": null
   },
   "-1992717673": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 390
-    }
+    "workbench": null
   },
   "-1100168350": {
     "researchTable": 30,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 30,
-      "totalScrap": 240
-    }
+    "workbench": null
   },
   "-798293154": {
     "researchTable": 30,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 30,
-      "totalScrap": 210
-    }
+    "workbench": null
   },
   "-110921842": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 330
-    }
+    "workbench": null
   },
   "-1469578201": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 30
-    }
+    "workbench": null
   },
   "-946369541": {
     "researchTable": 10,
@@ -2101,19 +1213,11 @@
   },
   "-89874794": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 255
-    }
+    "workbench": null
   },
   "-1966748496": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 285
-    }
+    "workbench": null
   },
   "-1137865085": {
     "researchTable": 10,
@@ -2121,27 +1225,15 @@
   },
   "-586784898": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 30
-    }
+    "workbench": null
   },
   "-75264812": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 90
-    }
+    "workbench": null
   },
   "-493159321": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 270
-    }
+    "workbench": null
   },
   "-1819233322": {
     "researchTable": 10,
@@ -2149,27 +1241,15 @@
   },
   "-746647361": {
     "researchTable": 30,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 30,
-      "totalScrap": 315
-    }
+    "workbench": null
   },
   "-194953424": {
     "researchTable": 120,
-    "workbench": {
-      "type": "-1607980696",
-      "scrap": 120,
-      "totalScrap": 540
-    }
+    "workbench": null
   },
   "-1199897169": {
     "researchTable": 15,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 15,
-      "totalScrap": 165
-    }
+    "workbench": null
   },
   "-148229307": {
     "researchTable": 10,
@@ -2181,19 +1261,11 @@
   },
   "-1199897172": {
     "researchTable": 15,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 15,
-      "totalScrap": 180
-    }
+    "workbench": null
   },
   "-819720157": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 225
-    }
+    "workbench": null
   },
   "-1341272471": {
     "researchTable": 10,
@@ -2213,35 +1285,19 @@
   },
   "-1539025626": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 60
-    }
+    "workbench": null
   },
   "-482348853": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 255
-    }
+    "workbench": null
   },
   "-759279626": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 600
-    }
+    "workbench": null
   },
   "-1405508498": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 750
-    }
+    "workbench": null
   },
   "-2097376851": {
     "researchTable": 10,
@@ -2249,91 +1305,47 @@
   },
   "-1518883088": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 255
-    }
+    "workbench": null
   },
   "-781866273": {
     "researchTable": 15,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 15,
-      "totalScrap": 525
-    }
+    "workbench": null
   },
   "-1286302544": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 180
-    }
+    "workbench": null
   },
   "-1302129395": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 120
-    }
+    "workbench": null
   },
   "-1127003365": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 600
-    }
+    "workbench": null
   },
   "-357442017": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 600
-    }
+    "workbench": null
   },
   "-952411326": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 165
-    }
+    "workbench": null
   },
   "-365097295": {
     "researchTable": 30,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 30,
-      "totalScrap": 270
-    }
+    "workbench": null
   },
   "-2049214035": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 165
-    }
+    "workbench": null
   },
   "-956706906": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 180
-    }
+    "workbench": null
   },
   "-1429456799": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 210
-    }
+    "workbench": null
   },
   "-892718768": {
     "researchTable": 10,
@@ -2341,11 +1353,7 @@
   },
   "-1827561369": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 870
-    }
+    "workbench": null
   },
   "-594596146": {
     "researchTable": 30,
@@ -2353,139 +1361,75 @@
   },
   "-1736356576": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 195
-    }
+    "workbench": null
   },
   "-1044468317": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 285
-    }
+    "workbench": null
   },
   "-566907190": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 270
-    }
+    "workbench": null
   },
   "-699558439": {
     "researchTable": 15,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 15,
-      "totalScrap": 105
-    }
+    "workbench": null
   },
   "-2002277461": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 150
-    }
+    "workbench": null
   },
   "-742865266": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-1607980696",
-      "scrap": 60,
-      "totalScrap": 780
-    }
+    "workbench": null
   },
   "-458565393": {
     "researchTable": 30,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 30,
-      "totalScrap": 150
-    }
+    "workbench": null
   },
   "-1985799200": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 90
-    }
+    "workbench": null
   },
   "-262590403": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 90
-    }
+    "workbench": null
   },
   "-1978999529": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 315
-    }
+    "workbench": null
   },
   "-1506397857": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 30
-    }
+    "workbench": null
   },
   "-1780802565": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 150
-    }
+    "workbench": null
   },
   "-384243979": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 1140
-    }
+    "workbench": null
   },
   "-559599960": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 105
-    }
+    "workbench": null
   },
   "-1878475007": {
     "researchTable": 60,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 60,
-      "totalScrap": 510
-    }
+    "workbench": null
   },
   "-948291630": {
     "researchTable": 30,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 30,
-      "totalScrap": 225
-    }
+    "workbench": null
   },
   "-904863145": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 930
-    }
+    "workbench": null
+  },
+  "-1953695556": {
+    "researchTable": 10,
+    "workbench": null
   },
   "-2067472972": {
     "researchTable": 10,
@@ -2493,27 +1437,15 @@
   },
   "-2025184684": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 60
-    }
+    "workbench": null
   },
   "-1695367501": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 75
-    }
+    "workbench": null
   },
   "-1290278434": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 345
-    }
+    "workbench": null
   },
   "-855748505": {
     "researchTable": 10,
@@ -2525,11 +1457,7 @@
   },
   "-348232115": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-1607980696",
-      "scrap": 60,
-      "totalScrap": 120
-    }
+    "workbench": null
   },
   "-1754948969": {
     "researchTable": 10,
@@ -2537,35 +1465,19 @@
   },
   "-2115299615": {
     "researchTable": 15,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 15,
-      "totalScrap": 195
-    }
+    "workbench": null
   },
   "-1293296287": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 450
-    }
+    "workbench": null
   },
   "-158718378": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 180
-    }
+    "workbench": null
   },
   "-692338819": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 120
-    }
+    "workbench": null
   },
   "-1850297170": {
     "researchTable": 10,
@@ -2573,11 +1485,7 @@
   },
   "-132247350": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 135
-    }
+    "workbench": null
   },
   "-1138208076": {
     "researchTable": 10,
@@ -2585,91 +1493,47 @@
   },
   "-695978112": {
     "researchTable": 30,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 30,
-      "totalScrap": 300
-    }
+    "workbench": null
   },
   "-582782051": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 210
-    }
+    "workbench": null
   },
   "-48090175": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 75
-    }
+    "workbench": null
   },
   "-1659598760": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 405
-    }
+    "workbench": null
   },
   "-1517740219": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 75
-    }
+    "workbench": null
   },
   "-1800345240": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 90
-    }
+    "workbench": null
   },
   "-1100422738": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 180
-    }
+    "workbench": null
   },
   "-563624462": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 135
-    }
+    "workbench": null
   },
   "-781014061": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 165
-    }
+    "workbench": null
   },
   "-1866909924": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 135
-    }
+    "workbench": null
   },
   "-1535621066": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 120
-    }
+    "workbench": null
   },
   "-1583967946": {
     "researchTable": 10,
@@ -2677,35 +1541,19 @@
   },
   "-1049172752": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 300
-    }
+    "workbench": null
   },
   "-1614955425": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 210
-    }
+    "workbench": null
   },
   "-626174997": {
     "researchTable": 60,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 60,
-      "totalScrap": 360
-    }
+    "workbench": null
   },
   "-1758372725": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 60,
-      "totalScrap": 810
-    }
+    "workbench": null
   },
   "-97956382": {
     "researchTable": 10,
@@ -2713,83 +1561,43 @@
   },
   "-1671551935": {
     "researchTable": 30,
-    "workbench": {
-      "type": "-41896755",
-      "scrap": 30,
-      "totalScrap": 1200
-    }
+    "workbench": null
   },
   "-280812482": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 45
-    }
+    "workbench": null
   },
   "-1478445584": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 75
-    }
+    "workbench": null
   },
   "-463122489": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 210
-    }
+    "workbench": null
   },
   "-1863559151": {
     "researchTable": 15,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 15,
-      "totalScrap": 150
-    }
+    "workbench": null
   },
   "-1284169891": {
     "researchTable": 30,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 30,
-      "totalScrap": 300
-    }
+    "workbench": null
   },
   "-379403794": {
     "researchTable": 60,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 60,
-      "totalScrap": 75
-    }
+    "workbench": null
   },
   "-1367281941": {
     "researchTable": 30,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 30,
-      "totalScrap": 345
-    }
+    "workbench": null
   },
   "-132516482": {
     "researchTable": 60,
-    "workbench": {
-      "type": "-1607980696",
-      "scrap": 60,
-      "totalScrap": 180
-    }
+    "workbench": null
   },
   "-1819763926": {
     "researchTable": 60,
-    "workbench": {
-      "type": "210787554",
-      "scrap": 60,
-      "totalScrap": 405
-    }
+    "workbench": null
   },
   "-1478212975": {
     "researchTable": 10,
@@ -2813,11 +1621,7 @@
   },
   "-1023374709": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 195
-    }
+    "workbench": null
   },
   "-180129657": {
     "researchTable": 10,
@@ -2825,11 +1629,7 @@
   },
   "-593892112": {
     "researchTable": 60,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 60,
-      "totalScrap": 150
-    }
+    "workbench": null
   },
   "-1234735557": {
     "researchTable": 10,
@@ -2837,22 +1637,18 @@
   },
   "-92759291": {
     "researchTable": 15,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 15,
-      "totalScrap": 180
-    }
+    "workbench": null
   },
   "-316250604": {
     "researchTable": 60,
-    "workbench": {
-      "type": "1524187186",
-      "scrap": 60,
-      "totalScrap": 120
-    }
+    "workbench": null
   },
   "-1183726687": {
     "researchTable": 10,
+    "workbench": null
+  },
+  "-593892104": {
+    "researchTable": 60,
     "workbench": null
   }
 }

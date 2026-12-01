@@ -534,11 +534,6 @@
         "name": "Basic Crafting Quality Tea",
         "description": "A basic crafting tea. provides hydration and increases the chances of a higher quality crafting outcome for a short time."
     },
-    "374496151": {
-        "shortname": "charity.plushie.05",
-        "name": "Humane World Charity 2026 Plushie",
-        "description": "TEXT TBD"
-    },
     "375473148": {
         "shortname": "scraptransportheli",
         "name": "Scrap Transport Helicopter",
@@ -3269,11 +3264,6 @@
         "name": "Abyss Vertical Storage Tank",
         "description": "Vertical Abyss container taken from the depths of the ocean"
     },
-    "-1896395719": {
-        "shortname": "blueprintbook",
-        "name": "Blueprint Book",
-        "description": "A bound collection of precise schematics, used to research Workbench Level 3 items on the tech tree."
-    },
     "-1498613415": {
         "shortname": "advancedcoolingtea",
         "name": "Advanced Cooling Tea",
@@ -3514,11 +3504,6 @@
         "name": "Base single shelves",
         "description": "Base single shelves"
     },
-    "-143481979": {
-        "shortname": "blueprintfragment",
-        "name": "Blueprint Fragment",
-        "description": "Damaged diagrams containing partial information, used to research Workbench Level 1 items on the tech tree.\n\n10 Blueprint Fragments can be pieced together to make a Blueprint Page."
-    },
     "-1274093662": {
         "shortname": "bathtub.planter",
         "name": "Bath Tub Planter",
@@ -3608,6 +3593,16 @@
         "shortname": "blueprintbase",
         "name": "Blueprint",
         "description": "Blueprint"
+    },
+    "-1896395719": {
+        "shortname": "blueprintbook",
+        "name": "Blueprint Book",
+        "description": "A bound collection of precise schematics, used to research Workbench Level 3 items on the tech tree."
+    },
+    "-143481979": {
+        "shortname": "blueprintfragment",
+        "name": "Blueprint Fragment",
+        "description": "Damaged diagrams containing partial information, used to research Workbench Level 1 items on the tech tree.\n\n10 Blueprint Fragments can be pieced together to make a Blueprint Page."
     },
     "-1716287874": {
         "shortname": "blueprintpage",

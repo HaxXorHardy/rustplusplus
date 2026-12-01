@@ -288,6 +288,12 @@
         "quantity": "3–8"
       }
     ],
+    "Armored Stairs Spiral Triangle": [
+      {
+        "id": "317398316",
+        "quantity": "3–8"
+      }
+    ],
     "Armored Steps": [
       {
         "id": "317398316",
@@ -397,6 +403,12 @@
       }
     ],
     "Metal Stairs Spiral": [
+      {
+        "id": "69511070",
+        "quantity": "20–67"
+      }
+    ],
+    "Metal Stairs Spiral Triangle": [
       {
         "id": "69511070",
         "quantity": "20–67"
@@ -516,6 +528,12 @@
         "quantity": "30–100"
       }
     ],
+    "Stone Stairs Spiral Triangle": [
+      {
+        "id": "-2099697608",
+        "quantity": "30–100"
+      }
+    ],
     "Stone Steps": [
       {
         "id": "-2099697608",
@@ -630,6 +648,12 @@
         "quantity": "5–17"
       }
     ],
+    "Twig Stairs Spiral Triangle": [
+      {
+        "id": "-151838493",
+        "quantity": "5–17"
+      }
+    ],
     "Twig Steps": [
       {
         "id": "-151838493",
@@ -739,6 +763,12 @@
       }
     ],
     "Wooden Stairs Spiral": [
+      {
+        "id": "-151838493",
+        "quantity": "20–67"
+      }
+    ],
+    "Wooden Stairs Spiral Triangle": [
       {
         "id": "-151838493",
         "quantity": "20–67"
