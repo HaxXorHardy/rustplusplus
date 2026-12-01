@@ -2019,6 +2019,10 @@
     "time": 300,
     "timeString": "5 min"
   },
+  "2125127001": {
+    "time": 2400,
+    "timeString": "40 min"
+  },
   "2126889441": {
     "time": 300,
     "timeString": "5 min"
@@ -2078,10 +2082,6 @@
   "-1729415579": {
     "time": 2400,
     "timeString": "40 min"
-  },
-  "-1896395719": {
-    "time": 3600,
-    "timeString": "1 hour"
   },
   "-1498613415": {
     "time": 1200,
@@ -2187,10 +2187,6 @@
     "time": 1200,
     "timeString": "20 min"
   },
-  "-143481979": {
-    "time": 3600,
-    "timeString": "1 hour"
-  },
   "-1260229965": {
     "time": 1200,
     "timeString": "20 min"
@@ -2278,6 +2274,18 @@
   "-586342290": {
     "time": 1200,
     "timeString": "20 min"
+  },
+  "-1896395719": {
+    "time": 3600,
+    "timeString": "1 hour"
+  },
+  "-143481979": {
+    "time": 3600,
+    "timeString": "1 hour"
+  },
+  "-1716287874": {
+    "time": 3600,
+    "timeString": "1 hour"
   },
   "-321247698": {
     "time": 1200,
@@ -3531,6 +3539,10 @@
     "time": 300,
     "timeString": "5 min"
   },
+  "-1540865198": {
+    "time": 300,
+    "timeString": "5 min"
+  },
   "-1188678681": {
     "time": 300,
     "timeString": "5 min"
@@ -3666,6 +3678,10 @@
   "-904863145": {
     "time": 2400,
     "timeString": "40 min"
+  },
+  "-1953695556": {
+    "time": 300,
+    "timeString": "5 min"
   },
   "-1994909036": {
     "time": 1200,
@@ -4186,6 +4202,10 @@
   "-1183726687": {
     "time": 300,
     "timeString": "5 min"
+  },
+  "-593892104": {
+    "time": 2400,
+    "timeString": "40 min"
   },
   "-41896755": {
     "time": 1200,

@@ -26902,6 +26902,87 @@
       ]
     }
   },
+  "2125127001": {
+    "recycler": {
+      "efficiency": "0.5",
+      "yield": [
+        {
+          "id": "317398316",
+          "probability": 1,
+          "quantity": 15
+        },
+        {
+          "id": "-1021495308",
+          "probability": 1,
+          "quantity": 1
+        }
+      ]
+    },
+    "shredder": {
+      "efficiency": null,
+      "yield": []
+    },
+    "safe-zone-recycler": {
+      "efficiency": "0.4",
+      "yield": [
+        {
+          "id": "317398316",
+          "probability": 1,
+          "quantity": 12
+        },
+        {
+          "id": "-1021495308",
+          "probability": 0.8,
+          "quantity": 1
+        }
+      ]
+    },
+    "red-power-plant-recycler": {
+      "efficiency": "0.75",
+      "yield": [
+        {
+          "id": "317398316",
+          "probability": 1,
+          "quantity": 22
+        },
+        {
+          "id": "-1021495308",
+          "probability": 1,
+          "quantity": 1
+        },
+        {
+          "id": "317398316",
+          "probability": 0.5,
+          "quantity": 1
+        },
+        {
+          "id": "-1021495308",
+          "probability": 0.5,
+          "quantity": 1
+        }
+      ]
+    },
+    "charged-green-recycler": {
+      "efficiency": "0.6",
+      "yield": [
+        {
+          "id": "317398316",
+          "probability": 1,
+          "quantity": 18
+        },
+        {
+          "id": "-1021495308",
+          "probability": 1,
+          "quantity": 1
+        },
+        {
+          "id": "-1021495308",
+          "probability": 0.2,
+          "quantity": 1
+        }
+      ]
+    }
+  },
   "2126889441": {
     "recycler": {
       "efficiency": "0.5",
@@ -49128,6 +49209,62 @@
       ]
     }
   },
+  "-1953695556": {
+    "recycler": {
+      "efficiency": "0.5",
+      "yield": [
+        {
+          "id": "1882709339",
+          "probability": 1,
+          "quantity": 1
+        }
+      ]
+    },
+    "shredder": {
+      "efficiency": null,
+      "yield": []
+    },
+    "safe-zone-recycler": {
+      "efficiency": "0.4",
+      "yield": [
+        {
+          "id": "1882709339",
+          "probability": 0.8,
+          "quantity": 1
+        }
+      ]
+    },
+    "red-power-plant-recycler": {
+      "efficiency": "0.75",
+      "yield": [
+        {
+          "id": "1882709339",
+          "probability": 1,
+          "quantity": 1
+        },
+        {
+          "id": "1882709339",
+          "probability": 0.5,
+          "quantity": 1
+        }
+      ]
+    },
+    "charged-green-recycler": {
+      "efficiency": "0.6",
+      "yield": [
+        {
+          "id": "1882709339",
+          "probability": 1,
+          "quantity": 1
+        },
+        {
+          "id": "1882709339",
+          "probability": 0.2,
+          "quantity": 1
+        }
+      ]
+    }
+  },
   "-1994909036": {
     "recycler": {
       "efficiency": "0.5",
@@ -56284,6 +56421,52 @@
       ]
     }
   },
+  "-593892104": {
+    "recycler": {
+      "efficiency": "0.5",
+      "yield": [
+        {
+          "id": "204391867",
+          "probability": 1,
+          "quantity": 10
+        }
+      ]
+    },
+    "shredder": {
+      "efficiency": null,
+      "yield": []
+    },
+    "safe-zone-recycler": {
+      "efficiency": "0.4",
+      "yield": [
+        {
+          "id": "204391867",
+          "probability": 1,
+          "quantity": 8
+        }
+      ]
+    },
+    "red-power-plant-recycler": {
+      "efficiency": "0.75",
+      "yield": [
+        {
+          "id": "204391867",
+          "probability": 1,
+          "quantity": 15
+        }
+      ]
+    },
+    "charged-green-recycler": {
+      "efficiency": "0.6",
+      "yield": [
+        {
+          "id": "204391867",
+          "probability": 1,
+          "quantity": 12
+        }
+      ]
+    }
+  },
   "-41896755": {
     "recycler": {
       "efficiency": "0.5",
@@ -56296,15 +56479,10 @@
         {
           "id": "317398316",
           "probability": 1,
-          "quantity": 10
+          "quantity": 12
         },
         {
-          "id": "-143481979",
-          "probability": 1,
-          "quantity": 2
-        },
-        {
-          "id": "-143481979",
+          "id": "317398316",
           "probability": 0.5,
           "quantity": 1
         }
@@ -56325,12 +56503,7 @@
         {
           "id": "317398316",
           "probability": 1,
-          "quantity": 8
-        },
-        {
-          "id": "-143481979",
-          "probability": 1,
-          "quantity": 2
+          "quantity": 10
         }
       ]
     },
@@ -56345,15 +56518,10 @@
         {
           "id": "317398316",
           "probability": 1,
-          "quantity": 15
+          "quantity": 18
         },
         {
-          "id": "-143481979",
-          "probability": 1,
-          "quantity": 3
-        },
-        {
-          "id": "-143481979",
+          "id": "317398316",
           "probability": 0.75,
           "quantity": 1
         }
@@ -56370,12 +56538,7 @@
         {
           "id": "317398316",
           "probability": 1,
-          "quantity": 12
-        },
-        {
-          "id": "-143481979",
-          "probability": 1,
-          "quantity": 3
+          "quantity": 15
         }
       ]
     }
@@ -56393,16 +56556,6 @@
           "id": "317398316",
           "probability": 1,
           "quantity": 50
-        },
-        {
-          "id": "-1896395719",
-          "probability": 1,
-          "quantity": 2
-        },
-        {
-          "id": "-1896395719",
-          "probability": 0.5,
-          "quantity": 1
         }
       ]
     },
@@ -56422,11 +56575,6 @@
           "id": "317398316",
           "probability": 1,
           "quantity": 40
-        },
-        {
-          "id": "-1896395719",
-          "probability": 1,
-          "quantity": 2
         }
       ]
     },
@@ -56442,16 +56590,6 @@
           "id": "317398316",
           "probability": 1,
           "quantity": 75
-        },
-        {
-          "id": "-1896395719",
-          "probability": 1,
-          "quantity": 3
-        },
-        {
-          "id": "-1896395719",
-          "probability": 0.75,
-          "quantity": 1
         }
       ]
     },
@@ -56467,11 +56605,6 @@
           "id": "317398316",
           "probability": 1,
           "quantity": 60
-        },
-        {
-          "id": "-1896395719",
-          "probability": 1,
-          "quantity": 3
         }
       ]
     }

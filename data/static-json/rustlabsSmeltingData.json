@@ -1397,24 +1397,6 @@
       "timeString": "0.40 sec"
     },
     {
-      "fromId": "1536610005",
-      "woodQuantity": 0,
-      "toId": "-682687162",
-      "toQuantity": 1,
-      "toProbability": 1,
-      "time": 12,
-      "timeString": "12 sec"
-    },
-    {
-      "fromId": "813023040",
-      "woodQuantity": 0,
-      "toId": "1827479659",
-      "toQuantity": 1,
-      "toProbability": 1,
-      "time": 12,
-      "timeString": "12 sec"
-    },
-    {
       "fromId": "1655979682",
       "woodQuantity": 0,
       "toId": "69511070",
@@ -1469,24 +1451,6 @@
       "toProbability": 1,
       "time": 0.67,
       "timeString": "0.67 sec"
-    },
-    {
-      "fromId": "1536610005",
-      "woodQuantity": 10,
-      "toId": "-682687162",
-      "toQuantity": 1,
-      "toProbability": 1,
-      "time": 20,
-      "timeString": "20 sec"
-    },
-    {
-      "fromId": "813023040",
-      "woodQuantity": 10,
-      "toId": "1827479659",
-      "toQuantity": 1,
-      "toProbability": 1,
-      "time": 20,
-      "timeString": "20 sec"
     },
     {
       "fromId": "1655979682",
@@ -1826,24 +1790,6 @@
       "timeString": "0.13 sec"
     },
     {
-      "fromId": "1536610005",
-      "woodQuantity": 2,
-      "toId": "-682687162",
-      "toQuantity": 1,
-      "toProbability": 1,
-      "time": 4,
-      "timeString": "4 sec"
-    },
-    {
-      "fromId": "813023040",
-      "woodQuantity": 2,
-      "toId": "1827479659",
-      "toQuantity": 1,
-      "toProbability": 1,
-      "time": 4,
-      "timeString": "4 sec"
-    },
-    {
       "fromId": "1655979682",
       "woodQuantity": 1,
       "toId": "69511070",
@@ -1880,24 +1826,6 @@
       "toProbability": 1,
       "time": 3.33,
       "timeString": "3.33 sec"
-    },
-    {
-      "fromId": "1536610005",
-      "woodQuantity": 13.33,
-      "toId": "-682687162",
-      "toQuantity": 1,
-      "toProbability": 1,
-      "time": 20,
-      "timeString": "20 sec"
-    },
-    {
-      "fromId": "813023040",
-      "woodQuantity": 13.33,
-      "toId": "1827479659",
-      "toQuantity": 1,
-      "toProbability": 1,
-      "time": 20,
-      "timeString": "20 sec"
     },
     {
       "fromId": "1655979682",
