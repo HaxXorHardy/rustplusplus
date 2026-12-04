@@ -62,6 +62,21 @@ Test.describe('settings per guild (Discord) before the environment', () => {
         Assert.strictEqual(GuildSettings.timeZone('guild'), 'Europe/Berlin');
     });
 
+    Test.it('the raid quiet time: the guild setting, else the environment, never below one minute', (t) => {
+        withGuild(t, {});
+        Assert.strictEqual(GuildSettings.raidQuietMinutes('guild'), Config.general.raidQuietMinutes);
+        Assert.ok(GuildSettings.RAID_QUIET_OPTIONS.includes(30));
+    });
+
+    Test.it('the raid quiet time follows the guild setting in the raid handler', (t) => {
+        withGuild(t, { raidQuietMinutes: 10 });
+        const rustplus = { guildId: 'guild', serverId: 'server', team: { allOffline: true } };
+
+        RaidHandler.onAlarm(rustplus, 7, 1000000);
+        Assert.strictEqual(RaidHandler.takeFinishedRaid(rustplus, 1000000 + 10 * 60000 - 1), null);
+        Assert.ok(RaidHandler.takeFinishedRaid(rustplus, 1000000 + 10 * 60000) !== null);
+    });
+
     Test.it('ignores an invalid time zone', (t) => {
         withGuild(t, { timeZone: 'Mars/Olympus' });
         Assert.strictEqual(GuildSettings.timeZone('guild'), 'UTC');

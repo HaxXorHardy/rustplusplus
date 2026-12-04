@@ -399,6 +399,20 @@ module.exports = {
         }));
     },
 
+    getRaidQuietSelectMenu: function (guildId, minutes) {
+        const intl = (key, variables) => Client.client.intlGet(guildId, key, variables);
+
+        return new Discord.ActionRowBuilder().addComponents(module.exports.getSelectMenu({
+            customId: 'RaidQuiet',
+            placeholder: intl('settingCurrent', { value: `${minutes} min` }),
+            options: GuildSettings.RAID_QUIET_OPTIONS.map((m) => ({
+                label: `${m} min`,
+                description: intl('raidQuietOption', { minutes: `${m}` }),
+                value: `${m}`
+            }))
+        }));
+    },
+
     getUpkeepWarningSelectMenu: function (guildId, hours) {
         const intl = (key, variables) => Client.client.intlGet(guildId, key, variables);
         const label = (h) => (h === 0 ? intl('offCap') : `${h} h`);

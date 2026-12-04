@@ -22,6 +22,7 @@ const Assert = require('node:assert');
 const Test = require('node:test');
 
 const Config = require('../config');
+const GuildSettings = require('../src/util/guildSettings.js');
 const RaidHandler = require('../src/handlers/raidHandler.js');
 
 function rustplus(allOffline) {
@@ -100,8 +101,9 @@ Test.describe('raid handler', () => {
         rp.team.allOffline = false;
         RaidHandler.onAlarm(rp, 7, t0 + 120000);
 
-        Assert.strictEqual(RaidHandler.takeFinishedRaid(rp, t0 + 120000 + RaidHandler.RAID_QUIET_MS - 1), null);
-        const raid = RaidHandler.takeFinishedRaid(rp, t0 + 120000 + RaidHandler.RAID_QUIET_MS);
+        const quietMs = GuildSettings.raidQuietMinutes('guild') * 60000;
+        Assert.strictEqual(RaidHandler.takeFinishedRaid(rp, t0 + 120000 + quietMs - 1), null);
+        const raid = RaidHandler.takeFinishedRaid(rp, t0 + 120000 + quietMs);
         Assert.deepStrictEqual(raid.alarms, { 7: 2, 8: 1 });
         Assert.deepStrictEqual(raid.cameOnline.map((e) => e.name), ['ELMALO']);
         Assert.strictEqual(RaidHandler.currentRaid(rp), null);

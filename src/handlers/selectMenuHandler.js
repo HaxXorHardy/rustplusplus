@@ -118,12 +118,15 @@ module.exports = async (client, interaction) => {
             components: [DiscordSelectMenus.getCommandDelaySelectMenu(guildId, interaction.values[0])]
         });
     }
-    else if (interaction.customId === 'AlarmCooldown' || interaction.customId === 'UpkeepWarning' ||
-        interaction.customId === 'TimeZone') {
+    else if (interaction.customId === 'AlarmCooldown' || interaction.customId === 'RaidQuiet' ||
+        interaction.customId === 'UpkeepWarning' || interaction.customId === 'TimeZone') {
         const value = interaction.values[0];
 
         if (interaction.customId === 'AlarmCooldown') {
             instance.generalSettings.alarmCooldownSeconds = Number(value);
+        }
+        else if (interaction.customId === 'RaidQuiet') {
+            instance.generalSettings.raidQuietMinutes = Number(value);
         }
         else if (interaction.customId === 'UpkeepWarning') {
             instance.generalSettings.upkeepWarningHours = Number(value);
@@ -140,9 +143,11 @@ module.exports = async (client, interaction) => {
 
         const component = interaction.customId === 'AlarmCooldown' ?
             DiscordSelectMenus.getAlarmCooldownSelectMenu(guildId, GuildSettings.alarmCooldownSeconds(guildId)) :
-            interaction.customId === 'UpkeepWarning' ?
-                DiscordSelectMenus.getUpkeepWarningSelectMenu(guildId, GuildSettings.upkeepWarningHours(guildId)) :
-                DiscordSelectMenus.getTimeZoneSelectMenu(guildId, GuildSettings.timeZone(guildId));
+            interaction.customId === 'RaidQuiet' ?
+                DiscordSelectMenus.getRaidQuietSelectMenu(guildId, GuildSettings.raidQuietMinutes(guildId)) :
+                interaction.customId === 'UpkeepWarning' ?
+                    DiscordSelectMenus.getUpkeepWarningSelectMenu(guildId, GuildSettings.upkeepWarningHours(guildId)) :
+                    DiscordSelectMenus.getTimeZoneSelectMenu(guildId, GuildSettings.timeZone(guildId));
 
         await client.interactionUpdate(interaction, { components: [component] });
     }

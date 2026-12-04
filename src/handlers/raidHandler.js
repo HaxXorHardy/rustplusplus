@@ -25,8 +25,8 @@
       one says how many were left out (a raid used to flood the activity channel),
     - escalation: an alarm that fires ESCALATE_AFTER times within ESCALATION_WINDOW_MS mentions @everyone,
     - raid mode: an alarm while nobody of the team is online starts a raid - the registered Discord users get a direct
-      message (once per raid), the teammates that come online are noted, and after RAID_QUIET_MS without an alarm a
-      raid report goes to the activity channel.
+      message (once per raid), the teammates that come online are noted, and after the quiet time without an alarm a
+      raid report goes to the activity channel. The quiet time is a guild setting (RPP_RAID_QUIET_MINUTES, default 30).
 
     Everything is in memory per guild and server; a restart forgets a running raid.
 */
@@ -35,8 +35,6 @@ const GuildSettings = require('../util/guildSettings.js');
 
 const ESCALATION_WINDOW_MS = 5 * 60 * 1000;
 const ESCALATE_AFTER = 2;
-const RAID_QUIET_MS = 10 * 60 * 1000;
-
 const states = new Map();   /* `${guildId}:${serverId}` -> { alarms: { [id]: { lastPostedMs, suppressed, times } }, raid } */
 
 function stateOf(guildId, serverId) {
@@ -114,10 +112,10 @@ function onTeamOnline(rustplus, name, now = Date.now()) {
     state.raid.cameOnline.push({ name: `${name}`, atMs: now });
 }
 
-/* Every poll: a raid without an alarm for RAID_QUIET_MS is over. Returns the finished raid, or null. */
+/* Every poll: a raid without an alarm for the quiet time of the guild is over. Returns the finished raid, or null. */
 function takeFinishedRaid(rustplus, now = Date.now()) {
     const state = states.get(`${rustplus.guildId}:${rustplus.serverId}`);
-    if (!state || state.raid === null || now - state.raid.lastAlarmMs < RAID_QUIET_MS) return null;
+    if (!state || state.raid === null || now - state.raid.lastAlarmMs < GuildSettings.raidQuietMinutes(rustplus.guildId) * 60000) return null;
 
     const raid = state.raid;
     state.raid = null;
@@ -136,7 +134,7 @@ async function handler(rustplus, client) {
 
     const DiscordMessages = require('../discordTools/discordMessages.js');
     rustplus.log(client.intlGet(null, 'infoCap'),
-        `The raid alarm of ${rustplus.serverId} is quiet for ${RAID_QUIET_MS / 60000} minutes, the raid report is posted.`);
+        `The raid alarm of ${rustplus.serverId} is quiet for ${GuildSettings.raidQuietMinutes(rustplus.guildId)} minutes, the raid report is posted.`);
     await DiscordMessages.sendRaidReportMessage(rustplus.guildId, rustplus.serverId, raid);
 }
 
@@ -153,7 +151,6 @@ function reset() {
 module.exports = {
     ESCALATION_WINDOW_MS: ESCALATION_WINDOW_MS,
     ESCALATE_AFTER: ESCALATE_AFTER,
-    RAID_QUIET_MS: RAID_QUIET_MS,
     onAlarm: onAlarm,
     onTeamOnline: onTeamOnline,
     takeFinishedRaid: takeFinishedRaid,

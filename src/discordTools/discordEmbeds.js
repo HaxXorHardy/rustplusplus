@@ -734,7 +734,11 @@ module.exports = {
         return module.exports.getEmbed({
             title: `🛡️ ${intl('raidReportTitle', { server: server.title })}`,
             color: Constants.COLOR_DEFAULT,
-            description: `${intl('raidReportTime', { start: at(raid.startedMs), end: at(raid.lastAlarmMs) })}`,
+            description: `${intl('raidReportTime', {
+                start: at(raid.startedMs),
+                end: at(raid.lastAlarmMs),
+                minutes: `${GuildSettings.raidQuietMinutes(guildId)}`
+            })}`,
             fields: [
                 { name: intl('raidReportAlarms'), value: alarmLines.join('\n') || '-', inline: true },
                 { name: intl('raidReportCameOnline'), value: onlineLines.join('\n') || intl('none'), inline: true }

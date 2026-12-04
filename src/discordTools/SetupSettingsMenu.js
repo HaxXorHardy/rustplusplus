@@ -693,6 +693,11 @@ async function ensureAlarmAndTimeSettings(client, guild, channel) {
             getComponent: () => DiscordButtons.getRaidModeButton(guild.id, GuildSettings.raidModeEnabled(guild.id))
         },
         {
+            customId: 'RaidQuiet', titleId: 'raidQuietSetting', noteId: 'raidQuietNote',
+            getComponent: () => DiscordSelectMenus.getRaidQuietSelectMenu(guild.id,
+                GuildSettings.raidQuietMinutes(guild.id))
+        },
+        {
             customId: 'AlarmEscalation', titleId: 'alarmEscalationSetting', noteId: 'alarmEscalationNote',
             getComponent: () => DiscordButtons.getAlarmEscalationButton(guild.id,
                 GuildSettings.alarmEscalationEnabled(guild.id))

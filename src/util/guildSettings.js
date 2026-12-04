@@ -28,6 +28,7 @@ const Config = require('../../config');
 
 const ALARM_COOLDOWN_OPTIONS = [0, 30, 60, 120, 300, 600];
 const UPKEEP_WARNING_OPTIONS = [0, 1, 2, 4, 6, 12, 24];
+const RAID_QUIET_OPTIONS = [10, 20, 30, 60];
 const TIME_ZONE_OPTIONS = [
     'UTC', 'Europe/London', 'Europe/Berlin', 'Europe/Helsinki', 'Europe/Moscow', 'Europe/Istanbul',
     'America/New_York', 'America/Chicago', 'America/Denver', 'America/Los_Angeles', 'America/Sao_Paulo',
@@ -73,6 +74,12 @@ function alarmEscalationEnabled(guildId) {
     return typeof value === 'boolean' ? value : Config.general.alarmEscalationEnabled !== false;
 }
 
+/* Minutes without an alarm after which a running raid is over and its report is posted. Always at least one minute. */
+function raidQuietMinutes(guildId) {
+    const minutes = numberOr(settingsOf(guildId).raidQuietMinutes, numberOr(Config.general.raidQuietMinutes, 30));
+    return minutes >= 1 ? minutes : 30;
+}
+
 function upkeepWarningHours(guildId) {
     return numberOr(settingsOf(guildId).upkeepWarningHours, numberOr(Config.general.upkeepWarningHours, 6));
 }
@@ -88,10 +95,12 @@ function timeZone(guildId) {
 module.exports = {
     ALARM_COOLDOWN_OPTIONS: ALARM_COOLDOWN_OPTIONS,
     UPKEEP_WARNING_OPTIONS: UPKEEP_WARNING_OPTIONS,
+    RAID_QUIET_OPTIONS: RAID_QUIET_OPTIONS,
     TIME_ZONE_OPTIONS: TIME_ZONE_OPTIONS,
     isValidTimeZone: isValidTimeZone,
     alarmCooldownSeconds: alarmCooldownSeconds,
     raidModeEnabled: raidModeEnabled,
+    raidQuietMinutes: raidQuietMinutes,
     alarmEscalationEnabled: alarmEscalationEnabled,
     upkeepWarningHours: upkeepWarningHours,
     timeZone: timeZone,
