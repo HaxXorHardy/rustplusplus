@@ -110,7 +110,7 @@ module.exports = {
         */
         raidModeEnabled: envBool('RPP_RAID_MODE', true),
         /* Raid mode: minutes without an alarm after which the raid report is posted (10, 20, 30 or 60 in the settings). */
-        raidQuietMinutes: envInt('RPP_RAID_QUIET_MINUTES', 30),
+        raidQuietMinutes: envInt('RPP_RAID_QUIET_MINUTES', 30, 1),
         /* Escalation: the second trigger of the same alarm within 5 minutes mentions @everyone. */
         alarmEscalationEnabled: envBool('RPP_ALARM_ESCALATION', true),
         /*

@@ -115,7 +115,8 @@ function onTeamOnline(rustplus, name, now = Date.now()) {
 /* Every poll: a raid without an alarm for the quiet time of the guild is over. Returns the finished raid, or null. */
 function takeFinishedRaid(rustplus, now = Date.now()) {
     const state = states.get(`${rustplus.guildId}:${rustplus.serverId}`);
-    if (!state || state.raid === null || now - state.raid.lastAlarmMs < GuildSettings.raidQuietMinutes(rustplus.guildId) * 60000) return null;
+    const quietMs = GuildSettings.raidQuietMinutes(rustplus.guildId) * 60000;
+    if (!state || state.raid === null || now - state.raid.lastAlarmMs < quietMs) return null;
 
     const raid = state.raid;
     state.raid = null;
@@ -133,8 +134,9 @@ async function handler(rustplus, client) {
     if (raid === null) return;
 
     const DiscordMessages = require('../discordTools/discordMessages.js');
+    const minutes = GuildSettings.raidQuietMinutes(rustplus.guildId);
     rustplus.log(client.intlGet(null, 'infoCap'),
-        `The raid alarm of ${rustplus.serverId} is quiet for ${GuildSettings.raidQuietMinutes(rustplus.guildId)} minutes, the raid report is posted.`);
+        `The raid alarm of ${rustplus.serverId} is quiet for ${minutes} minutes, the raid report is posted.`);
     await DiscordMessages.sendRaidReportMessage(rustplus.guildId, rustplus.serverId, raid);
 }
 

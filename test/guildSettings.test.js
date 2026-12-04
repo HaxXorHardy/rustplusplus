@@ -68,6 +68,11 @@ Test.describe('settings per guild (Discord) before the environment', () => {
         Assert.ok(GuildSettings.RAID_QUIET_OPTIONS.includes(30));
     });
 
+    Test.it('a stored raid quiet time of zero falls back to 30 minutes', (t) => {
+        withGuild(t, { raidQuietMinutes: 0 });
+        Assert.strictEqual(GuildSettings.raidQuietMinutes('guild'), 30);
+    });
+
     Test.it('the raid quiet time follows the guild setting in the raid handler', (t) => {
         withGuild(t, { raidQuietMinutes: 10 });
         const rustplus = { guildId: 'guild', serverId: 'server', team: { allOffline: true } };

@@ -716,18 +716,24 @@ async function ensureAlarmAndTimeSettings(client, guild, channel) {
     try {
         const messages = await channel.messages.fetch({ limit: 100 });
 
+        /* Once one setting is posted anew (missing, or another language) the ones after it are posted anew too, so
+           a setting added in an update sits in its place and not at the end of the channel. */
+        let repostRest = false;
+
         for (const setting of settings) {
             const message = messages.find((message) => message.components.some((row) =>
                 row.components.some((component) => component.customId === setting.customId)));
 
             if (message) {
-                if (message.embeds.length !== 0 &&
+                if (!repostRest && message.embeds.length !== 0 &&
                     message.embeds[0].title === client.intlGet(guild.id, setting.titleId)) {
                     continue;
                 }
 
                 await message.delete().catch(() => undefined);
             }
+
+            repostRest = true;
 
             await client.messageSend(channel, {
                 embeds: [DiscordEmbeds.getEmbed({
