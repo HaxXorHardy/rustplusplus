@@ -127,7 +127,11 @@ Test.describe('Battlemetrics.warmSessionStarts', () => {
         Assert.strictEqual(calls.length, 1, 'the failed lookup has to be cached');
     });
 
-    Test.it('does not look up a player whose session battlemetrics reports', async () => {
+    /*
+        The 'time' metadata of the server request is not the length of the running session (it was hours off), so the
+        session history is asked for the start even when the metadata reports a value.
+    */
+    Test.it('reads the session start even when the server request reports a time', async () => {
         const bmInstance = fakeBattlemetrics({
             '15046681': { id: '15046681', name: 'Kælle', status: true, sessionTime: 35983.5, onlineSince: null },
         });
@@ -136,8 +140,8 @@ Test.describe('Battlemetrics.warmSessionStarts', () => {
 
         await bmInstance.warmSessionStarts();
 
-        Assert.strictEqual(calls.length, 0);
-        Assert.deepStrictEqual(bmInstance.getOnlineTime('15046681'), [35983, '09:59']);
+        Assert.strictEqual(calls.length, 1);
+        Assert.deepStrictEqual(bmInstance.getOnlineTime('15046681').slice(1), ['00:20']);
     });
 
     Test.it('does not look up a player whose login this instance saw', async () => {

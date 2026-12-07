@@ -142,12 +142,22 @@ Test.describe('Battlemetrics.getOnlineTime without a battlemetrics session', () 
         Assert.strictEqual(time[1], '02:11');
     });
 
-    Test.it('prefers the session that battlemetrics reports', () => {
+    Test.it('prefers the session start over the time that battlemetrics reports', () => {
         const bmInstance = fakeBattlemetrics({
             '15046681': {
                 id: '15046681', name: 'Sickboy', status: true, sessionTime: 600,
                 onlineSince: new Date(Date.now() - (7860 * 1000)).toISOString(),
             },
+        });
+
+        const time = bmInstance.getOnlineTime('15046681');
+        Assert.ok(Math.abs(time[0] - 7860) <= 2, `expected about 7860 seconds, got ${time[0]}`);
+        Assert.strictEqual(time[1], '02:11');
+    });
+
+    Test.it('uses the time that battlemetrics reports when no session start is known', () => {
+        const bmInstance = fakeBattlemetrics({
+            '15046681': { id: '15046681', name: 'Sickboy', status: true, sessionTime: 600, onlineSince: null },
         });
 
         Assert.deepStrictEqual(bmInstance.getOnlineTime('15046681'), [600, '00:10']);

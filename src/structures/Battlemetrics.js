@@ -1011,9 +1011,10 @@ class Battlemetrics {
     /**
      *  The length of the current session (seconds) of a player.
      *
-     *  Battlemetrics reports it as the 'time' metadata of the server request. Some servers have no session data in the
-     *  API at all (Battlemetrics does not expose it for every server), so the login this instance observed itself is
-     *  used as a fallback. A player that was already online when this instance started has no known session start.
+     *  The start of the running session is the source: the open session of the session history (or the login this
+     *  instance observed itself), and the length is counted from it live. The 'time' metadata of the server request is
+     *  not the session length (it differs from the running session by hours), so it is only a fallback for a player
+     *  whose session start is not known.
      *
      *  @param {string} playerId The id of the player to get the session length from.
      *  @return {number|null} The length of the current session in seconds, null when it is not known.
@@ -1021,14 +1022,14 @@ class Battlemetrics {
     #getSessionSeconds(playerId) {
         if (!this.players.hasOwnProperty(playerId)) return null;
 
-        const sessionTime = this.players[playerId]['sessionTime'];
-        if (typeof (sessionTime) === 'number') return sessionTime;
-
         const onlineSince = this.players[playerId]['onlineSince'];
-        if (!onlineSince) return null;
+        if (onlineSince) {
+            const seconds = this.#formatTime(onlineSince)[0];
+            if (Number.isFinite(seconds)) return seconds;
+        }
 
-        const seconds = this.#formatTime(onlineSince)[0];
-        return Number.isFinite(seconds) ? seconds : null;
+        const sessionTime = this.players[playerId]['sessionTime'];
+        return typeof (sessionTime) === 'number' ? sessionTime : null;
     }
 
     /**
@@ -1270,8 +1271,8 @@ class Battlemetrics {
     /**
      *  Complete the start of the sessions this instance does not know yet (rate limited).
      *
-     *  Only players without a known start are looked up: the metadata of the server request is the most exact source,
-     *  and a login this instance saw itself is more precise than the session history, which Battlemetrics samples.
+     *  Only players without a known start are looked up: a login this instance saw itself is precise to one poll, and
+     *  the session history gives the start of the running session (the metadata of the server request is not it).
      *
      *  @param {number} maxPerCall Maximum number of fetches per call.
      */
@@ -1284,7 +1285,6 @@ class Battlemetrics {
 
             const player = this.players[playerId];
             if (!player) continue;
-            if (typeof (player['sessionTime']) === 'number') continue;
             if (player['onlineSince']) continue;
             if (this._sessionStartPending.hasOwnProperty(playerId)) continue;
 

@@ -21,9 +21,11 @@
 /*
     The numbers that a Battlemetrics server request reports about the players on that server.
 
-    The current session of a player is part of the metadata of the server request (key 'time', in seconds). The
-    attribute 'updatedAt' of a player is not usable for it: Battlemetrics updates it whenever it touches the profile,
-    which is the same timestamp for nearly all players of a request.
+    The metadata of the server request carries a 'time' value (key 'time', in seconds) per player. It is NOT the length
+    of the running session: it differs from the session start of the session history by hours, and it grows at a
+    different rate. The running session is the open session of the session history (see Battlemetrics.js). The
+    attribute 'updatedAt' of a player is not usable for it either: Battlemetrics updates it whenever it touches the
+    profile, which is the same timestamp for nearly all players of a request.
 
     The time played is reported per server (meta.timePlayed of the server entry of a player). The profile wide total of
     the time played statistics sums every server and every name based match of a profile together, which produces
