@@ -1129,6 +1129,11 @@
         "name": "Medieval Large Wood Box",
         "description": "Keep your things in this medieval themed wooden storage box. Stores up to 48 items."
     },
+    "814903778": {
+        "shortname": "door.hinged.metal.founders",
+        "name": "Founders Sheet Metal Door",
+        "description": "A door for those who were there at the beginning."
+    },
     "818733919": {
         "shortname": "door.hinged.industrial.a",
         "name": "Industrial Door",
@@ -1253,6 +1258,11 @@
         "shortname": "electric.rf.receiver",
         "name": "RF Receiver",
         "description": "An RF Receiver"
+    },
+    "890463581": {
+        "shortname": "lock.code.cobalt",
+        "name": "Cobalt Codelock",
+        "description": "An old scrapped codelock, used to belong to the company Cobalt. Locked and unlocked with four-digit code."
     },
     "895374329": {
         "shortname": "vehicle.2mod.passengers",
@@ -2303,6 +2313,11 @@
         "shortname": "diverpickaxe",
         "name": "Abyss Metal Pickaxe",
         "description": "Plucked from the abyss, this Metal Pickaxe is a prized possession for any survivor"
+    },
+    "1561043322": {
+        "shortname": "vest.metal.cobalt",
+        "name": "Cobalt Metal Chest Plate",
+        "description": "An old metal chest plate manufactured by Cobalt. Worn and reconfigured, it provides excellent protection."
     },
     "1562867678": {
         "shortname": "sign.artistcanvas.xl",
@@ -3968,6 +3983,11 @@
         "shortname": "door.double.hinged.bardoors",
         "name": "Wooden Frontier Bar Doors",
         "description": "A Cheap door to secure your base. Its vulnerability to fire and weak explosive resistance makes the door a temporary solution to securing your base. Due to its flaws you should look at upgrading to a higher tier door such as Sheet Metal.\n\nThe Wooden Door can take two kinds of locks the basic Key Lock and the Code Lock. To pick up the door, remove any locks and open, hold down the E (USE) key and select 'Pickup'."
+    },
+    "-192352627": {
+        "shortname": "door.double.hinged.metal.founders",
+        "name": "Founders Sheet Metal Double Door",
+        "description": "A double door for those who were there at the beginning."
     },
     "-1336109173": {
         "shortname": "door.double.hinged.wood",
@@ -6093,6 +6113,11 @@
         "shortname": "target.reactive",
         "name": "Reactive Target",
         "description": "A reactive target that knocks down when hit, can be reset."
+    },
+    "-73737680": {
+        "shortname": "tattoochair",
+        "name": "Tattoo Chair",
+        "description": "A reclining chair for tattooing whoever sits in it."
     },
     "-1262185308": {
         "shortname": "tool.binoculars",

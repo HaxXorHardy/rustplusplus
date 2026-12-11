@@ -10227,6 +10227,21 @@
     "time": 0.625,
     "timeString": "1 sec"
   },
+  "-73737680": {
+    "ingredients": [
+      {
+        "id": "-151838493",
+        "quantity": 50
+      },
+      {
+        "id": "69511070",
+        "quantity": 75
+      }
+    ],
+    "workbench": "1524187186",
+    "time": 18.75,
+    "timeString": "7–30 sec"
+  },
   "-626174997": {
     "ingredients": [
       {

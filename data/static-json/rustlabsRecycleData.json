@@ -22642,7 +22642,7 @@
         {
           "id": "-592016202",
           "probability": 1,
-          "quantity": 20
+          "quantity": 30
         }
       ]
     },
@@ -22656,7 +22656,7 @@
         {
           "id": "-592016202",
           "probability": 1,
-          "quantity": 16
+          "quantity": 24
         }
       ]
     },
@@ -22666,7 +22666,7 @@
         {
           "id": "-592016202",
           "probability": 1,
-          "quantity": 30
+          "quantity": 45
         }
       ]
     },
@@ -22676,7 +22676,7 @@
         {
           "id": "-592016202",
           "probability": 1,
-          "quantity": 24
+          "quantity": 36
         }
       ]
     }
@@ -53217,6 +53217,87 @@
           "id": "1234880403",
           "probability": 1,
           "quantity": 6
+        }
+      ]
+    }
+  },
+  "-73737680": {
+    "recycler": {
+      "efficiency": "0.5",
+      "yield": [
+        {
+          "id": "-151838493",
+          "probability": 1,
+          "quantity": 25
+        },
+        {
+          "id": "69511070",
+          "probability": 1,
+          "quantity": 37
+        },
+        {
+          "id": "69511070",
+          "probability": 0.5,
+          "quantity": 1
+        }
+      ]
+    },
+    "shredder": {
+      "efficiency": null,
+      "yield": []
+    },
+    "safe-zone-recycler": {
+      "efficiency": "0.4",
+      "yield": [
+        {
+          "id": "-151838493",
+          "probability": 1,
+          "quantity": 20
+        },
+        {
+          "id": "69511070",
+          "probability": 1,
+          "quantity": 30
+        }
+      ]
+    },
+    "red-power-plant-recycler": {
+      "efficiency": "0.75",
+      "yield": [
+        {
+          "id": "-151838493",
+          "probability": 1,
+          "quantity": 37
+        },
+        {
+          "id": "69511070",
+          "probability": 1,
+          "quantity": 56
+        },
+        {
+          "id": "-151838493",
+          "probability": 0.5,
+          "quantity": 1
+        },
+        {
+          "id": "69511070",
+          "probability": 0.25,
+          "quantity": 1
+        }
+      ]
+    },
+    "charged-green-recycler": {
+      "efficiency": "0.6",
+      "yield": [
+        {
+          "id": "-151838493",
+          "probability": 1,
+          "quantity": 30
+        },
+        {
+          "id": "69511070",
+          "probability": 1,
+          "quantity": 45
         }
       ]
     }
