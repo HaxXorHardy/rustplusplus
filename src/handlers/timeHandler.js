@@ -47,7 +47,16 @@ module.exports = {
         }
 
         const distance = (prevTime > newTime) ? (24 - prevTime) + newTime : newTime - prevTime;
-        if (distance > 1) {
+
+        /*
+            The in-game hours that passed are compared with the hours the elapsed real time should bring (the formula of
+            the official app). The time is asked every 67 s: on a server with a short day that is more than one in-game
+            hour, which used to count as a skipped night.
+        */
+        const dayLengthMinutes = Number(time.dayLengthMinutes) > 0 ? Number(time.dayLengthMinutes) : 60;
+        const timeScale = Number(time.timeScale) > 0 ? Number(time.timeScale) : 1;
+        const expectedHours = elapsedSeconds * (1440 / dayLengthMinutes) * timeScale / 3600;
+        if (distance > Math.max(1, 2 * expectedHours)) {
             /* Too big of a jump for a normal server, might have been a skip night server */
             rustplus.log(client.intlGet(null, 'errorCap'), client.intlGet(null, 'invalidTimeDistance', {
                 distance: distance,

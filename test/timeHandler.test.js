@@ -48,4 +48,27 @@ Test.describe('time handler', () => {
         Assert.strictEqual(rustplus.time.timeTillNight[8.0], 30);
         Assert.strictEqual(rustplus.time.timeTillNight[8.1], 0);
     });
+
+    /* The time is asked every 67 s: on a server with a 20 minute day that is 1.3 in-game hours, no skipped night. */
+    Test.it('does not take the normal advance of a short day for a skipped night', (t) => {
+        t.mock.timers.enable({ apis: ['Date'] });
+
+        const logs = [];
+        const rustplus = {
+            isFirstPoll: false,
+            passedFirstSunriseOrSunset: true,
+            startTimeObject: {},
+            time: { timeTillActive: false, time: 8.0, startTime: 12, timeTillDay: {}, timeTillNight: {} },
+            log: (title, text, level) => logs.push(level),
+        };
+        const client = { pollingIntervalMs: 10000, intlGet: (g, key) => key };
+        const day = (hour) => ({ time: hour, sunrise: 7, sunset: 19, dayLengthMinutes: 20, timeScale: 1 });
+
+        TimeHandler.checkChanges(rustplus, client, day(8.0));
+        t.mock.timers.tick(67000);
+        TimeHandler.checkChanges(rustplus, client, day(9.34));
+
+        Assert.deepStrictEqual(logs, []);
+        Assert.strictEqual(rustplus.time.timeTillNight[8.0], 67);
+    });
 });

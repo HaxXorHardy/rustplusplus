@@ -92,6 +92,21 @@ async function runHandler(rustplus, client, label, handler) {
 /* A poll cycle can wait up to 30 s for a free token or a request timeout - the interval must not stack cycles. */
 const MAX_FAILED_POLLS = 6;
 
+/*
+    How often each request of the poll is sent, the values of the official Rust+ app (app.playrust.com, build of
+    2026-12-05): server info and team every 30 s, the in-game time every 67 s. The app asks for the map markers every 3 s,
+    but only while the map is open; the bot runs around the clock, so 30 s. Team changes arrive as broadcasts in between
+    (rustplusEvents/message.js). The poll cycle itself still runs every RPP_POLLING_INTERVAL for the handlers that need
+    no request (raids, smart alarms, switch timers) and only sends the requests that are due.
+*/
+const POLL_REQUEST_INTERVALS_MS = {
+    info: 30 * 1000,
+    mapMarkers: 30 * 1000,
+    teamInfo: 30 * 1000,
+    time: 67 * 1000,
+};
+const POLL_REQUESTS = ['info', 'mapMarkers', 'teamInfo', 'time'];
+
 /* A handler that hangs on Discord (rate limit) must not freeze the cycle: every step gets a deadline. */
 const HANDLER_TIMEOUT_MS = 10 * 1000;
 
@@ -264,6 +279,7 @@ module.exports = {
 
         if (typeof watchdog.unref === 'function') watchdog.unref();
 
+        /* null: the cycle sent no request (none was due), it says nothing about the health of the connection. */
         let success = false;
         try {
             success = await module.exports.poll(rustplus, client);
@@ -284,12 +300,20 @@ module.exports = {
         /* A cycle the watchdog gave up: a newer one counts for the health of the connection. */
         if (rustplus.pollCycleId !== cycleId) return;
 
+        if (success === null) {
+            rustplus.pollWatchdogHits = 0;
+            return;
+        }
+
         if (success) rustplus.pollWatchdogHits = 0;
 
         updatePollHealth(rustplus, client, success);
     },
 
-    /* One poll cycle, true when every request of the cycle was answered. */
+    /*
+        One poll cycle: true when every request of the cycle was answered, false when one was not, null when no request
+        was due (see POLL_REQUEST_INTERVALS_MS).
+    */
     poll: async function (rustplus, client) {
         /*
             Poll information such as info, mapMarkers, teamInfo and time. A lone timeout is a warning: the next tick asks
@@ -304,18 +328,35 @@ module.exports = {
         const cycleId = rustplus.pollCycleId;
         const stale = () => rustplus.isDeleted || rustplus.pollCycleId !== cycleId;
 
-        let info = await rustplus.getInfoAsync();
-        if (!(await rustplus.isResponseValid(info, options))) return false;
-        if (stale()) return false;
-        let mapMarkers = await rustplus.getMapMarkersAsync();
-        if (!(await rustplus.isResponseValid(mapMarkers, options))) return false;
-        if (stale()) return false;
-        let teamInfo = await rustplus.getTeamInfoAsync();
-        if (!(await rustplus.isResponseValid(teamInfo, options))) return false;
-        if (stale()) return false;
-        let time = await rustplus.getTimeAsync();
-        if (!(await rustplus.isResponseValid(time, options))) return false;
-        if (stale()) return false;
+        const ask = {
+            info: () => rustplus.getInfoAsync(),
+            mapMarkers: () => rustplus.getMapMarkersAsync(),
+            teamInfo: () => rustplus.getTeamInfoAsync(),
+            time: () => rustplus.getTimeAsync(),
+        };
+
+        /* The last answer of every request; the first poll asks for all of them. */
+        if (!rustplus.pollCache) rustplus.pollCache = new Object();
+        const fresh = new Set();
+
+        for (const name of POLL_REQUESTS) {
+            const cached = rustplus.pollCache[name];
+            if (!rustplus.isFirstPoll && cached && (Date.now() - cached.atMs) < POLL_REQUEST_INTERVALS_MS[name]) {
+                continue;
+            }
+
+            const response = await ask[name]();
+            if (!(await rustplus.isResponseValid(response, options))) return false;
+            if (stale()) return false;
+
+            rustplus.pollCache[name] = { atMs: Date.now(), response: response };
+            fresh.add(name);
+        }
+
+        const info = rustplus.pollCache.info.response;
+        const mapMarkers = rustplus.pollCache.mapMarkers.response;
+        const teamInfo = rustplus.pollCache.teamInfo.response;
+        const time = rustplus.pollCache.time.response;
 
         if (rustplus.isFirstPoll) {
             rustplus.info = new Info(info.info);
@@ -325,34 +366,42 @@ module.exports = {
             rustplus.restorePersistentRuntimeState();
         }
 
-        await module.exports.handlers(rustplus, client, info, mapMarkers, teamInfo, time);
+        await module.exports.handlers(rustplus, client, info, mapMarkers, teamInfo, time, fresh);
         if (stale()) return false;
 
         rustplus.isFirstPoll = false;
 
-        return true;
+        return fresh.size > 0 ? true : null;
     },
 
-    handlers: async function (rustplus, client, info, mapMarkers, teamInfo, time) {
+    /*
+        fresh: the requests answered in this cycle. A handler that compares the answer with the state of the last one
+        (team, time, map markers) only runs on a new answer: an old one would undo a team change that a broadcast
+        brought in between and announce it again.
+    */
+    handlers: async function (rustplus, client, info, mapMarkers, teamInfo, time, fresh = new Set(POLL_REQUESTS)) {
         /* A cycle released by the watchdog stops between the handlers (see poll). */
         const cycleId = rustplus.pollCycleId;
         const stale = () => rustplus.isDeleted || rustplus.pollCycleId !== cycleId;
 
-        await runHandler(rustplus, client, 'the team', () => TeamHandler.handler(rustplus, client, teamInfo.teamInfo));
-        if (stale()) return;
-        rustplus.team.updateTeam(teamInfo.teamInfo);
-        await runHandler(rustplus, client, 'the team message', () => InformationHandler.refreshTeam(rustplus));
-        if (stale()) return;
+        if (fresh.has('teamInfo')) {
+            await runHandler(rustplus, client, 'the team',
+                () => TeamHandler.handler(rustplus, client, teamInfo.teamInfo));
+            if (stale()) return;
+            rustplus.team.updateTeam(teamInfo.teamInfo);
+            await runHandler(rustplus, client, 'the team message', () => InformationHandler.refreshTeam(rustplus));
+            if (stale()) return;
 
-        /* Online time of the week; when the week changed the finished one is reported. */
-        await runHandler(rustplus, client, 'the team stats', async () => {
-            const finished = TeamStats.tick(client, rustplus.guildId, rustplus.serverId, teamInfo.teamInfo.members);
-            if (finished !== null) {
-                DiscordMessages.sendTeamStatsMessage(rustplus.guildId, rustplus.serverId, finished)
-                    .catch(() => undefined);
-            }
-        });
-        if (stale()) return;
+            /* Online time of the week; when the week changed the finished one is reported. */
+            await runHandler(rustplus, client, 'the team stats', async () => {
+                const finished = TeamStats.tick(client, rustplus.guildId, rustplus.serverId, teamInfo.teamInfo.members);
+                if (finished !== null) {
+                    DiscordMessages.sendTeamStatsMessage(rustplus.guildId, rustplus.serverId, finished)
+                        .catch(() => undefined);
+                }
+            });
+            if (stale()) return;
+        }
 
         await runHandler(rustplus, client, 'the smart switches',
             () => SmartSwitchHandler.handler(rustplus, client, time.time));
@@ -362,18 +411,20 @@ module.exports = {
         if (stale()) return;
         await runHandler(rustplus, client, 'the raid report', () => RaidHandler.handler(rustplus, client));
         if (stale()) return;
-        await runHandler(rustplus, client, 'the time', () => TimeHandler.handler(rustplus, client, time.time));
-        if (stale()) return;
+        if (fresh.has('time')) {
+            await runHandler(rustplus, client, 'the time', () => TimeHandler.handler(rustplus, client, time.time));
+            if (stale()) return;
+        }
         /* Vending machine subscriptions: the API sends no vending machines anymore (util/mapEvents.js). */
-        if (MapEvents.enabled()) {
+        if (MapEvents.enabled() && fresh.has('mapMarkers')) {
             await runHandler(rustplus, client, 'the vending machines',
                 () => VendingMachines.handler(rustplus, client, mapMarkers.mapMarkers));
             if (stale()) return;
         }
 
-        rustplus.time.updateTime(time.time);
-        rustplus.info.updateInfo(info.info);
-        rustplus.mapMarkers.updateMapMarkers(mapMarkers.mapMarkers);
+        if (fresh.has('time')) rustplus.time.updateTime(time.time);
+        if (fresh.has('info')) rustplus.info.updateInfo(info.info);
+        if (fresh.has('mapMarkers')) rustplus.mapMarkers.updateMapMarkers(mapMarkers.mapMarkers);
 
         /*
             The information embeds and the storage monitors run in their own cycle (handlers/backgroundHandler.js):
@@ -392,6 +443,8 @@ module.exports = {
                 `The camera watch failed: ${e && e.message ? e.message : e}`, 'warn');
         });
     },
+
+    POLL_REQUEST_INTERVALS_MS: POLL_REQUEST_INTERVALS_MS,
 
     /* For tests. */
     runHandler: runHandler,

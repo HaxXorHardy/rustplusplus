@@ -33,8 +33,8 @@ console.warn = originalWarn;
 
 Test.describe('Rust+ account read intervals', () => {
     /* Reading the history every 30 s was followed by a Facepunch restriction of the account (2026-12-14). */
-    Test.it('refuses a history interval below one minute and uses the 15 minute default', () => {
-        Assert.strictEqual(Config.general.rustplusHistoryIntervalMs, 15 * 60 * 1000);
+    Test.it('refuses a history interval below one minute and uses the 2 minute default of the official app', () => {
+        Assert.strictEqual(Config.general.rustplusHistoryIntervalMs, 2 * 60 * 1000);
         Assert.ok(warnings.some((text) => /RPP_RUSTPLUS_HISTORY_INTERVAL="30000" is not an integer >= 60000/.test(text)));
     });
 

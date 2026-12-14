@@ -94,8 +94,8 @@ module.exports = {
             How often the notification history is read to adopt servers/devices that were paired in-game. Push
             notifications bring a pairing within seconds, the history is the fallback (see MIN_RUSTPLUS_ACCOUNT_INTERVAL_MS).
         */
-        rustplusHistoryIntervalMs: envInt('RPP_RUSTPLUS_HISTORY_INTERVAL', 15 * 60 * 1000,
-            MIN_RUSTPLUS_ACCOUNT_INTERVAL_MS), /* 15 min */
+        rustplusHistoryIntervalMs: envInt('RPP_RUSTPLUS_HISTORY_INTERVAL', 2 * 60 * 1000,
+            MIN_RUSTPLUS_ACCOUNT_INTERVAL_MS), /* 2 min, as the official app */
         /*
             How often the account state (the server list of the app) is read. The history is the source of truth for
             new pairings and is read on every refresh, so a short history interval (a few seconds) stays cheap: this
