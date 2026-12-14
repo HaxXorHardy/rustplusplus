@@ -39,6 +39,13 @@ function envBool(name, fallback) {
 const MIN_INTERVAL_MS = 1000;
 
 /*
+    Facepunch restricts accounts that use its internal API a lot from third-party tools (2026-12-14: the relay and the
+    official app refused the account after the history was read every 30 s). Reads of the Rust+ account API are
+    therefore never more often than once a minute; a smaller value is refused with a warning and the default is used.
+*/
+const MIN_RUSTPLUS_ACCOUNT_INTERVAL_MS = 60 * 1000;
+
+/*
     Parse an integer environment variable. The whole value has to be an integer: parseInt accepted `10s` as 10 (a
     10 ms polling interval) and 0 or negative values started tight timers. An empty value is the default, anything
     else that is not an integer of at least `min` is the default as well, with a warning that says so.
@@ -83,14 +90,19 @@ module.exports = {
         rustplusBuildVersion: process.env.RPP_RUSTPLUS_BUILD_VERSION || '',
         /* Renew the Rust+ account token this many seconds before it expires (default 3 days). */
         rustplusTokenRenewBeforeSeconds: envInt('RPP_RUSTPLUS_TOKEN_RENEW_BEFORE', 3 * 24 * 3600),
-        /* How often the notification history is read to adopt servers/devices that were paired in-game. */
-        rustplusHistoryIntervalMs: envInt('RPP_RUSTPLUS_HISTORY_INTERVAL', 5 * 60 * 1000, MIN_INTERVAL_MS), /* 5 min */
+        /*
+            How often the notification history is read to adopt servers/devices that were paired in-game. Push
+            notifications bring a pairing within seconds, the history is the fallback (see MIN_RUSTPLUS_ACCOUNT_INTERVAL_MS).
+        */
+        rustplusHistoryIntervalMs: envInt('RPP_RUSTPLUS_HISTORY_INTERVAL', 15 * 60 * 1000,
+            MIN_RUSTPLUS_ACCOUNT_INTERVAL_MS), /* 15 min */
         /*
             How often the account state (the server list of the app) is read. The history is the source of truth for
             new pairings and is read on every refresh, so a short history interval (a few seconds) stays cheap: this
             slower snapshot is cached in between (see util/rustplusHistory.js).
         */
-        rustplusSyncDataIntervalMs: envInt('RPP_RUSTPLUS_SYNCDATA_INTERVAL', 5 * 60 * 1000, MIN_INTERVAL_MS), /* 5 min */
+        rustplusSyncDataIntervalMs: envInt('RPP_RUSTPLUS_SYNCDATA_INTERVAL', 30 * 60 * 1000,
+            MIN_RUSTPLUS_ACCOUNT_INTERVAL_MS), /* 30 min */
         /*
             Push notifications (FCM) of the Rust+ app: raid alarms, team logins, smart alarms of other servers and new
             pairings in real time. The bot registers itself as a device of the account (util/rustplusPush.js). The

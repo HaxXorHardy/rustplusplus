@@ -26,6 +26,8 @@
 const Assert = require('node:assert');
 const Test = require('node:test');
 
+const Config = require('../config');
+
 const RustPlusAuth = require('../src/util/rustplusAuth.js');
 const RustPlusHistory = require('../src/util/rustplusHistory.js');
 const RustPlusLogin = require('../src/util/rustplusLogin.js');
@@ -139,7 +141,8 @@ Test.describe('refusals of one token are logged once', () => {
             /* The live socket keeps answering its polls. */
             client.rustplusInstances.guild.lastSuccessfulPollMs = Date.now();
             await RustPlusHistory.refresh(client, fetchHistory, fetchSync);
-            t.mock.timers.tick(6 * 60 * 1000);
+            /* Past the pause of the history and the retry interval of the account state. */
+            t.mock.timers.tick(Config.general.rustplusSyncDataIntervalMs + 60 * 1000);
         }
 
         Assert.ok(reads >= 3 && syncs >= 3, 'the history and the account state were asked again');

@@ -23,8 +23,8 @@ If you're getting the error below, try running `npm i -g npm`. This should allow
 With push notifications (`RPP_PUSH_ENABLED=true`, default) a pairing reaches the bot within seconds and it reads the
 history right away. Without them - or when the push device could not be registered, the log says so - the bot reads the
 **notification history of the Rust+ account** (`POST /api/history/read`) every `RPP_RUSTPLUS_HISTORY_INTERVAL` (default
-5 minutes, lower it to a few seconds to see a pairing almost instantly) and adopts the paired server or device from it. The account state (`POST /api/syncData`) is only a slow snapshot and is
-cached for `RPP_RUSTPLUS_SYNCDATA_INTERVAL` (default 5 minutes), so a short history interval stays cheap. The log shows:
+15 minutes, at least 1 minute: Facepunch restricts accounts that call its API too often from third-party tools) and adopts the paired server or device from it. The account state (`POST /api/syncData`) is only a slow snapshot and is
+cached for `RPP_RUSTPLUS_SYNCDATA_INTERVAL` (default 30 minutes, at least 1 minute). The log shows:
 
 * `Rust+ pairing of <server> renewed, reconnecting with the new player token.` - the pairing was adopted.
 * `Paired device <id> was adopted from the notification history.` - a switch/alarm/storage monitor was adopted.
@@ -304,7 +304,7 @@ the same list the app and app.playrust.com show). It contains everything:
 ```
 
 `util/rustplusHistory.js` reads that history, `/credentials login` adopts the devices right away and
-`RPP_RUSTPLUS_HISTORY_INTERVAL` (default 5 minutes, a few seconds make a pairing appear almost instantly) keeps doing
+`RPP_RUSTPLUS_HISTORY_INTERVAL` (default 15 minutes) keeps doing
 it while the bot runs - the Discord message of the new switch/alarm is posted as well. **No tapping in the app, no FCM
 credentials.**
 
