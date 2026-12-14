@@ -86,7 +86,7 @@ Test.describe('RustPlusTransport.describeEndpoint', () => {
 Test.describe('RustPlusTransport authenticated socket', () => {
     Test.it('builds the url of the Rust+ app websocket', () => {
         Assert.strictEqual(RustPlusTransport.buildSocketUrl('6f2a1c3d-4b5e-4978-8a9b-0c1d2e3f4a5b'),
-            'wss://companion-rust.facepunch.com/socket/6f2a1c3d-4b5e-4978-8a9b-0c1d2e3f4a5b?v=1792502454122');
+            'wss://companion-rust.facepunch.com/socket/6f2a1c3d-4b5e-4978-8a9b-0c1d2e3f4a5b?v=1796442656035');
         Assert.strictEqual(RustPlusTransport.buildSocketUrl('uuid', '42'),
             'wss://companion-rust.facepunch.com/socket/uuid?v=42');
     });
@@ -110,7 +110,7 @@ Test.describe('RustPlusTransport authenticated socket', () => {
     Test.it('sends the origin of the Rust+ web app', () => {
         Assert.strictEqual(RustPlusTransport.SOCKET_ORIGIN, 'https://app.playrust.com');
         Assert.strictEqual(RustPlusTransport.describeSocketEndpoint('uuid'),
-            'authenticated wss://companion-rust.facepunch.com/socket/uuid?v=1792502454122');
+            'authenticated wss://companion-rust.facepunch.com/socket/uuid?v=1796442656035');
     });
 });
 

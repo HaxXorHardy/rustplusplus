@@ -75,14 +75,18 @@ module.exports = {
             */
             case 'ERELAYREJECTED': {
                 /*
-                    A 403 at the handshake is the relay refusing the account token. Renew it right away instead of
-                    waiting for the history read, so the connection is back within seconds (throttled in the recovery).
+                    A 403 at the handshake is usually the relay refusing the account token: it is renewed on the second
+                    refusal (throttled in the recovery). The token of the handshake goes along - when the Facepunch API
+                    accepted that very token a moment ago, the relay refuses the socket for another reason and a
+                    renewal would not help (see util/tokenRecovery.js).
                 */
                 const status = /HTTP (401|403)\b/.exec(`${err.message}`);
 
                 if (rustplus.playerId && status !== null) {
                     TokenRecovery.reportRejected(client, rustplus.guildId, rustplus.playerId,
-                        `the handshake was refused with ${status[1]}`).catch(() => undefined);
+                        `the handshake was refused with ${status[1]}`,
+                        { handshakeToken: rustplus.authToken, serverGuid: rustplus.serverGuid })
+                        .catch(() => undefined);
                 }
             } break;
 

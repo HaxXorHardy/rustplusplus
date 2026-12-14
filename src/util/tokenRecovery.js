@@ -35,7 +35,13 @@
     - a token that expires soon is renewed by one hourly check (start()), not by every connection on its own,
     - after every renewal ALL connections of the account are rebuilt (every guild, the team leader connections and the
       reconnects that wait on their backoff), because all of them hold the token that was just invalidated,
-    - a working connection (markHealthy) resets the counters.
+    - a working connection (markHealthy) resets the counters,
+    - at most MAX_RENEWALS_PER_WINDOW renewals because of a rejection per RENEWAL_WINDOW_MS, whatever happens in
+      between: a token that is refused again minutes after every working connection must not turn into a Steam login
+      and a new Facepunch token every few minutes (measured live: 8 renewals within 30 minutes),
+    - a handshake 403 with a token that the Facepunch API accepted a moment ago (the history read) is not a token
+      problem: the relay refuses the socket itself. Renewing does not help there (measured live: a renewal and a new QR
+      login did not change it), so it is reported once, the owner is told, and the reconnect keeps its normal backoff.
 */
 
 const Config = require('../../config');
@@ -64,6 +70,16 @@ const USELESS_RENEWAL_PAUSE_MS = 12 * 60 * 60 * 1000;
 */
 const LIVE_SOCKET_PROOF_MS = 2 * 60 * 1000;
 
+/* An API read with a token this recently proves that Facepunch accepts the token (see reportRejected). */
+const API_PROOF_MS = 2 * 60 * 1000;
+
+/* Renewals because of a rejection within this window, however many working connections came in between. */
+const RENEWAL_WINDOW_MS = 60 * 60 * 1000;
+const MAX_RENEWALS_PER_WINDOW = 4;
+
+/* A relay that keeps refusing a valid token is logged as a warning on the first refusal and then every this often. */
+const RELAY_REFUSAL_WARN_EVERY = 12;
+
 const states = new Map();   /* steamId -> state */
 const tokenListeners = new Set();   /* called with the steam id after the stored token changed */
 let expiryTimer = null;
@@ -82,6 +98,12 @@ function stateOf(steamId) {
             lastProactiveFailMs: null, /* a proactive renewal that failed is retried after EXPIRY_CHECK_INTERVAL_MS */
             proactivePausedUntilMs: 0, /* no proactive renewal before this (the last one did not help) */
             refusedToken: null,     /* the stored token the API refused while a socket with it still worked */
+            apiAccepted: null,      /* { token, atMs }: the last token an API read went through with */
+            renewalTimes: [],       /* start times of the renewals because of a rejection, see RENEWAL_WINDOW_MS */
+            windowLimitLogged: false, /* the limit of the renewal window was logged */
+            relayRefusals: 0,       /* handshakes refused although the API accepted the token, since the last connection */
+            relayRefusedSinceMs: 0, /* the first of those refusals */
+            relayOwnerNotified: false, /* the owner was told about the refusing relay */
         };
 
         states.set(key, state);
@@ -109,6 +131,16 @@ function markHealthy(steamId) {
     state.strikes = 0;
     state.renewals = 0;
     state.backoffUntilMs = 0;
+    state.relayRefusals = 0;
+    state.relayRefusedSinceMs = 0;
+    state.relayOwnerNotified = false;
+}
+
+/* The count of handshakes the relay refused although the API accepted the token (for tests and the log). */
+function relayRefusalCount(steamId) {
+    const state = states.get(`${steamId}`);
+
+    return state ? state.relayRefusals : 0;
 }
 
 function isBackedOff(steamId, now = Date.now()) {
@@ -133,13 +165,18 @@ function renewalCount(steamId) {
 /*
     A read that went through means the token works again: the strikes are forgotten. The renewal count is not touched -
     only a working connection (markHealthy) proves that a renewal helped.
+
+    token: the token the read went through with. A handshake that is refused with that same token a moment later is
+    refused by the relay, not because of the token (see reportRejected).
 */
-function markReadSuccessful(steamId) {
-    const state = states.get(`${steamId}`);
+function markReadSuccessful(steamId, token = null, now = Date.now()) {
+    const state = (token === null || token === undefined) ? states.get(`${steamId}`) : stateOf(steamId);
     if (!state) return;
 
     state.strikes = 0;
     state.refusedToken = null;
+
+    if (token !== null && token !== undefined) state.apiAccepted = { token: `${token}`, atMs: now };
 }
 
 /*
@@ -328,6 +365,27 @@ async function renew(client, steamId, reason, options = {}) {
         return 'skipped';
     }
 
+    /* A rejection-driven renewal storm is cut off, however often a connection worked in between. */
+    if (!options.proactive) {
+        state.renewalTimes = state.renewalTimes.filter((at) => (now - at) < RENEWAL_WINDOW_MS);
+
+        if (state.renewalTimes.length >= MAX_RENEWALS_PER_WINDOW) {
+            if (!state.windowLimitLogged) {
+                state.windowLimitLogged = true;
+                const nextMs = state.renewalTimes[0] + RENEWAL_WINDOW_MS;
+
+                client.log(client.intlGet(null, 'warningCap'),
+                    `The Rust+ token of ${steamId} was renewed ${state.renewalTimes.length} times within ` +
+                    `${RENEWAL_WINDOW_MS / 60000} minutes, no further renewal before ` +
+                    `${new Date(nextMs).toISOString()} (${reason}).`, 'warn');
+            }
+            return 'skipped';
+        }
+
+        state.windowLimitLogged = false;
+        state.renewalTimes.push(now);
+    }
+
     state.lastRenewMs = now;
     state.strikes = 0;
 
@@ -419,15 +477,98 @@ async function renew(client, steamId, reason, options = {}) {
     return await state.inflight;
 }
 
+/* Tell the owner of the credentials once that the relay refuses the connection although the token is valid. */
+async function notifyOwnerRelayRefused(client, guildId, steamId, hint = '') {
+    try {
+        const user = await CredentialOwner.getOwner(guildId, steamId);
+        if (!user) return false;
+
+        await client.messageSend(user, {
+            content: `Facepunch's Rust+ relay refuses the connection of ${steamId} (HTTP 403 at the handshake), ` +
+                'although Facepunch accepts the account token everywhere else. Renewing the token or a new ' +
+                '"/credentials login" does not help here. The bot keeps retrying and reconnects on its own as soon ' +
+                `as the relay accepts it again.${hint}`
+        });
+
+        return true;
+    }
+    catch (e) {
+        client.log(client.intlGet(null, 'warningCap'),
+            `Could not notify the owner of ${steamId}: ${e && e.message ? e.message : e}`, 'warn');
+
+        return false;
+    }
+}
+
+/*
+    The relay refused the handshake (401/403) with a token that the Facepunch API accepted a moment ago. Measured live
+    (2026-12-14): the history read worked with the renewed token for hours while every handshake with it got 403 from
+    Cloudflare - and a renewal or a new login changed nothing. No strike, no renewal: only a clear log line (first
+    refusal, then every RELAY_REFUSAL_WARN_EVERY refusals) and one direct message to the owner.
+*/
+async function reportRelayRefused(client, guildId, steamId, reason, state, proofAgeMs, serverGuid = null) {
+    const now = Date.now();
+
+    /*
+        Measured on 2026-12-14 as well: the account state of Facepunch (and the web app) listed no server anymore while
+        the relay refused. Whether the relay refuses servers the account is no longer paired with is not known - a new
+        pairing in-game is the cheap test, so the log and the message name it.
+    */
+    const auth = RustPlusAuth.readAuth(steamId);
+    const unlisted = serverGuid !== null && auth !== null && Array.isArray(auth.servers) &&
+        !auth.servers.some((server) => server && `${server.id}` === `${serverGuid}`);
+    const hint = unlisted ? ' The Facepunch account state does not list this server anymore: pair it again in-game ' +
+        '(Rust+ menu, "Pair with server") and check whether the connection comes back.' : '';
+
+    if (state.relayRefusals === 0) state.relayRefusedSinceMs = now;
+    state.relayRefusals += 1;
+
+    const warn = state.relayRefusals === 1 || (state.relayRefusals % RELAY_REFUSAL_WARN_EVERY) === 0;
+
+    client.log(client.intlGet(null, 'warningCap'), state.relayRefusals === 1 ?
+        `The Rust+ relay refused the connection of ${steamId} (${reason}), although Facepunch accepted the same ` +
+        `account token ${Math.round(proofAgeMs / 1000)} s ago. This is not a token problem: the token is not ` +
+        `renewed, a new login does not help. The reconnect keeps its normal backoff.${hint}` :
+        `The Rust+ relay still refuses the connection of ${steamId} with a valid token (${reason}), ` +
+        `${state.relayRefusals} times since ${new Date(state.relayRefusedSinceMs).toISOString()}.${hint}`,
+    warn ? 'warn' : 'debug');
+
+    if (!state.relayOwnerNotified) {
+        state.relayOwnerNotified = true;
+        await notifyOwnerRelayRefused(client, guildOf(client, steamId, guildId), steamId, hint);
+    }
+
+    return 'relay-refused';
+}
+
 /*
     Report a rejected token (401/403 of the history read or of the handshake). One rejection may be a fluke, the second
-    one in a row renews the token. Returns 'skipped', 'renewed' or 'failed'.
+    one in a row renews the token. Returns 'skipped', 'renewed', 'failed' or 'relay-refused'.
+
+    options.handshakeToken: the rejection is a refused handshake with this token. A token that an API read accepted
+    within API_PROOF_MS is valid - the relay refuses the socket for another reason, see reportRelayRefused. Any other
+    rejection (an API read) withdraws that proof.
 */
-async function reportRejected(client, guildId, steamId, reason) {
+async function reportRejected(client, guildId, steamId, reason, options = {}) {
     const state = stateOf(steamId);
+    const handshakeToken = options.handshakeToken === undefined || options.handshakeToken === null ?
+        null : `${options.handshakeToken}`;
 
     /* The renewal that runs answers this rejection as well. */
     if (state.inflight) return await state.inflight;
+
+    if (handshakeToken !== null) {
+        const proof = state.apiAccepted;
+        const proofAgeMs = proof ? Date.now() - proof.atMs : Infinity;
+
+        if (proof && proof.token === handshakeToken && proofAgeMs <= API_PROOF_MS) {
+            return await reportRelayRefused(client, guildId, steamId, reason, state, proofAgeMs,
+                options.serverGuid === undefined || options.serverGuid === null ? null : `${options.serverGuid}`);
+        }
+    }
+    else {
+        state.apiAccepted = null;
+    }
 
     if (state.backoffUntilMs > Date.now()) {
         client.log(client.intlGet(null, 'infoCap'),
@@ -533,6 +674,11 @@ module.exports = {
     EXPIRY_CHECK_INTERVAL_MS: EXPIRY_CHECK_INTERVAL_MS,
     USELESS_RENEWAL_PAUSE_MS: USELESS_RENEWAL_PAUSE_MS,
     LIVE_SOCKET_PROOF_MS: LIVE_SOCKET_PROOF_MS,
+    API_PROOF_MS: API_PROOF_MS,
+    RENEWAL_WINDOW_MS: RENEWAL_WINDOW_MS,
+    MAX_RENEWALS_PER_WINDOW: MAX_RENEWALS_PER_WINDOW,
+    RELAY_REFUSAL_WARN_EVERY: RELAY_REFUSAL_WARN_EVERY,
+    relayRefusalCount: relayRefusalCount,
     renew: renew,
     renewIfDue: renewIfDue,
     reportRejected: reportRejected,

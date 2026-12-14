@@ -594,3 +594,113 @@ Test.describe('TokenRecovery.renewIfRefused', () => {
         Assert.strictEqual(calls.renewals, 0);
     });
 });
+
+/*
+    Live 2026-12-14: after a renewal the history read worked with the new token for hours, every handshake with that
+    same token got 403 - and the strike of the handshake was reset by every successful read, so the log said "1/2"
+    sixty times. A handshake refused with a token the API just accepted is the relay, not the token.
+*/
+Test.describe('TokenRecovery relay refusal with a valid token', () => {
+    Test.it('does not renew and says so once, with one message to the owner', async (t) => {
+        t.mock.timers.enable({ apis: ['Date'], now: 1_000_000 });
+        stubOwner(t, { id: 'user' });
+
+        const client = fakeClient();
+        let renewals = 0;
+        stubRenew(t, async () => { renewals += 1; return { tokens: [] }; });
+        TokenRecovery.reset();
+
+        TokenRecovery.markReadSuccessful('1', 'tok');
+
+        for (let i = 0; i < 5; i++) {
+            Assert.strictEqual(await TokenRecovery.reportRejected(client, 'guild', '1', 'handshake 403',
+                { handshakeToken: 'tok' }), 'relay-refused');
+            t.mock.timers.tick(10 * 1000);
+            TokenRecovery.markReadSuccessful('1', 'tok');
+        }
+
+        Assert.strictEqual(renewals, 0, 'a renewal does not help against the relay');
+        Assert.strictEqual(TokenRecovery.relayRefusalCount('1'), 5);
+        Assert.strictEqual(client.logs.filter((e) => e.level === 'warn').length, 1, 'one warning, not one per retry');
+        Assert.ok(client.logs[0].text.includes('not a token problem'));
+        Assert.strictEqual(client.messages.length, 1);
+        Assert.ok(client.messages[0].content.content.includes('relay refuses'));
+
+        /* A working connection ends the episode. */
+        TokenRecovery.markHealthy('1');
+        Assert.strictEqual(TokenRecovery.relayRefusalCount('1'), 0);
+    });
+
+    Test.it('keeps the strikes and the renewal for a token without a fresh proof', async (t) => {
+        t.mock.timers.enable({ apis: ['Date'], now: 1_000_000 });
+
+        const client = fakeClient();
+        let renewals = 0;
+        stubRenew(t, async () => { renewals += 1; return { tokens: [] }; });
+        TokenRecovery.reset();
+
+        /* The proof is too old. */
+        TokenRecovery.markReadSuccessful('1', 'tok');
+        t.mock.timers.tick(TokenRecovery.API_PROOF_MS + 1000);
+
+        Assert.strictEqual(await TokenRecovery.reportRejected(client, 'guild', '1', 'hs', { handshakeToken: 'tok' }),
+            'skipped');
+        Assert.strictEqual(await TokenRecovery.reportRejected(client, 'guild', '1', 'hs', { handshakeToken: 'tok' }),
+            'renewed');
+        Assert.strictEqual(renewals, 1);
+    });
+
+    Test.it('does not count a proof of another token', async (t) => {
+        const client = fakeClient();
+        stubRenew(t, async () => ({ tokens: [] }));
+        TokenRecovery.reset();
+
+        TokenRecovery.markReadSuccessful('1', 'old');
+        Assert.strictEqual(await TokenRecovery.reportRejected(client, 'guild', '1', 'hs', { handshakeToken: 'new' }),
+            'skipped');
+        Assert.strictEqual(TokenRecovery.relayRefusalCount('1'), 0);
+    });
+
+    Test.it('an API rejection withdraws the proof (the morning case: the token itself was refused)', async (t) => {
+        const client = fakeClient();
+        let renewals = 0;
+        stubRenew(t, async () => { renewals += 1; return { tokens: [] }; });
+        TokenRecovery.reset();
+
+        TokenRecovery.markReadSuccessful('1', 'tok');
+        await TokenRecovery.reportRejected(client, 'guild', '1', 'history 403');
+
+        Assert.strictEqual(await TokenRecovery.reportRejected(client, 'guild', '1', 'hs', { handshakeToken: 'tok' }),
+            'renewed');
+        Assert.strictEqual(renewals, 1);
+    });
+});
+
+Test.describe('TokenRecovery renewal window', () => {
+    Test.it('renews at most MAX_RENEWALS_PER_WINDOW times an hour, working connections in between or not', async (t) => {
+        t.mock.timers.enable({ apis: ['Date', 'setTimeout'], now: 1_000_000 });
+
+        const client = fakeClient();
+        let renewals = 0;
+        stubRenew(t, async () => { renewals += 1; return { tokens: [] }; });
+        TokenRecovery.reset();
+
+        for (let i = 0; i < TokenRecovery.MAX_RENEWALS_PER_WINDOW + 2; i++) {
+            await TokenRecovery.reportRejected(client, 'guild', '1', 'rejected');
+            await TokenRecovery.reportRejected(client, 'guild', '1', 'rejected');
+
+            /* The connection works for a moment after every renewal (resets the 3-renewal backoff). */
+            TokenRecovery.markHealthy('1');
+            t.mock.timers.tick(TokenRecovery.RENEW_MIN_INTERVAL_MS + 1000);
+        }
+
+        Assert.strictEqual(renewals, TokenRecovery.MAX_RENEWALS_PER_WINDOW);
+        Assert.strictEqual(client.logs.filter((e) => e.level === 'warn' && e.text.includes('times within')).length, 1);
+
+        /* After the window the bot renews again. */
+        t.mock.timers.tick(TokenRecovery.RENEWAL_WINDOW_MS);
+        await TokenRecovery.reportRejected(client, 'guild', '1', 'rejected');
+        await TokenRecovery.reportRejected(client, 'guild', '1', 'rejected');
+        Assert.strictEqual(renewals, TokenRecovery.MAX_RENEWALS_PER_WINDOW + 1);
+    });
+});

@@ -347,7 +347,7 @@ async function readAccount(client, guildId, steamId, fetchHistoryFn, fetchSyncFn
     if (TokenRecovery.isTokenRefused(steamId)) {
         client.log(client.intlGet(null, 'infoCap'), `The Rust+ history of ${steamId} can be read again.`, 'debug');
     }
-    TokenRecovery.markReadSuccessful(steamId);
+    TokenRecovery.markReadSuccessful(steamId, auth.token);
     historyPausedUntil.delete(`${steamId}`);
 
     if (result.accountServers !== null) {

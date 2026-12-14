@@ -938,3 +938,21 @@ Test.describe('RustPlusPushListener', () => {
         Assert.deepStrictEqual(seen, [STEAM_ID]);
     });
 });
+
+Test.describe('RustPlusPush.describeReturnedToken', () => {
+    const make = (payload) => `${Buffer.from(JSON.stringify(payload)).toString('base64')}.sig`;
+
+    Test.it('tells same token, same session and a new session apart without printing them', () => {
+        const sent = make({ sid: 'a', exp: 1800000000 });
+
+        Assert.strictEqual(RustPlusPush.describeReturnedToken(sent, null), 'no token in the answer');
+        Assert.strictEqual(RustPlusPush.describeReturnedToken(sent, sent), 'the same token');
+
+        const same = RustPlusPush.describeReturnedToken(sent, make({ sid: 'a', exp: 1800000100 }));
+        Assert.ok(same.includes('same session'));
+
+        const other = RustPlusPush.describeReturnedToken(sent, make({ sid: 'b', exp: 1800000100 }));
+        Assert.ok(other.includes('a NEW session'));
+        Assert.ok(!other.includes('sig') && !other.includes('"b"'));
+    });
+});

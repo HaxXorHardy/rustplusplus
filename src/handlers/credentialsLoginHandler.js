@@ -371,9 +371,16 @@ async function finish(client, interaction, { steamId, token, servers, refreshTok
 
         client.setInstance(guildId, instance);
 
+        /*
+            The account state was read (a failed read ends the login with an error), but it may list no server at all:
+            then the known servers stay as they are, which the plain "0 server(s)" did not tell.
+        */
+        const noServers = !Array.isArray(servers) || servers.length === 0;
+
         client.log(client.intlGet(null, 'infoCap'),
             `Rust+ login: ${applied.servers} server(s), ${applied.created} newly created, ` +
-            `${applied.devices + paired.devices} device(s) adopted.`);
+            `${applied.devices + paired.devices} device(s) adopted` +
+            (noServers ? ' (the account state lists no server, the known servers are kept).' : '.'));
 
         /* Post the server messages, otherwise the new servers are invisible in Discord. */
         const serverIds = Object.keys(instance.serverList);

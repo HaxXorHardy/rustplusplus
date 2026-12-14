@@ -98,12 +98,14 @@ function describeEndpoint(server, port, useFacepunchProxy) {
 const SOCKET_HOST = 'companion-rust.facepunch.com';
 const SOCKET_PROTOCOL = 'rustplus.auth.v1';
 const SOCKET_ORIGIN = 'https://app.playrust.com';   /* origin the Rust+ web app sends with the handshake */
-const SOCKET_BUILD_VERSION = '1792502454122';   /* build timestamp of app.playrust.com (2026-10-20T13:20:54Z) */
+const SOCKET_BUILD_VERSION = '1796442656035';   /* build timestamp of app.playrust.com (2026-12-05T03:50:56.035Z) */
 
 /*
     The build timestamp of the Rust+ web app changes with the app, so it can be configured
-    (RPP_RUSTPLUS_BUILD_VERSION) instead of waiting for a release of the bot. The default is the timestamp that was
-    verified against the live relay.
+    (RPP_RUSTPLUS_BUILD_VERSION) instead of waiting for a release of the bot. The default follows the current web app
+    (Date.parse of its build date). Whether the relay checks the value is unknown: the old value worked for 9 days
+    after the web app was rebuilt, and during the 403 outage of 2026-12-14 the old value and the current time were
+    refused alike.
 */
 function resolveBuildVersion(configured) {
     const value = `${configured === undefined || configured === null ? '' : configured}`.trim();

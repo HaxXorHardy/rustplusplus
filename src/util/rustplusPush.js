@@ -206,6 +206,38 @@ async function registerWithFacepunch(authToken, deviceId, expoPushToken, http = 
     };
 }
 
+/* The JSON payload of an account token ("<base64 json>.<signature>"), null when it cannot be read. */
+function tokenPayload(token) {
+    try {
+        const data = JSON.parse(Buffer.from(`${token}`.split('.')[0], 'base64').toString('utf8'));
+        return (data && typeof data === 'object') ? data : null;
+    }
+    catch (e) {
+        return null;
+    }
+}
+
+/*
+    How the token of the registration answer relates to the account token the bot keeps using. The Rust+ web app
+    replaces its token with the returned one ("Got a new auth token"), the bot does not. Whether the returned token
+    starts a new session (and the kept one stops working at the relay) is not known - this line makes it visible.
+    Never contains a token or the session id itself.
+*/
+function describeReturnedToken(sentToken, returnedToken) {
+    if (typeof returnedToken !== 'string' || returnedToken === '') return 'no token in the answer';
+    if (returnedToken === sentToken) return 'the same token';
+
+    const sent = tokenPayload(sentToken);
+    const returned = tokenPayload(returnedToken);
+    if (sent === null || returned === null) return 'another token (payload unreadable)';
+
+    const session = (sent.sid === undefined && returned.sid === undefined) ? 'no session id' :
+        (sent.sid === returned.sid ? 'same session' : 'a NEW session');
+    const exp = (value) => Number.isFinite(value) ? new Date(value * 1000).toISOString() : '?';
+
+    return `another token, ${session}, expires ${exp(returned.exp)} (kept token: ${exp(sent.exp)})`;
+}
+
 /* Is step 4 due: never made, made with another account token, or about to expire? */
 function isRegistrationDue(push, auth, nowSeconds = Math.floor(Date.now() / 1000)) {
     if (!push || !push.registration) return true;
@@ -271,6 +303,9 @@ async function ensureRegistered(steamId, deps = {}) {
 
         const result = await registerWithFacepunch(auth.token, push.deviceId, push.expoPushToken, http);
 
+        log(`Rust+ push: the registration answered with ${describeReturnedToken(auth.token, result.returnedToken)}, ` +
+            'the bot keeps its account token');
+
         push = Object.assign(readPush(steamId) || push, {
             registration: {
                 tokenHash: tokenHash(auth.token),
@@ -331,6 +366,7 @@ module.exports = {
     registerFcm: registerFcm,
     fetchExpoPushToken: fetchExpoPushToken,
     registerWithFacepunch: registerWithFacepunch,
+    describeReturnedToken: describeReturnedToken,
     isRegistrationDue: isRegistrationDue,
     ensureRegistered: ensureRegistered,
     getPersistentIds: getPersistentIds,

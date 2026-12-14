@@ -46,7 +46,7 @@ const Path = require('path');
 const PROXY_HOST = 'companion-rust.facepunch.com';
 
 /* Build timestamp of the Rust+ web app (app.playrust.com), the "v" query parameter of the socket URL. */
-const APP_BUILD_VERSION = '1792502454122';
+const APP_BUILD_VERSION = '1796442656035';
 
 function loadWebSocket() {
     try {

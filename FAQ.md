@@ -130,7 +130,7 @@ relay is usable:
 The `CONNECTING` line in the log shows which endpoint is used:
 
 ```
-CONNECTING: CONNECTING TO SERVER... (authenticated wss://companion-rust.facepunch.com/socket/<pairing-id>?v=1792502454122)
+CONNECTING: CONNECTING TO SERVER... (authenticated wss://companion-rust.facepunch.com/socket/<pairing-id>?v=1796442656035)
 CONNECTING: CONNECTING TO SERVER... (direct ws://1.2.3.4:28082)
 CONNECTING: CONNECTING TO SERVER... (Facepunch proxy companion-rust.facepunch.com/game/1.2.3.4/28082, 3 direct attempt(s) failed)
 ```
@@ -176,7 +176,7 @@ getSubProtocols() {
 |---|---|
 | host | `companion-rust.facepunch.com` (staging build: `rust-companion-app-staging.azurewebsites.net`) |
 | `serverId` | the **pairing id (UUID)** of the server - not `ip:port` |
-| `v` | build timestamp of the web app: `2026-10-20T13:20:54.122Z` -> `1792502454122` |
+| `v` | build timestamp of the web app: `2026-12-05T03:50:56.035Z` -> `1796442656035` |
 | auth token | the Rust+ **account token** of the Steam login (not the per-server player token), sent as the **second websocket subprotocol** (base64url encoded) |
 
 That explains the observations: `ws://ip:appPort` is reset (direct connections removed), the old
