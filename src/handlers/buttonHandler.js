@@ -802,6 +802,10 @@ module.exports = async (client, interaction) => {
             rustplus.disconnect();
             delete client.rustplusInstances[guildId];
         }
+        else if (ids.serverId === instance.activeServer) {
+            /* Between two connection attempts there is no instance, only the reconnect that waits. */
+            client.resetRustplusVariables(guildId);
+        }
 
         /*
             The active server must point at an existing entry even when the bot was not connected while deleting,

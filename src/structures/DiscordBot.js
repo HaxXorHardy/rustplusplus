@@ -392,6 +392,24 @@ class DiscordBot extends Discord.Client {
 
     createRustplusInstance(guildId, serverIp, appPort, steamId, playerToken) {
         /*
+            A reconnect can fire after its server was deleted. Building that instance read the title of the missing
+            entry and crashed the bot.
+        */
+        const serverId = `${serverIp}-${appPort}`;
+        if (!this.getInstance(guildId)?.serverList?.[serverId]) {
+            this.log(this.intlGet(null, 'warningCap'),
+                `The server ${serverId} of ${guildId} is no longer in the server list, it is not connected.`, 'warn');
+
+            /* A connection to another server stays as it is. */
+            if (!this.rustplusInstances[guildId]) {
+                this.activeRustplusInstances[guildId] = false;
+                this.rustplusReconnecting[guildId] = false;
+                this.rustplusReconnectTimers[guildId] = null;
+            }
+            return null;
+        }
+
+        /*
             An entry without an address cannot be reached: the library would build `ws://undefined:undefined` and throw
             inside the WebSocket constructor. connect() refuses that connection, the reason is logged here already so
             the missing address is not mistaken for a network problem.

@@ -42,6 +42,7 @@ const DiscordBot = require('../src/structures/DiscordBot.js');
 
 function fakeBot() {
     return {
+        getInstance: () => ({ serverList: { '1.2.3.4-28082': {} } }),
         rustplusInstances: {},
         activeRustplusInstances: {},
         rustplusReconnectTimers: {},
@@ -53,6 +54,18 @@ function fakeBot() {
 }
 
 Test.describe('DiscordBot.createRustplusInstance', () => {
+    /* The reconnect of a deleted server crashed the bot (title of undefined). */
+    Test.it('does not build an instance for a server that was deleted', () => {
+        const bot = fakeBot();
+        bot.activeRustplusInstances.g = true;
+        bot.rustplusReconnecting.g = true;
+
+        Assert.strictEqual(DiscordBot.prototype.createRustplusInstance.call(bot, 'g', 'relay', 'gone', '7656', 1), null);
+        Assert.strictEqual(bot.rustplusInstances.g, undefined);
+        Assert.strictEqual(bot.activeRustplusInstances.g, false);
+        Assert.strictEqual(bot.rustplusReconnecting.g, false);
+    });
+
     /* A pending reconnect of the old server fired after the history activated another one and killed it. */
     Test.it('cancels a pending reconnect of the connection it replaces', () => {
         const bot = fakeBot();
