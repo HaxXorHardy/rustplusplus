@@ -208,6 +208,9 @@ function sendRequestAsync(rustplus, data, timeoutMs = 10000) {
 }
 
 function connectAuthenticatedSocket(rustplus, serverGuid, authToken, options) {
+    /* RPP_RUSTPLUS_ENABLED=false: never open a relay websocket. */
+    if (rustplus && rustplus.rustplusEnabled === false) return;
+
     const settings = Object.assign({
         WebSocketImpl: WebSocket,
         connectTimeoutMs: CONNECT_TIMEOUT_MS,

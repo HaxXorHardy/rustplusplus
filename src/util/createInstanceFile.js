@@ -265,6 +265,8 @@ module.exports = (client, guild) => {
         if (!content.hasOwnProperty('deepSeaWipeDurationMs')) {
             content.deepSeaWipeDurationMs = Constants.DEFAULT_DEEP_SEA_WIPE_DURATION_MS;
         }
+        /* Manually configured team of a server (Battlemetrics-only mode, /team). */
+        if (!Array.isArray(content.manualTeam)) content.manualTeam = [];
     }
 
     /*

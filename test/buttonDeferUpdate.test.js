@@ -22,9 +22,13 @@ const Assert = require('node:assert');
 const Test = require('node:test');
 
 const ButtonHandler = require('../src/handlers/buttonHandler.js');
+const Config = require('../config');
 const DiscordBot = require('../src/structures/DiscordBot.js');
 const DiscordMessages = require('../src/discordTools/discordMessages.js');
 const DiscordTools = require('../src/discordTools/discordTools.js');
+
+/* These tests cover the normal Rust+ connection flow (RPP_RUSTPLUS_ENABLED=true). */
+Config.rustplus.enabled = true;
 
 /*
     Discord allows 3 s for the first answer to a click (issue #9: 10062 Unknown interaction after the Connect button).

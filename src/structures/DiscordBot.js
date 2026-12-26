@@ -43,6 +43,7 @@ const PermissionHandler = require('../handlers/permissionHandler.js');
 const RustLabs = require('../structures/RustLabs');
 const RestTiming = require('../util/restTiming.js');
 const RustPlus = require('../structures/RustPlus');
+const RustPlusMode = require('../util/rustplusMode.js');
 const RustPlusTransport = require('../util/rustplusTransport.js');
 const Version = require('../../package.json').version;
 
@@ -391,6 +392,13 @@ class DiscordBot extends Discord.Client {
     }
 
     createRustplusInstance(guildId, serverIp, appPort, steamId, playerToken) {
+        /* Rust+ communication is turned off (RPP_RUSTPLUS_ENABLED=false): no socket or relay connection may open. */
+        if (RustPlusMode.isDisabled()) {
+            this.activeRustplusInstances[guildId] = false;
+            this.rustplusReconnecting[guildId] = false;
+            return null;
+        }
+
         /*
             A reconnect can fire after its server was deleted. Building that instance read the title of the missing
             entry and crashed the bot.
@@ -451,6 +459,8 @@ class DiscordBot extends Discord.Client {
     }
 
     createRustplusInstancesFromConfig() {
+        if (RustPlusMode.isDisabled()) return;
+
         const files = Fs.readdirSync(Path.join(__dirname, '..', '..', 'instances'));
 
         files.forEach(file => {

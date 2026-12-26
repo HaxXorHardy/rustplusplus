@@ -25,6 +25,7 @@ const Config = require('../../config');
 const RustPlusApi = require('../util/rustplusApi.js');
 const ReconnectBackoff = require('../util/reconnectBackoff.js');
 const RustPlusAuth = require('../util/rustplusAuth.js');
+const RustPlusMode = require('../util/rustplusMode.js');
 const RustPlusSocket = require('../util/rustplusSocket.js');
 const RustPlusTransport = require('../util/rustplusTransport.js');
 
@@ -36,6 +37,7 @@ class RustPlusLite extends RustPlusLib {
         this.serverId = `${this.server}-${this.port}`;
         this.guildId = guildId;
         this.useFacepunchProxy = useFacepunchProxy;   /* Websocket transport, see util/rustplusTransport.js */
+        this.rustplusEnabled = RustPlusMode.isEnabled(); /* False: every Rust+ API communication is disabled. */
         this.serverGuid = serverGuid;                 /* Pairing id (uuid) of the server. */
         this.authToken = null;                        /* Account token of the Rust+ web login. */
         this.logger = logger;
@@ -61,6 +63,8 @@ class RustPlusLite extends RustPlusLib {
     }
 
     connect() {
+        if (this.rustplusEnabled === false) return undefined;
+
         if (!this.resolveAuthenticatedTransport()) {
             /*
                 The leader has no Rust+ login of their own, so the relay socket cannot be authenticated. An entry that

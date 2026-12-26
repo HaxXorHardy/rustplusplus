@@ -22,6 +22,8 @@ const Discord = require('discord.js');
 
 const AlarmTexts = require('../util/alarmTexts.js');
 const Battlemetrics = require('../structures/Battlemetrics');
+const BattlemetricsInformationHandler = require('./battlemetricsInformationHandler.js');
+const BattlemetricsServer = require('../util/battlemetricsServer.js');
 const Config = require('../../config');
 const Constants = require('../util/constants.js');
 const CredentialsLoginHandler = require('./credentialsLoginHandler.js');
@@ -30,6 +32,7 @@ const DiscordEmbeds = require('../discordTools/discordEmbeds.js');
 const DiscordMessages = require('../discordTools/discordMessages.js');
 const DiscordModals = require('../discordTools/discordModals.js');
 const Keywords = require('../util/keywords.js');
+const RustPlusMode = require('../util/rustplusMode.js');
 const Scrape = require('../util/scrape.js');
 const SmartSwitchGroupHandler = require('./smartSwitchGroupHandler.js');
 const StorageAlerts = require('../util/storageAlerts.js');
@@ -108,6 +111,14 @@ module.exports = async (client, interaction) => {
         }));
         /* Acknowledged, or Discord shows the user "This interaction failed" after 3 s. */
         await client.interactionDeferUpdate(interaction);
+        return;
+    }
+
+    /* A login form of an older message must not start any Rust+ communication while it is disabled. */
+    if (RustPlusMode.isDisabled() && interaction.customId.startsWith('CredentialsLogin')) {
+        const str = client.intlGet(guildId, 'rustplusDisabled');
+        await client.interactionReply(interaction, DiscordEmbeds.getActionInfoEmbed(1, str));
+        client.log(client.intlGet(null, 'warningCap'), str);
         return;
     }
 
@@ -196,6 +207,10 @@ module.exports = async (client, interaction) => {
                     handlers/serverAddressHandler.js).
                 */
                 server.battlemetricsId = battlemetricsId;
+                if (RustPlusMode.isDisabled()) {
+                    BattlemetricsServer.updateFromBattlemetrics(server,
+                        client.battlemetricsInstances[battlemetricsId]);
+                }
             }
             else {
                 /* Acknowledged first: the Battlemetrics requests can take longer than Discord's 3 s. */
@@ -205,6 +220,9 @@ module.exports = async (client, interaction) => {
                 if (bmInstance.lastUpdateSuccessful) {
                     client.battlemetricsInstances[battlemetricsId] = bmInstance;
                     server.battlemetricsId = battlemetricsId;
+                    if (RustPlusMode.isDisabled()) {
+                        BattlemetricsServer.updateFromBattlemetrics(server, bmInstance);
+                    }
                 }
             }
         }
@@ -216,6 +234,10 @@ module.exports = async (client, interaction) => {
         }));
 
         await DiscordMessages.sendServerMessage(interaction.guildId, ids.serverId);
+
+        if (RustPlusMode.isDisabled()) {
+            await BattlemetricsInformationHandler.refresh(client, interaction.guildId);
+        }
 
         /* To force search of player name via scrape */
         client.battlemetricsIntervalCounter = 0;

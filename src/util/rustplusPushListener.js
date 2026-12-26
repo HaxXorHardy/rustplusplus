@@ -30,6 +30,7 @@
 
 const Config = require('../../config');
 const RustPlusAuth = require('./rustplusAuth.js');
+const RustPlusMode = require('./rustplusMode.js');
 const RustPlusPush = require('./rustplusPush.js');
 const RustPlusPushNotifications = require('./rustplusPushNotifications.js');
 const TokenRecovery = require('./tokenRecovery.js');
@@ -364,6 +365,9 @@ async function checkAll(client, deps = {}) {
 
 async function start(client, deps = {}) {
     stop();
+
+    /* Rust+ communication is disabled: no registration with Facepunch and no FCM connection. */
+    if (RustPlusMode.isDisabled()) return;
 
     if (!Config.general.pushEnabled) {
         client.log(client.intlGet(null, 'infoCap'),

@@ -82,6 +82,7 @@ function collect(client, guildId, deps = {}, now = Date.now()) {
         pushRegistrationExpiresMs: null,
         warningsLastHour: warningsSince(now - 60 * 60 * 1000),
         warnings: recentWarnings(5),
+        rustplusEnabled: deps.rustplusEnabled !== false,
     };
 
     if (rustplus) {

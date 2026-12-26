@@ -159,5 +159,14 @@ module.exports = {
         get enabled() {
             return typeof this.token === 'string' && this.token.trim().length > 0;
         },
+    },
+    rustplus: {
+        /*
+            When false, every communication with the Rust+ API is disabled: no websocket/relay connection, no account
+            API requests (history/syncData), no token renewal, no push listener and no login flows. The bot then runs
+            from Battlemetrics data only (manual team, trackers and the Battlemetrics game overview).
+            This branch defaults to false (Battlemetrics only); set RPP_RUSTPLUS_ENABLED=true to allow Rust+ again.
+        */
+        enabled: envBool('RPP_RUSTPLUS_ENABLED', false),
     }
 };

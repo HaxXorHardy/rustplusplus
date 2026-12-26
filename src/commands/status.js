@@ -25,6 +25,7 @@ const Constants = require('../util/constants.js');
 const DiscordEmbeds = require('../discordTools/discordEmbeds.js');
 const RustPlusAuth = require('../util/rustplusAuth.js');
 const RustPlusPush = require('../util/rustplusPush.js');
+const RustPlusMode = require('../util/rustplusMode.js');
 const RustPlusPushListener = require('../util/rustplusPushListener.js');
 const Timer = require('../util/timer.js');
 const TokenRecovery = require('../util/tokenRecovery.js');
@@ -50,30 +51,35 @@ function buildEmbed(client, guildId, status) {
     lines.push(`🤖 **${intl('statusBot')}**: ${intl('statusUptime')} ${duration(status.botUptimeMs)}` +
         `${status.discordPingMs !== null ? `, Discord ${status.discordPingMs} ms` : ''}`);
 
-    const connection = {
-        operational: `${Constants.ONLINE_EMOJI} ${intl('statusOperational')}`,
-        connecting: `🟡 ${intl('statusConnecting')}`,
-        offline: `${Constants.OFFLINE_EMOJI} ${intl('statusOffline')}`,
-    }[status.connection];
-    lines.push(`🔌 **Rust+**: ${connection}${status.server ? ` - ${status.server}` : ''}`);
-    if (status.connection !== 'offline') {
-        lines.push(`　${intl('statusSocketAge')} ${duration(status.socketAgeMs)}, ` +
-            `${intl('statusLastPoll', { time: duration(status.lastPollAgoMs) })}`);
+    if (status.rustplusEnabled === false) {
+        lines.push(`🔌 **Rust+**: ${intl('statusDisabled')}${status.server ? ` - ${status.server}` : ''}`);
     }
-    lines.push(`　${intl('statusDisconnects', { count: `${status.disconnects.count}` })}` +
-        `${status.disconnects.lastMs !== null ? ` (${relative(status.disconnects.lastMs)})` : ''}`);
+    else {
+        const connection = {
+            operational: `${Constants.ONLINE_EMOJI} ${intl('statusOperational')}`,
+            connecting: `🟡 ${intl('statusConnecting')}`,
+            offline: `${Constants.OFFLINE_EMOJI} ${intl('statusOffline')}`,
+        }[status.connection];
+        lines.push(`🔌 **Rust+**: ${connection}${status.server ? ` - ${status.server}` : ''}`);
+        if (status.connection !== 'offline') {
+            lines.push(`　${intl('statusSocketAge')} ${duration(status.socketAgeMs)}, ` +
+                `${intl('statusLastPoll', { time: duration(status.lastPollAgoMs) })}`);
+        }
+        lines.push(`　${intl('statusDisconnects', { count: `${status.disconnects.count}` })}` +
+            `${status.disconnects.lastMs !== null ? ` (${relative(status.disconnects.lastMs)})` : ''}`);
 
-    lines.push(`🔑 **${intl('statusToken')}**: ${intl('statusExpires')} ${relative(status.tokenExpiresMs)}` +
-        `${status.tokenRefused ? `, ⚠️ ${intl('statusTokenRefused')}` : ''}`);
+        lines.push(`🔑 **${intl('statusToken')}**: ${intl('statusExpires')} ${relative(status.tokenExpiresMs)}` +
+            `${status.tokenRefused ? `, ⚠️ ${intl('statusTokenRefused')}` : ''}`);
 
-    let push = `${Constants.OFFLINE_EMOJI} ${intl('statusPushOff')}`;
-    if (status.push !== null) {
-        push = status.push.up ? `${Constants.ONLINE_EMOJI} ${intl('statusPushUp')}` :
-            `🟡 ${intl('statusPushDown')} ${relative(status.push.downSince)}`;
+        let push = `${Constants.OFFLINE_EMOJI} ${intl('statusPushOff')}`;
+        if (status.push !== null) {
+            push = status.push.up ? `${Constants.ONLINE_EMOJI} ${intl('statusPushUp')}` :
+                `🟡 ${intl('statusPushDown')} ${relative(status.push.downSince)}`;
+        }
+        lines.push(`📲 **Push**: ${push}` +
+            `${status.pushNotifications !== null ? `, ${intl('statusPushReceived', { count: `${status.pushNotifications}` })}` : ''}` +
+            `${status.pushRegistrationExpiresMs !== null ? `, ${intl('statusExpires')} ${relative(status.pushRegistrationExpiresMs)}` : ''}`);
     }
-    lines.push(`📲 **Push**: ${push}` +
-        `${status.pushNotifications !== null ? `, ${intl('statusPushReceived', { count: `${status.pushNotifications}` })}` : ''}` +
-        `${status.pushRegistrationExpiresMs !== null ? `, ${intl('statusExpires')} ${relative(status.pushRegistrationExpiresMs)}` : ''}`);
 
     lines.push(`⚠️ **${intl('statusWarnings')}**: ${intl('statusWarningsLastHour', { count: `${status.warningsLastHour}` })}`);
     for (const warning of status.warnings) {
@@ -82,7 +88,10 @@ function buildEmbed(client, guildId, status) {
     }
 
     let color = Constants.COLOR_ACTIVE;
-    if (status.connection !== 'operational') color = Constants.COLOR_INACTIVE;
+    if (status.rustplusEnabled === false) {
+        if (status.warningsLastHour !== 0) color = '#F5C400';
+    }
+    else if (status.connection !== 'operational') color = Constants.COLOR_INACTIVE;
     else if (status.warningsLastHour !== 0 || status.tokenRefused || (status.push !== null && !status.push.up)) {
         color = '#F5C400';
     }
@@ -116,6 +125,7 @@ function gather(client, guildId) {
         push: push,
         pushState: steamId ? RustPlusPushListener.connectionState(steamId) : null,
         tokenRefused: steamId ? TokenRecovery.isTokenRefused(steamId) : false,
+        rustplusEnabled: RustPlusMode.isEnabled(),
     });
 }
 

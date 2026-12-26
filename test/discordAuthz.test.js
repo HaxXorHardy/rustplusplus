@@ -29,6 +29,7 @@ const Test = require('node:test');
 const Alias = require('../src/commands/alias.js');
 const ButtonHandler = require('../src/handlers/buttonHandler.js');
 const Client = require('../src/structures/clientRegistry.js');
+const Config = require('../config');
 const DiscordBot = require('../src/structures/DiscordBot.js');
 const DiscordCommandHandler = require('../src/handlers/discordCommandHandler.js');
 const DiscordMessages = require('../src/discordTools/discordMessages.js');
@@ -41,6 +42,9 @@ const SelectMenuHandler = require('../src/handlers/selectMenuHandler.js');
 const SmartSwitchGroupHandler = require('../src/handlers/smartSwitchGroupHandler.js');
 
 const en = require('../src/languages/en.json');
+
+/* These tests cover the normal Rust+ connection flows (RPP_RUSTPLUS_ENABLED=true). */
+Config.rustplus.enabled = true;
 
 /* Replaces a property of an object for one test and puts it back afterwards. */
 function patch(t, object, key, value) {

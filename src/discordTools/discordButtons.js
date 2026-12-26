@@ -24,6 +24,7 @@ const Constants = require('../util/constants.js');
 const CustomIds = require('../util/customIds.js');
 const Client = require('../structures/clientRegistry.js');
 const MapEvents = require('../util/mapEvents.js');
+const RustPlusMode = require('../util/rustplusMode.js');
 
 const SUCCESS = Discord.ButtonStyle.Success;
 const DANGER = Discord.ButtonStyle.Danger;
@@ -63,7 +64,10 @@ module.exports = {
         const identifier = JSON.stringify({ "serverId": serverId });
 
         if (state === null) {
-            if (instance.activeServer === serverId && Client.client.activeRustplusInstances[guildId]) {
+            if (RustPlusMode.isDisabled()) {
+                state = (instance.activeServer === serverId) ? 1 : 0;
+            }
+            else if (instance.activeServer === serverId && Client.client.activeRustplusInstances[guildId]) {
                 state = 1;
             }
             else {
@@ -134,6 +138,18 @@ module.exports = {
             style: SECONDARY,
             emoji: '🗑️'
         });
+
+        /* Battlemetrics-only mode: Rust+ devices, groups and timers do not exist; the tracker stays available. */
+        if (RustPlusMode.isDisabled()) {
+            const row1 = [connectionButton, linkButton, editButton, deleteButton];
+            if (server.battlemetricsId !== null && server.battlemetricsId !== undefined) {
+                row1.splice(2, 0, battlemetricsButton);
+            }
+            return [
+                new Discord.ActionRowBuilder().addComponents(...row1),
+                new Discord.ActionRowBuilder().addComponents(trackerButton)
+            ];
+        }
 
         if (server.battlemetricsId !== null) {
             return [

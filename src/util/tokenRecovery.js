@@ -48,6 +48,7 @@ const Config = require('../../config');
 const CredentialOwner = require('./credentialOwner.js');
 const RustPlusAuth = require('./rustplusAuth.js');
 const RustPlusLogin = require('./rustplusLogin.js');
+const RustPlusMode = require('./rustplusMode.js');
 
 const STRIKES_BEFORE_RENEW = 2;
 const RENEW_MIN_INTERVAL_MS = 2 * 60 * 1000;
@@ -649,6 +650,9 @@ async function checkAll(client) {
 
 function start(client) {
     stop();
+
+    /* Rust+ communication is disabled: never renew a token or start the hourly check. */
+    if (RustPlusMode.isDisabled()) return Promise.resolve();
 
     expiryTimer = setInterval(() => {
         checkAll(client).catch(() => undefined);

@@ -64,6 +64,17 @@ A NodeJS Discord Bot that uses the [rustplus.js](https://github.com/liamcottle/r
 
 > The configuration is read from the environment or a `.env` file in the repository root, see [`.env.example`](.env.example) (`RPP_DISCORD_CLIENT_ID` and `RPP_DISCORD_TOKEN` are required).
 
+## **Battlemetrics-only mode (`RPP_RUSTPLUS_ENABLED=false`)**
+
+Set `RPP_RUSTPLUS_ENABLED=false` to disable every communication with the Rust+ API (websocket/relay, account API history/syncData, token renewal, push notifications and login flows). The bot then runs from Battlemetrics and Discord only:
+
+1. Set `RPP_BATTLEMETRICS_TOKEN` (required for all Battlemetrics features).
+2. Add a server with `/server add battlemetricsid:<id>` (or `/server list` / `/server remove`).
+3. Configure your team with `/team add name:<name>` and/or `/team add playerid:<battlemetrics player id>` (`/team list`, `/team remove`).
+4. Trackers keep working as usual. The information channel shows only the Battlemetrics server overview (players, status, map, seed, wipe, connect), the manual team with Battlemetrics status/playtime, and the optional Battlemetrics online players list. Rust+ only sections (map image, monuments, events) are not posted.
+
+The default on this branch is `false`; set `RPP_RUSTPLUS_ENABLED=true` to allow Rust+ again.
+
 
 ## **How to update the repository**
 

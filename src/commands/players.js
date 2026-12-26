@@ -24,6 +24,7 @@ const Constants = require('../util/constants.js');
 const Config = require('../../config');
 const DiscordEmbeds = require('../discordTools/discordEmbeds.js');
 const DiscordTools = require('../discordTools/discordTools.js');
+const RustPlusMode = require('../util/rustplusMode.js');
 const Timer = require('../util/timer.js');
 
 module.exports = {
@@ -75,17 +76,33 @@ module.exports = {
         let battlemetricsId = interaction.options.getString('battlemetricsid');
 
         if (!battlemetricsId) {
+            const instance = client.getInstance(interaction.guildId);
             const rustplus = client.rustplusInstances[interaction.guildId];
-            if (!rustplus || (rustplus && !rustplus.isOperational)) {
-                const str = client.intlGet(interaction.guildId, 'notConnectedToRustServer');
-                await client.interactionEditReply(interaction, DiscordEmbeds.getActionInfoEmbed(1, str));
-                client.log(client.intlGet(null, 'warningCap'), str);
-                return;
+            let server = null;
+
+            if (RustPlusMode.isDisabled()) {
+                /* No Rust+ connection exists: the active server of the guild is enough. */
+                const activeServer = instance.activeServer;
+                server = (activeServer !== null && activeServer !== undefined) ?
+                    instance.serverList[activeServer] : null;
+                if (!server) {
+                    const str = client.intlGet(interaction.guildId, 'manualTeamNoActiveServer');
+                    await client.interactionEditReply(interaction, DiscordEmbeds.getActionInfoEmbed(1, str));
+                    client.log(client.intlGet(null, 'warningCap'), str);
+                    return;
+                }
+            }
+            else {
+                if (!rustplus || !rustplus.isOperational) {
+                    const str = client.intlGet(interaction.guildId, 'notConnectedToRustServer');
+                    await client.interactionEditReply(interaction, DiscordEmbeds.getActionInfoEmbed(1, str));
+                    client.log(client.intlGet(null, 'warningCap'), str);
+                    return;
+                }
+                server = instance.serverList[rustplus.serverId];
             }
 
-            const instance = client.getInstance(interaction.guildId);
-            const server = instance.serverList[rustplus.serverId];
-            if (!server || (server && !server.battlemetricsId)) {
+            if (!server || !server.battlemetricsId) {
                 const str = client.intlGet(interaction.guildId, 'invalidBattlemetricsId');
                 await client.interactionEditReply(interaction, DiscordEmbeds.getActionInfoEmbed(1, str));
                 client.log(client.intlGet(null, 'warningCap'), str);

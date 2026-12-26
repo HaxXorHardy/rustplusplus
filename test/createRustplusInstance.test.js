@@ -38,6 +38,7 @@ class FakeRustPlus {
 
 require.cache[rustPlusPath] = { id: rustPlusPath, filename: rustPlusPath, loaded: true, exports: FakeRustPlus };
 
+const Config = require('../config');
 const DiscordBot = require('../src/structures/DiscordBot.js');
 
 function fakeBot() {
@@ -54,6 +55,20 @@ function fakeBot() {
 }
 
 Test.describe('DiscordBot.createRustplusInstance', () => {
+    Test.beforeEach(() => { Config.rustplus.enabled = true; });
+    Test.afterEach(() => { Config.rustplus.enabled = false; });
+
+    /* RPP_RUSTPLUS_ENABLED=false: no Rust+ instance may be built or connected. */
+    Test.it('builds nothing while Rust+ communication is disabled', () => {
+        Config.rustplus.enabled = false;
+        const bot = fakeBot();
+
+        Assert.strictEqual(DiscordBot.prototype.createRustplusInstance.call(bot, 'g', '1.2.3.4', 28082, '7656', 1),
+            null);
+        Assert.strictEqual(bot.rustplusInstances.g, undefined);
+        Assert.strictEqual(bot.activeRustplusInstances.g, false);
+    });
+
     /* The reconnect of a deleted server crashed the bot (title of undefined). */
     Test.it('does not build an instance for a server that was deleted', () => {
         const bot = fakeBot();

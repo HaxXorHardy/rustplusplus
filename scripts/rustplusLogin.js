@@ -26,6 +26,7 @@ const Readline = require('readline');
 
 const RustPlusAuth = require('../src/util/rustplusAuth.js');
 const RustPlusLogin = require('../src/util/rustplusLogin.js');
+const RustPlusMode = require('../src/util/rustplusMode.js');
 const RustPlusSync = require('../src/util/rustplusSync.js');
 const RustPlusTransport = require('../src/util/rustplusTransport.js');
 
@@ -75,6 +76,10 @@ async function renew() {
 }
 
 async function main() {
+    if (RustPlusMode.isDisabled()) {
+        throw new Error('Rust+ API communication is disabled (RPP_RUSTPLUS_ENABLED=false).');
+    }
+
     if (process.argv.slice(2).some((e) => e === '--renew' || e.startsWith('--renew='))) return await renew();
 
     const accountName = getOption('account') || process.env.RPP_STEAM_ACCOUNT || await ask('Steam account name: ');

@@ -25,6 +25,8 @@ const Constants = require('../util/constants.js');
 const DiscordTools = require('./discordTools.js');
 const InstanceUtils = require('../util/instanceUtils.js');
 const RustPlusAuth = require('../util/rustplusAuth.js');
+const RustPlusMode = require('../util/rustplusMode.js');
+const ManualTeam = require('../util/manualTeam.js');
 const Timer = require('../util/timer');
 const ForcedWipe = require('../util/forcedWipe.js');
 const GuildSettings = require('../util/guildSettings.js');
@@ -114,6 +116,59 @@ module.exports = {
     getServerEmbed: async function (guildId, serverId) {
         const instance = Client.client.getInstance(guildId);
         const server = instance.serverList[serverId];
+
+        if (RustPlusMode.isDisabled()) {
+            const bmId = server.battlemetricsId;
+            const bmInstance = (bmId !== null && bmId !== undefined) ?
+                Client.client.battlemetricsInstances[bmId] : null;
+
+            let description = '';
+            if (bmId !== null && bmId !== undefined) {
+                const bmIdLink = `[${bmId}](${Constants.BATTLEMETRICS_SERVER_URL}${bmId})`;
+                description += `__**${Client.client.intlGet(guildId, 'battlemetricsId')}:**__ ${bmIdLink}\n`;
+
+                if (bmInstance) {
+                    description += `__**${Client.client.intlGet(guildId, 'streamerMode')}:**__ `;
+                    description += (bmInstance.streamerMode ? Client.client.intlGet(guildId, 'onCap') :
+                        Client.client.intlGet(guildId, 'offCap')) + '\n';
+                }
+            }
+
+            const serverDescription = (bmInstance && bmInstance.lastUpdateSuccessful &&
+                bmInstance.server_rust_description) ? bmInstance.server_rust_description : server.description;
+            description += `\n${module.exports.formatServerDescription(serverDescription)}`;
+
+            const fields = [{
+                name: Client.client.intlGet(guildId, 'connect'),
+                value: `\`${server.connect === null || server.connect === undefined ?
+                    Client.client.intlGet(guildId, 'unavailable') : server.connect}\``,
+                inline: true
+            }];
+
+            if (bmInstance && bmInstance.lastUpdateSuccessful) {
+                const online = bmInstance.server_status === true;
+                fields.push({
+                    name: Client.client.intlGet(guildId, 'players'),
+                    value: `\`${bmInstance.server_players ?? '-'}/${bmInstance.server_maxPlayers ?? '-'}\``,
+                    inline: true
+                });
+                fields.push({
+                    name: Client.client.intlGet(guildId, 'serverStatus'),
+                    value: (online ? Constants.ONLINE_EMOJI : Constants.OFFLINE_EMOJI) +
+                        ` ${Client.client.intlGet(guildId, online ? 'online' : 'offline')}`,
+                    inline: true
+                });
+            }
+
+            return module.exports.getEmbed({
+                title: `${(bmInstance && bmInstance.server_name) ? bmInstance.server_name : server.title}`,
+                color: Constants.COLOR_DEFAULT,
+                description: description.slice(0, 4000),
+                thumbnail: `${server.img}`,
+                fields: fields
+            });
+        }
+
         const pairedUser = await getPairedUser(guildId, server);
         let hoster = pairedUser ? getUserName(pairedUser) : Client.client.intlGet(guildId, 'unknown');
 
@@ -950,7 +1005,173 @@ module.exports = {
         return module.exports.getEmbed(options);
     },
 
+    getBattlemetricsServerOverviewEmbed: function (context) {
+        const guildId = context.guildId;
+        const instance = Client.client.getInstance(guildId);
+        const server = instance.serverList[context.serverId] || null;
+        const bmId = (server && server.battlemetricsId !== null && server.battlemetricsId !== undefined) ?
+            server.battlemetricsId : null;
+        const bmInstance = (bmId !== null) ? Client.client.battlemetricsInstances[bmId] : null;
+        const intl = (key, variables) => Client.client.intlGet(guildId, key, variables);
+        const bm = (bmInstance && bmInstance.lastUpdateSuccessful) ? bmInstance : null;
+
+        const title = (bm && bm.server_name) ? bm.server_name : (server ? server.title : intl('unknown'));
+        const fields = [];
+
+        if (!bm) {
+            fields.push({
+                name: intl('battlemetricsId'),
+                value: `\`${bmId !== null ? bmId : intl('unavailable')}\``,
+                inline: true
+            });
+            fields.push({ name: intl('serverStatus'), value: intl('unavailable'), inline: true });
+        }
+        else {
+            const online = bm.server_status === true;
+            fields.push({ name: intl('name'), value: `\`${bm.server_name || title}\``, inline: false });
+            fields.push({
+                name: intl('players'),
+                value: `\`${bm.server_players ?? '-'}/${bm.server_maxPlayers ?? '-'}\``,
+                inline: true
+            });
+            fields.push({
+                name: intl('serverStatus'),
+                value: (online ? Constants.ONLINE_EMOJI : Constants.OFFLINE_EMOJI) +
+                    ` ${intl(online ? 'online' : 'offline')}`,
+                inline: true
+            });
+            fields.push({
+                name: intl('queue'),
+                value: `\`${bm.server_rust_queued_players ?? 0}\``,
+                inline: true
+            });
+            fields.push({ name: intl('map'), value: `\`${bm.server_map ?? '-'}\``, inline: true });
+            fields.push({ name: intl('mapSize'), value: `\`${bm.server_rust_world_size ?? '-'}\``, inline: true });
+            fields.push({ name: intl('mapSeed'), value: `\`${bm.server_rust_world_seed ?? '-'}\``, inline: true });
+
+            const wipe = bm.server_rust_last_wipe ? Date.parse(bm.server_rust_last_wipe) : NaN;
+            const wipeValue = Number.isFinite(wipe) ? `<t:${Math.floor(wipe / 1000)}:f> (<t:${Math.floor(wipe / 1000)}:R>)` :
+                '-';
+            fields.push({ name: intl('wipe'), value: wipeValue, inline: false });
+
+            const connect = (server && server.connect) ? server.connect :
+                (bm.server_address ? `connect ${bm.server_address}` : null);
+            if (connect !== null) {
+                fields.push({ name: intl('connect'), value: `\`${connect}\``, inline: false });
+            }
+        }
+
+        const options = {
+            title: intl('serverInfo'),
+            color: Constants.COLOR_DEFAULT,
+            thumbnail: DeviceImages.resource('server_info_logo.png'),
+            footer: { text: title },
+            fields: fields,
+            timestamp: true
+        };
+
+        const description = (bm && bm.server_rust_description) ?
+            module.exports.formatServerDescription(bm.server_rust_description) : '';
+        if (description !== '') options.description = description.slice(0, 2000);
+
+        return module.exports.getEmbed(options);
+    },
+
+    getBattlemetricsTeamEmbed: function (context) {
+        const guildId = context.guildId;
+        const instance = Client.client.getInstance(guildId);
+        const server = instance.serverList[context.serverId] || null;
+        const bmId = (server && server.battlemetricsId !== null && server.battlemetricsId !== undefined) ?
+            server.battlemetricsId : null;
+        const bmInstance = (bmId !== null) ? Client.client.battlemetricsInstances[bmId] : null;
+        const intl = (key, variables) => Client.client.intlGet(guildId, key, variables);
+        const members = ManualTeam.getMembers(server);
+        const footerTitle = (bmInstance && bmInstance.server_name) ? bmInstance.server_name :
+            (server ? server.title : intl('unknown'));
+
+        const fields = [];
+        if (members.length === 0) {
+            fields.push({ name: intl('teamMember'), value: intl('manualTeamEmpty'), inline: false });
+        }
+        else {
+            let nameLines = '', statusLines = '', playtimeLines = '';
+            let nameChars = 0, statusChars = 0, playtimeChars = 0;
+            let totalCharacters = intl('teamMemberInfo').length + footerTitle.length;
+            const flush = () => {
+                fields.push({ name: fields.length === 0 ? intl('teamMember') : '\u200B',
+                    value: nameLines !== '' ? nameLines : intl('empty'), inline: true });
+                fields.push({ name: fields.length === 1 ? intl('status') : '\u200B',
+                    value: statusLines !== '' ? statusLines : intl('empty'), inline: true });
+                fields.push({ name: fields.length === 2 ? intl('timePlayed') : '\u200B',
+                    value: playtimeLines !== '' ? playtimeLines : intl('empty'), inline: true });
+                nameLines = ''; statusLines = ''; playtimeLines = '';
+                nameChars = 0; statusChars = 0; playtimeChars = 0;
+            };
+
+            for (const member of members) {
+                const resolved = ManualTeam.resolveMember(bmInstance, member);
+                const displayNameRaw = (resolved && resolved.name) ? resolved.name : member.name;
+                const nameMaxLength = Constants.EMBED_FIELD_MAX_WIDTH_LENGTH_3;
+                const displayName = displayNameRaw.length <= nameMaxLength ? displayNameRaw :
+                    displayNameRaw.substring(0, nameMaxLength - 2) + '..';
+                let nameLine = `\u200E${displayName}\u200E`;
+                if (resolved && resolved.playerId !== null) {
+                    nameLine = `\u200E[${displayName}](${Constants.BATTLEMETRICS_PROFILE_URL}${resolved.playerId})\u200E`;
+                }
+                nameLine += '\n';
+
+                let statusLine = `${Constants.NOT_FOUND_EMOJI}\n`;
+                let playtimeStr = '-';
+                if (resolved && resolved.found && bmInstance) {
+                    const isOnline = resolved.player.status === true;
+                    const time = isOnline ? bmInstance.getOnlineTime(resolved.playerId) :
+                        bmInstance.getOfflineTime(resolved.playerId);
+                    statusLine = `${isOnline ? Constants.ONLINE_EMOJI : Constants.OFFLINE_EMOJI}` +
+                        `${time !== null ? ` [${time[1]}]` : ''}\n`;
+
+                    let playtime = bmInstance.getCachedRustTimePlayed(resolved.playerId);
+                    if (typeof playtime !== 'number') playtime = bmInstance.getCachedTimePlayed(resolved.playerId);
+                    if (typeof playtime === 'number') playtimeStr = Timer.secondsToCompactHours(playtime);
+                }
+                const playtimeLine = `${playtimeStr}\n`;
+
+                const needed = nameLine.length + statusLine.length + playtimeLine.length;
+                if (totalCharacters + needed >= Constants.EMBED_MAX_TOTAL_CHARACTERS) break;
+
+                if ((nameChars + nameLine.length) > Constants.EMBED_MAX_FIELD_VALUE_CHARACTERS ||
+                    (statusChars + statusLine.length) > Constants.EMBED_MAX_FIELD_VALUE_CHARACTERS ||
+                    (playtimeChars + playtimeLine.length) > Constants.EMBED_MAX_FIELD_VALUE_CHARACTERS ||
+                    (fields.length + 3) > Constants.EMBED_MAX_FIELDS) {
+                    flush();
+                }
+
+                nameLines += nameLine;
+                statusLines += statusLine;
+                playtimeLines += playtimeLine;
+                nameChars += nameLine.length;
+                statusChars += statusLine.length;
+                playtimeChars += playtimeLine.length;
+                totalCharacters += needed;
+            }
+
+            if (nameLines !== '' || statusLines !== '' || playtimeLines !== '') flush();
+        }
+
+        return module.exports.getEmbed({
+            title: intl('teamMemberInfo'),
+            color: Constants.COLOR_DEFAULT,
+            thumbnail: DeviceImages.resource('team_info_logo.png'),
+            footer: { text: footerTitle },
+            fields: fields,
+            timestamp: true
+        });
+    },
+
     getUpdateServerInformationEmbed: function (rustplus) {
+        if (RustPlusMode.isDisabled() || !rustplus.time || !rustplus.info) {
+            return module.exports.getBattlemetricsServerOverviewEmbed(rustplus);
+        }
+
         const guildId = rustplus.guildId;
         const instance = Client.client.getInstance(guildId);
 
@@ -1102,6 +1323,10 @@ module.exports = {
     },
 
     getUpdateTeamInformationEmbed: function (rustplus) {
+        if (RustPlusMode.isDisabled() || !rustplus.team) {
+            return module.exports.getBattlemetricsTeamEmbed(rustplus);
+        }
+
         const guildId = rustplus.guildId;
         const instance = Client.client.getInstance(guildId);
 
@@ -1237,6 +1462,15 @@ module.exports = {
     getUpdateBattlemetricsOnlinePlayersInformationEmbed: function (rustplus, battlemetricsId) {
         const bmInstance = Client.client.battlemetricsInstances[battlemetricsId];
         const guildId = rustplus.guildId;
+        if (!bmInstance) {
+            return module.exports.getEmbed({
+                title: Client.client.intlGet(guildId, 'battlemetricsOnlinePlayers'),
+                color: Constants.COLOR_DEFAULT,
+                description: Client.client.intlGet(guildId, 'battlemetricsInstanceCouldNotBeFound', {
+                    id: battlemetricsId
+                })
+            });
+        }
 
         const playerIds = bmInstance.getOnlinePlayerIdsOrderedByTime();
 

@@ -45,6 +45,7 @@ const RustPlusApi = require('../util/rustplusApi.js');
 const RustPlusAuth = require('../util/rustplusAuth.js');
 const RustPlusLite = require('../structures/RustPlusLite');
 const TokenRecovery = require('../util/tokenRecovery.js');
+const RustPlusMode = require('../util/rustplusMode.js');
 const RustPlusSocket = require('../util/rustplusSocket.js');
 const RustPlusSync = require('../util/rustplusSync.js');
 const RustPlusTransport = require('../util/rustplusTransport.js');
@@ -98,6 +99,7 @@ class RustPlus extends RustPlusLib {
         this.serverId = `${this.server}-${this.port}`;
         this.guildId = guildId;
         this.useFacepunchProxy = useFacepunchProxy;   /* Websocket transport, see util/rustplusTransport.js */
+        this.rustplusEnabled = RustPlusMode.isEnabled(); /* False: every Rust+ API communication is disabled. */
         this.serverGuid = null;     /* Pairing id (uuid) of the server, used by the authenticated socket. */
         this.authToken = null;      /* Account token of the Rust+ web login, see scripts/rustplusLogin.js. */
         this.runtimeDataStorage = getRuntimeDataStorage();
@@ -570,6 +572,9 @@ class RustPlus extends RustPlusLib {
         /* A retired instance stays retired: its reconnect is a new instance (rustplusEvents/disconnected.js). */
         if (this.isDeleted) return undefined;
 
+        /* RPP_RUSTPLUS_ENABLED=false: nothing of this instance may talk to the Rust+ API. */
+        if (this.rustplusEnabled === false) return undefined;
+
         /*
             Read the stored token on every attempt: the token is renewed in one place (util/tokenRecovery.js) and a
             renewal by another guild, the login or scripts/rustplusLogin.js must reach this socket as well.
@@ -837,6 +842,8 @@ class RustPlus extends RustPlusLib {
     }
 
     build() {
+        if (this.rustplusEnabled === false) return;
+
         const instance = Client.client.getInstance(this.guildId);
 
         /* Setup the logger */

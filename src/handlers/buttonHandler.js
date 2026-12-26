@@ -20,6 +20,7 @@
 
 const Discord = require('discord.js');
 
+const BattlemetricsInformationHandler = require('./battlemetricsInformationHandler.js');
 const CustomIds = require('../util/customIds.js');
 const DiscordMessages = require('../discordTools/discordMessages.js');
 const DiscordTools = require('../discordTools/discordTools.js');
@@ -31,6 +32,7 @@ const DiscordButtons = require('../discordTools/discordButtons.js');
 const DiscordEmbeds = require('../discordTools/discordEmbeds.js');
 const DiscordModals = require('../discordTools/discordModals.js');
 const RustPlusSync = require('../util/rustplusSync.js');
+const RustPlusMode = require('../util/rustplusMode.js');
 const GuildSettings = require('../util/guildSettings.js');
 const UnreachableDevices = require('../util/unreachableDevices.js');
 const WipeHelper = require('./wipeHelper.js');
@@ -61,6 +63,14 @@ module.exports = async (client, interaction) => {
         }));
         /* Acknowledged, or Discord shows the user "This interaction failed" after 3 s. */
         await client.interactionDeferUpdate(interaction);
+        return;
+    }
+
+    /* A login button of an older message must not start any Rust+ communication while it is disabled. */
+    if (RustPlusMode.isDisabled() && interaction.customId.startsWith('CredentialsLogin')) {
+        const str = client.intlGet(guildId, 'rustplusDisabled');
+        await client.interactionReply(interaction, DiscordEmbeds.getActionInfoEmbed(1, str));
+        client.log(client.intlGet(null, 'warningCap'), str);
         return;
     }
 
@@ -580,13 +590,20 @@ module.exports = async (client, interaction) => {
                 previousRustplus.disconnect();
             }
 
+            /* Battlemetrics-only mode: activating a server only switches the overview, no connection is opened. */
+            if (RustPlusMode.isDisabled()) {
+                await DiscordMessages.sendServerMessage(guildId, ids.serverId, null, interaction);
+                await BattlemetricsInformationHandler.refresh(client, guildId);
+                return;
+            }
+
             /* Create the rustplus instance */
             const newRustplus = client.createRustplusInstance(
                 guildId, server.serverIp, server.appPort, server.steamId, server.playerToken);
 
             await DiscordMessages.sendServerMessage(guildId, ids.serverId, null, interaction);
 
-            newRustplus.isNewConnection = true;
+            if (newRustplus) newRustplus.isNewConnection = true;
         }
         finally {
             serverConnectInFlight.delete(guildId);
@@ -772,6 +789,10 @@ module.exports = async (client, interaction) => {
         await RemoveServerDevices(client, guildId, ids.serverId);
 
         await DiscordMessages.sendServerMessage(guildId, ids.serverId, null, interaction);
+
+        if (RustPlusMode.isDisabled()) {
+            await BattlemetricsInformationHandler.refresh(client, guildId);
+        }
     }
     else if (interaction.customId.startsWith('ServerDelete')) {
         const ids = JSON.parse(interaction.customId.replace('ServerDelete', ''));
@@ -833,6 +854,10 @@ module.exports = async (client, interaction) => {
 
         delete instance.serverList[ids.serverId];
         client.setInstance(guildId, instance);
+
+        if (RustPlusMode.isDisabled()) {
+            await BattlemetricsInformationHandler.refresh(client, guildId);
+        }
     }
     else if (interaction.customId.startsWith('SmartSwitchOn') ||
         interaction.customId.startsWith('SmartSwitchOff')) {

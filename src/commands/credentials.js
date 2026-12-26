@@ -26,6 +26,7 @@ const CredentialsLoginHandler = require('../handlers/credentialsLoginHandler.js'
 const DiscordEmbeds = require('../discordTools/discordEmbeds.js');
 const DiscordMessages = require('../discordTools/discordMessages.js');
 const InstanceUtils = require('../util/instanceUtils.js');
+const RustPlusMode = require('../util/rustplusMode.js');
 
 module.exports = {
     name: 'credentials',
@@ -67,6 +68,15 @@ module.exports = {
             first two keep the Steam credentials out of Discord, so they are offered first.
         */
         if (interaction.options.getSubcommand() === 'login') {
+            if (RustPlusMode.isDisabled()) {
+                const str = client.intlGet(interaction.guildId, 'rustplusDisabled');
+                await interaction.reply(Object.assign(
+                    { flags: Discord.MessageFlags.Ephemeral },
+                    DiscordEmbeds.getActionInfoEmbed(1, str)));
+                client.log(client.intlGet(null, 'warningCap'), str);
+                return;
+            }
+
             return await interaction.reply(Object.assign(
                 { flags: Discord.MessageFlags.Ephemeral },
                 CredentialsLoginHandler.getLoginChooser(client, interaction.guildId)));

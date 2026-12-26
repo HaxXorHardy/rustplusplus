@@ -20,6 +20,7 @@
 
 const Builder = require('@discordjs/builders');
 
+const BattlemetricsInformationHandler = require('../handlers/battlemetricsInformationHandler.js');
 const DiscordEmbeds = require('../discordTools/discordEmbeds.js');
 const DiscordMessages = require('../discordTools/discordMessages.js');
 const DiscordTools = require('../discordTools/discordTools.js');
@@ -161,6 +162,8 @@ module.exports = {
 
                 await SetupTrackers(client, guild);
 
+                await BattlemetricsInformationHandler.refresh(client, guild.id);
+
                 await PermissionHandler.resetPermissionsAllChannels(client, guild);
 
                 /* Marker line: it proves that the relay already switched to the recreated channel. */
@@ -184,6 +187,9 @@ module.exports = {
                 if (rustplus && rustplus.isOperational) {
                     await rustplus.map.writeMap(false, true);
                     await DiscordMessages.sendUpdateMapInformationMessage(rustplus);
+                }
+                else {
+                    await BattlemetricsInformationHandler.refresh(client, guild.id);
                 }
 
                 client.log(client.intlGet(null, 'infoCap'), client.intlGet(null, 'slashCommandValueChange', {

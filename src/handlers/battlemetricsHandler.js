@@ -19,9 +19,11 @@
 */
 
 const Battlemetrics = require('../structures/Battlemetrics.js');
+const BattlemetricsInformationHandler = require('./battlemetricsInformationHandler.js');
 const Constants = require('../util/constants.js');
 const Config = require('../../config');
 const DiscordMessages = require('../discordTools/discordMessages.js');
+const RustPlusMode = require('../util/rustplusMode.js');
 const Scrape = require('../util/scrape.js');
 
 /* Renames sent in game per round and server: a burst must not flood the team chat (Discord gets all of them). */
@@ -51,32 +53,42 @@ module.exports = {
 
             if (!firstTime) await module.exports.handleBattlemetricsChanges(client, guildId);
 
-            /* Update information channel battlemetrics players */
-            const activeServer = (instance.activeServer !== null) ? instance.serverList[instance.activeServer] : null;
-            const bmId = (activeServer && activeServer.battlemetricsId) ? activeServer.battlemetricsId : null;
-            let condition = instance.generalSettings.displayInformationBattlemetricsAllOnlinePlayers;
-            condition &= instance.activeServer !== null;
-            condition &= bmId !== null;
-            condition &= client.battlemetricsInstances.hasOwnProperty(bmId);
-            condition &= rustplus && rustplus.isOperational;
-
             /*
-                The information queue gives up an operation after 60 s and rejects (ESTEPTIMEOUT). Uncaught, that ended
-                as an Unhandled Rejection (1.41.8, 06:08 UTC) and skipped the trackers of this round. The next round
-                updates the message again.
+                Without Rust+ the information channel is fed from Battlemetrics only: server overview, manual team
+                and the optional online players. The old Rust+ sections (map/monument/event) are removed there.
             */
-            try {
-                if (condition) {
-                    await DiscordMessages.sendUpdateBattlemetricsOnlinePlayersInformationMessage(rustplus, bmId);
-                }
-                else {
-                    await DiscordMessages.deleteInformationMessage(guildId, 'battlemetricsPlayers');
-                }
+            if (RustPlusMode.isDisabled()) {
+                await BattlemetricsInformationHandler.handler(client, guildId);
             }
-            catch (e) {
-                client.log(client.intlGet(null, 'warningCap'),
-                    `The Battlemetrics players message of ${guildId} was not updated: ` +
-                    `${e && e.message ? e.message : e}`, 'warn');
+
+            /* Update information channel battlemetrics players */
+            if (!RustPlusMode.isDisabled()) {
+                const activeServer = (instance.activeServer !== null) ? instance.serverList[instance.activeServer] : null;
+                const bmId = (activeServer && activeServer.battlemetricsId) ? activeServer.battlemetricsId : null;
+                let condition = instance.generalSettings.displayInformationBattlemetricsAllOnlinePlayers;
+                condition &= instance.activeServer !== null;
+                condition &= bmId !== null;
+                condition &= client.battlemetricsInstances.hasOwnProperty(bmId);
+                condition &= rustplus && rustplus.isOperational;
+
+                /*
+                    The information queue gives up an operation after 60 s and rejects (ESTEPTIMEOUT). Uncaught, that
+                    ended as an Unhandled Rejection (1.41.8, 06:08 UTC) and skipped the trackers of this round. The
+                    next round updates the message again.
+                */
+                try {
+                    if (condition) {
+                        await DiscordMessages.sendUpdateBattlemetricsOnlinePlayersInformationMessage(rustplus, bmId);
+                    }
+                    else {
+                        await DiscordMessages.deleteInformationMessage(guildId, 'battlemetricsPlayers');
+                    }
+                }
+                catch (e) {
+                    client.log(client.intlGet(null, 'warningCap'),
+                        `The Battlemetrics players message of ${guildId} was not updated: ` +
+                        `${e && e.message ? e.message : e}`, 'warn');
+                }
             }
 
             for (const [trackerId, content] of Object.entries(instance.trackers)) {

@@ -33,10 +33,12 @@ Slash Command | Description
 [**/research**](commands.md#research) | Display the cost to research an item.
 [**/reset**](commands.md#reset) | Reset Discord channels.
 [**/role**](commands.md#role) | Set/Clear a specific role that will be able to see the rustplusplus category content.
+[**/server**](commands.md#server) | Add/remove/list servers in Battlemetrics-only mode.
 [**/stack**](commands.md#stack) | Display the stack size of an item.
 [**/status**](commands.md#status) | Health of the bot: connection, token, push and recent warnings.
 [**/storagemonitor**](commands.md#storagemonitor) | Operations on Storage Monitors.
 [**/switch**](commands.md#switch) | Operations on Smart Switches.
+[**/team**](commands.md#team) | Configure the manual team by name and/or Battlemetrics player ID.
 [**/teamstats**](commands.md#teamstats) | Online time, sessions and deaths of the team this week.
 [**/upkeep**](commands.md#upkeep) | Get the upkeep cost of an item.
 [**/uptime**](commands.md#uptime) | Display uptime of the bot and server.
@@ -341,6 +343,19 @@ Subcommand | Options | Description | Required
 ![Discord Slash Command role Image](images/slash_commands/role.png)
 
 
+## **/server**
+
+> **Manage servers in Battlemetrics-only mode (`RPP_RUSTPLUS_ENABLED=false`).** Adds a server by its Battlemetrics ID without any Rust+ pairing. Needs admin rights with `RPP_NEED_ADMIN_PRIVILEGES` (default).
+
+Subcommand | Options | Description | Required
+---------- | ------- | ----------- | --------
+`add` | &nbsp; | Add a server by its Battlemetrics ID. | &nbsp;
+&nbsp; | `battlemetricsid` | The Battlemetrics server ID. | `True`
+`remove` | &nbsp; | Remove a server by its Battlemetrics ID. | &nbsp;
+&nbsp; | `battlemetricsid` | The Battlemetrics server ID. | `True`
+`list` | &nbsp; | List the configured servers. | &nbsp;
+
+
 ## **/stack**
 
 > **Display the stack size of an item.**
@@ -380,6 +395,21 @@ Subcommand | Options | Description | Required
 &nbsp; | `image` | Set the image that best represent the Smart Switch. | `True`
 
 ![Discord Slash Command switch Image](images/slash_commands/switch.png)
+
+
+## **/team**
+
+> **Configure the manual team of the active server (Battlemetrics-only mode).** Members can be added/removed by in-game name and/or Battlemetrics player ID; the team message shows their Battlemetrics status, session time and playtime.
+
+Subcommand | Options | Description | Required
+---------- | ------- | ----------- | --------
+`add` | &nbsp; | Add a player to the team. | &nbsp;
+&nbsp; | `name` | The in-game player name. | `False`
+&nbsp; | `playerid` | The Battlemetrics player ID. | `False`
+`remove` | &nbsp; | Remove a player from the team. | &nbsp;
+&nbsp; | `name` | The in-game player name. | `False`
+&nbsp; | `playerid` | The Battlemetrics player ID. | `False`
+`list` | &nbsp; | Show the manual team. | &nbsp;
 
 
 ## **/teamstats**

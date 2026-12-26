@@ -34,6 +34,7 @@ const InstanceUtils = require('../util/instanceUtils.js');
 const KeyedThrottle = require('../util/keyedThrottle.js');
 const WithTimeout = require('../util/withTimeout.js');
 const RustPlusMap = require('../structures/Map.js');
+const RustPlusMode = require('../util/rustplusMode.js');
 const Scrape = require('../util/scrape.js');
 
 /*
@@ -854,7 +855,10 @@ module.exports = {
 
         rustplus.lastInformationOrderCheckMs = now;
 
-        const order = ['map', 'server', 'monument', 'event', 'team', 'battlemetricsPlayers'];
+        const battlemetricsOnly = RustPlusMode.isDisabled();
+        const order = battlemetricsOnly ?
+            ['server', 'team', 'battlemetricsPlayers'] :
+            ['map', 'server', 'monument', 'event', 'team', 'battlemetricsPlayers'];
 
         let messages = null;
         try {
@@ -909,6 +913,28 @@ module.exports = {
         }
 
         if (isOrdered) return;
+
+        if (battlemetricsOnly) {
+            for (const type of ['map', 'monument', 'event']) {
+                await informationMessageOperationsUnlocked.deleteInformationMessage(rustplus.guildId, type);
+            }
+            for (const type of order) {
+                await informationMessageOperationsUnlocked.deleteInformationMessage(rustplus.guildId, type);
+            }
+
+            await informationMessageOperationsUnlocked.sendUpdateServerInformationMessage(rustplus);
+            await informationMessageOperationsUnlocked.sendUpdateTeamInformationMessage(rustplus);
+
+            const server = (instance.activeServer !== null) ? instance.serverList[instance.activeServer] : null;
+            const battlemetricsId = (server !== null) ? server.battlemetricsId : null;
+            if (instance.generalSettings.displayInformationBattlemetricsAllOnlinePlayers &&
+                battlemetricsId !== null && battlemetricsId !== undefined &&
+                Client.client.battlemetricsInstances.hasOwnProperty(battlemetricsId)) {
+                await informationMessageOperationsUnlocked.sendUpdateBattlemetricsOnlinePlayersInformationMessage(
+                    rustplus, battlemetricsId);
+            }
+            return;
+        }
 
         const keepMap = (firstSectionType === 'map');
 

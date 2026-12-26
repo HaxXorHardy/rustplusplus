@@ -28,6 +28,7 @@ const DiscordMessages = require('../discordTools/discordMessages.js');
 const InstanceUtils = require('../util/instanceUtils.js');
 const ReconnectBackoff = require('../util/reconnectBackoff.js');
 const RustPlusHistory = require('../util/rustplusHistory.js');
+const RustPlusMode = require('../util/rustplusMode.js');
 const RustPlusPushListener = require('../util/rustplusPushListener.js');
 const RustPlusPushNotifications = require('../util/rustplusPushNotifications.js');
 const RustPlusSync = require('../util/rustplusSync.js');
@@ -158,6 +159,7 @@ module.exports = {
                 'Battlemetrics is disabled (RPP_BATTLEMETRICS_TOKEN is not set), no requests are sent.', 'info');
         }
 
+        if (RustPlusMode.isEnabled()) {
         /* Notify users when their stored Rust+ credentials are about to expire or have expired. */
         try {
             await CredentialsExpiryHandler.handler(client, true);
@@ -336,6 +338,18 @@ module.exports = {
                 `Rust+ push notifications could not be started: ${e && e.message ? e.message : e}`, 'warn');
         });
 
+        }
+        else {
+            /*
+                RPP_RUSTPLUS_ENABLED=false: every Rust+ API communication is disabled. No credential expiry check,
+                no token renewal, no pairing history, no push listener and no Rust+ server connection. The
+                Battlemetrics handler feeds the information channel from Battlemetrics instead.
+            */
+            client.refreshPairingHistory = async () => ({ devices: [], deaths: [] });
+            client.log(client.intlGet(null, 'infoCap'),
+                'Rust+ API communication is disabled (RPP_RUSTPLUS_ENABLED=false), running from Battlemetrics only.');
+        }
+
         /*
             Servers and devices that were adopted from the account state (login, notification history) still need
             their Discord messages, and the only server of a guild is connected right away.
@@ -373,6 +387,15 @@ module.exports = {
             /* Every server of the instance has to be listed, also one that was adopted while the bot was down. */
             try {
                 await SetupServerList.postMissingServerMessages(client, guildId);
+
+                /* Battlemetrics-only mode: rewrite existing messages so they show no Rust+ hoster/facts anymore. */
+                if (RustPlusMode.isDisabled()) {
+                    for (const serverId of serverIds) {
+                        if (instance.serverList[serverId]) {
+                            await DiscordMessages.sendServerMessage(guildId, serverId);
+                        }
+                    }
+                }
             }
             catch (e) {
                 logGuildFailure(client, { id: guildId, name: '' }, 'could not post its server messages', e);
