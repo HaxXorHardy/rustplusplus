@@ -20,6 +20,7 @@
 
 const Discord = require('discord.js');
 
+const BattlemetricsServer = require('../util/battlemetricsServer.js');
 const Client = require('../structures/clientRegistry.js');
 const Constants = require('../util/constants.js');
 const DiscordTools = require('./discordTools.js');
@@ -1054,8 +1055,9 @@ module.exports = {
                 '-';
             fields.push({ name: intl('wipe'), value: wipeValue, inline: false });
 
+            const address = BattlemetricsServer.getConnectAddress(bm);
             const connect = (server && server.connect) ? server.connect :
-                (bm.server_address ? `connect ${bm.server_address}` : null);
+                (address !== null ? `connect ${address}` : null);
             if (connect !== null) {
                 fields.push({ name: intl('connect'), value: `\`${connect}\``, inline: false });
             }

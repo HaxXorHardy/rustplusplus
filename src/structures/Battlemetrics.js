@@ -74,6 +74,17 @@ function lastForcedWipe(now) {
     @param {object} error The error the Axios library rejected with.
     @returns {string}
 */
+/*
+    Battlemetrics reports the server status as a string ("online"/"offline") in the current API, older responses
+    used a boolean. Normalize both so every consumer (embeds, tracker, overview) can test `=== true`.
+*/
+function normalizeServerStatus(status) {
+    if (typeof status === 'boolean') return status;
+    if (typeof status === 'number') return status === 1;
+    if (typeof status === 'string') return status.trim().toLowerCase() === 'online';
+    return false;
+}
+
 function describeRequestFailure(error) {
     if (!error) return 'unknown error';
 
@@ -729,7 +740,8 @@ class Battlemetrics {
         this.#evaluateServerParameter('server_maxPlayers', this.server_maxPlayers, attributes.maxPlayers, firstTime);
         this.#evaluateServerParameter('server_rank', this.server_rank, attributes.rank, firstTime);
         this.#evaluateServerParameter('server_location', this.server_location, attributes.location, firstTime);
-        this.#evaluateServerParameter('server_status', this.server_status, attributes.status, firstTime);
+        this.#evaluateServerParameter('server_status', this.server_status,
+            normalizeServerStatus(attributes.status), firstTime);
         this.#evaluateServerParameter('server_private', this.server_private, attributes.private, firstTime);
         this.#evaluateServerParameter('server_createdAt', this.server_createdAt, attributes.createdAt, firstTime);
         this.#evaluateServerParameter('server_updatedAt', this.server_updatedAt, attributes.updatedAt, firstTime);
@@ -951,7 +963,7 @@ class Battlemetrics {
         this.server_maxPlayers = attributes.maxPlayers;
         this.server_rank = attributes.rank;
         this.server_location = attributes.location;
-        this.server_status = attributes.status;
+        this.server_status = normalizeServerStatus(attributes.status);
         this.server_private = attributes.private;
         this.server_createdAt = attributes.createdAt;
         this.server_updatedAt = attributes.updatedAt;
@@ -1357,5 +1369,7 @@ class Battlemetrics {
         return Date.now() + TIME_PLAYED_ROUND_BUDGET_MS;
     }
 }
+
+Battlemetrics.normalizeServerStatus = normalizeServerStatus;
 
 module.exports = Battlemetrics;

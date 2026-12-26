@@ -50,6 +50,22 @@ function findByBattlemetricsId(instance, battlemetricsId) {
     return null;
 }
 
+/*
+    Battlemetrics reports no `address` for some servers (address is null), only `ip`, the game port (`port`) and the
+    query port (`portQuery`). The connect command needs the game port, so build it from ip:port when address is empty.
+*/
+function getConnectAddress(bmInstance) {
+    if (!bmInstance) return null;
+    if (typeof bmInstance.server_address === 'string' && bmInstance.server_address.trim() !== '') {
+        return bmInstance.server_address.trim();
+    }
+    if (bmInstance.server_ip && bmInstance.server_port !== null && bmInstance.server_port !== undefined &&
+        `${bmInstance.server_port}` !== '') {
+        return `${bmInstance.server_ip}:${bmInstance.server_port}`;
+    }
+    return null;
+}
+
 function updateFromBattlemetrics(server, bmInstance) {
     if (!server || !bmInstance) return server;
 
@@ -57,7 +73,8 @@ function updateFromBattlemetrics(server, bmInstance) {
     if (bmInstance.server_rust_description) server.description = bmInstance.server_rust_description;
     if (bmInstance.server_rust_headerimage) server.img = bmInstance.server_rust_headerimage;
     if (bmInstance.server_rust_url) server.url = bmInstance.server_rust_url;
-    if (bmInstance.server_address) server.connect = `connect ${bmInstance.server_address}`;
+    const address = getConnectAddress(bmInstance);
+    if (address !== null) server.connect = `connect ${address}`;
     server.battlemetricsId = `${bmInstance.id}`;
     if (!Array.isArray(server.manualTeam)) server.manualTeam = [];
 
@@ -88,6 +105,7 @@ module.exports = {
     serverIdFor: serverIdFor,
     isBattlemetricsServerId: isBattlemetricsServerId,
     findByBattlemetricsId: findByBattlemetricsId,
+    getConnectAddress: getConnectAddress,
     updateFromBattlemetrics: updateFromBattlemetrics,
     createEntry: createEntry,
 };

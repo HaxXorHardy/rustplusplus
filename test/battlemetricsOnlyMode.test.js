@@ -21,6 +21,7 @@
 const Assert = require('node:assert');
 const Test = require('node:test');
 
+const Battlemetrics = require('../src/structures/Battlemetrics.js');
 const BattlemetricsInformationHandler = require('../src/handlers/battlemetricsInformationHandler.js');
 const BattlemetricsServer = require('../src/util/battlemetricsServer.js');
 const Client = require('../src/structures/clientRegistry.js');
@@ -190,6 +191,50 @@ Test.describe('manual team and Battlemetrics-only servers', () => {
         Assert.strictEqual(entry.connect, 'connect 1.2.3.4:28015');
         Assert.strictEqual(entry.guid, null);
         Assert.deepStrictEqual(entry.manualTeam, []);
+    });
+
+    Test.it('builds the connect command from ip and game port when Battlemetrics has no address', () => {
+        const bm = fakeBmInstance({ server_address: null, server_port: 28015, server_portQuery: 28016 });
+        const entry = BattlemetricsServer.createEntry(bm);
+
+        Assert.strictEqual(entry.connect, 'connect 1.2.3.4:28015');
+    });
+
+    Test.it('normalizes the string server status of the Battlemetrics API', () => {
+        const bm = new Battlemetrics(BM_ID);
+        bm.update({
+            data: { id: BM_ID, attributes: { name: 'Server', status: 'online', details: {} } },
+            included: [],
+        });
+        Assert.strictEqual(bm.server_status, true);
+
+        bm.update({
+            data: { id: BM_ID, attributes: { name: 'Server', status: 'offline', details: {} } },
+            included: [],
+        });
+        Assert.strictEqual(bm.server_status, false);
+
+        Assert.strictEqual(Battlemetrics.normalizeServerStatus(true), true);
+        Assert.strictEqual(Battlemetrics.normalizeServerStatus('ONLINE'), true);
+        Assert.strictEqual(Battlemetrics.normalizeServerStatus('offline'), false);
+    });
+
+    Test.it('shows online status and connect of a server without a Battlemetrics address', (t) => {
+        const bm = fakeBmInstance({ server_address: null });
+        const entry = BattlemetricsServer.createEntry(bm);
+        const instance = { activeServer: SERVER_ID, serverList: { [SERVER_ID]: entry } };
+        const client = fakeClient(instance, { [BM_ID]: bm });
+        Client.client = client;
+        t.after(() => { Client.client = null; });
+
+        const overview = DiscordEmbeds.getUpdateServerInformationEmbed({
+            guildId: GUILD_ID, serverId: SERVER_ID
+        }).toJSON();
+        const connectField = overview.fields.find((field) => field.name === en.connect);
+        const statusField = overview.fields.find((field) => field.name === en.serverStatus);
+        Assert.ok(connectField, 'the connect field is present');
+        Assert.ok(connectField.value.includes('connect 1.2.3.4:28015'));
+        Assert.ok(statusField.value.includes(en.online));
     });
 
     Test.it('builds an overview from Battlemetrics data only', (t) => {
