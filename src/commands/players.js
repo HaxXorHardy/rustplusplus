@@ -240,8 +240,11 @@ async function displaySpecificUser(client, interaction, battlemetricsId, playerI
         client.intlGet(guildId, 'offlineTime');
     const time = isOnline ? bmInstance.getOnlineTime(playerId) : bmInstance.getOfflineTime(playerId);
 
+    const positiveMatch = bmInstance.players[playerId]['positiveMatch'] === true;
     let description = `__**${client.intlGet(guildId, 'profile')}:**__ ${profileLink}\n`;
     description += `__**Battlemetrics ID:**__ ${battlemetricsLink}\n`;
+    description += `__**${client.intlGet(guildId, 'battlemetricsMatch')}:**__ ` +
+        `${client.intlGet(guildId, positiveMatch ? 'battlemetricsMatchSteamId' : 'battlemetricsMatchNameMatched')}\n`;
     description += `__**${client.intlGet(guildId, 'status')}:**__ ${status}\n`;
     description += `__**${onOffString}:**__ ${time !== null ? `[${time[1]}]` : ''}\n`;
 
@@ -373,6 +376,7 @@ async function displaySeveralUsers(client, interaction, battlemetricsId, playerI
 
     let isEmbedFull = false;
     let playerCounter = 0;
+    let hasNameMatched = false;
     for (const playerId of playerIds) {
         playerCounter += 1;
 
@@ -386,14 +390,17 @@ async function displaySeveralUsers(client, interaction, battlemetricsId, playerI
             Timer.secondsToCompactHours(playtime) : '-';
         const playtimePadded = playtimeStr.padStart(playtimeWidth);
 
-        const nameMaxLength = Math.max(4, Constants.EMBED_FIELD_MAX_WIDTH_LENGTH_2 - (time.length + playtimeWidth + Constants.BATTLEMETRICS_PLAYTIME_RESERVED_LENGTH));
+        const nameMatchSuffix = DiscordEmbeds.battlemetricsNameMatchSuffix(bmInstance.players[playerId]);
+        if (nameMatchSuffix !== '') hasNameMatched = true;
+        const nameMaxLength = Math.max(4, Constants.EMBED_FIELD_MAX_WIDTH_LENGTH_2 -
+            (time.length + playtimeWidth + Constants.BATTLEMETRICS_PLAYTIME_RESERVED_LENGTH + nameMatchSuffix.length));
 
         let name = bmInstance.players[playerId]['name'].replace('[', '(').replace(']', ')');
         name = name.length <= nameMaxLength ? name : name.substring(0, nameMaxLength - 2) + '..';
 
         /* Numbers in inline code (monospace) so they line up; LRM keeps the line LTR. */
         let playerStr = '\u200E`[' + time + '] ' + playtimePadded + '` ';
-        playerStr += `[${name}](${Constants.BATTLEMETRICS_PROFILE_URL + `${playerId}`})\n`;
+        playerStr += `[${name}${nameMatchSuffix}](${Constants.BATTLEMETRICS_PROFILE_URL + `${playerId}`})\n`;
 
         if (totalCharacters + playerStr.length >= Constants.EMBED_MAX_TOTAL_CHARACTERS) {
             isEmbedFull = true;
@@ -417,11 +424,16 @@ async function displaySeveralUsers(client, interaction, battlemetricsId, playerI
         footer: footer
     });
 
+    const descriptionParts = [];
     if (isEmbedFull) {
-        embed.setDescription(client.intlGet(interaction.guildId, 'andMorePlayers', {
+        descriptionParts.push(client.intlGet(interaction.guildId, 'andMorePlayers', {
             number: playerIds.length - playerCounter
         }));
     }
+    if (hasNameMatched) {
+        descriptionParts.push(DiscordEmbeds.battlemetricsMatchLegend(interaction.guildId));
+    }
+    if (descriptionParts.length !== 0) embed.setDescription(descriptionParts.join('\n'));
 
     let fieldCounter = 0;
     for (const field of fields) {

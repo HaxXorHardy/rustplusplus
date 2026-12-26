@@ -114,6 +114,28 @@ module.exports = {
             .trim();
     },
 
+    /* Discord embeds should not be flooded by the long Rust server descriptions of Battlemetrics. */
+    shortenServerDescription: function (text, maxLength = 300) {
+        const formatted = module.exports.formatServerDescription(text);
+        if (formatted.length <= maxLength) return formatted;
+
+        const cut = formatted.slice(0, maxLength);
+        const newline = cut.lastIndexOf('\n');
+        const space = cut.lastIndexOf(' ');
+        const breakAt = (newline > maxLength * 0.6) ? newline : ((space > maxLength * 0.6) ? space : maxLength);
+
+        return `${cut.slice(0, breakAt).trimEnd()}…`;
+    },
+
+    /* Suffix and legend for Battlemetrics players that are matched by name only (no Steam ID match). */
+    battlemetricsNameMatchSuffix: function (bmPlayer) {
+        return (bmPlayer && bmPlayer.positiveMatch === true) ? '' : '~';
+    },
+
+    battlemetricsMatchLegend: function (guildId) {
+        return Client.client.intlGet(guildId, 'battlemetricsNameMatchedLegend');
+    },
+
     getServerEmbed: async function (guildId, serverId) {
         const instance = Client.client.getInstance(guildId);
         const server = instance.serverList[serverId];
@@ -137,7 +159,7 @@ module.exports = {
 
             const serverDescription = (bmInstance && bmInstance.lastUpdateSuccessful &&
                 bmInstance.server_rust_description) ? bmInstance.server_rust_description : server.description;
-            description += `\n${module.exports.formatServerDescription(serverDescription)}`;
+            description += `\n${module.exports.shortenServerDescription(serverDescription)}`;
 
             const fields = [{
                 name: Client.client.intlGet(guildId, 'connect'),
@@ -232,9 +254,15 @@ module.exports = {
         let totalCharacters = description.length;
         let fieldIndex = 0
         let playerName = [''], playerId = [''], playerStatus = [''];
+        let hasNameMatched = false;
         let playerNameCharacters = 0, playerIdCharacters = 0, playerStatusCharacters = 0;
         for (const player of tracker.players) {
-            let name = `${player.name}`;
+            const bmPlayer = (successful && player.playerId && bmInstance.players.hasOwnProperty(player.playerId)) ?
+                bmInstance.players[player.playerId] : null;
+            const nameMatchSuffix = bmPlayer ? module.exports.battlemetricsNameMatchSuffix(bmPlayer) : '';
+            if (nameMatchSuffix !== '') hasNameMatched = true;
+
+            let name = `${player.name}${nameMatchSuffix}`;
 
             const nameMaxLength = Constants.EMBED_FIELD_MAX_WIDTH_LENGTH_3;
             name = name.length <= nameMaxLength ? name : name.substring(0, nameMaxLength - 2) + '..';
@@ -323,6 +351,8 @@ module.exports = {
                 inline: true
             });
         }
+
+        if (hasNameMatched) description += `\n${module.exports.battlemetricsMatchLegend(guildId)}`;
 
         return module.exports.getEmbed({
             title: `${tracker.name}`,
@@ -1073,8 +1103,8 @@ module.exports = {
         };
 
         const description = (bm && bm.server_rust_description) ?
-            module.exports.formatServerDescription(bm.server_rust_description) : '';
-        if (description !== '') options.description = description.slice(0, 2000);
+            module.exports.shortenServerDescription(bm.server_rust_description) : '';
+        if (description !== '') options.description = description;
 
         return module.exports.getEmbed(options);
     },
@@ -1092,6 +1122,7 @@ module.exports = {
             (server ? server.title : intl('unknown'));
 
         const fields = [];
+        let hasNameMatched = false;
         if (members.length === 0) {
             fields.push({ name: intl('teamMember'), value: intl('manualTeamEmpty'), inline: false });
         }
@@ -1113,12 +1144,15 @@ module.exports = {
             for (const member of members) {
                 const resolved = ManualTeam.resolveMember(bmInstance, member);
                 const displayNameRaw = (resolved && resolved.name) ? resolved.name : member.name;
+                const nameMatchSuffix = (resolved && resolved.player) ?
+                    module.exports.battlemetricsNameMatchSuffix(resolved.player) : '';
+                if (nameMatchSuffix !== '') hasNameMatched = true;
                 const nameMaxLength = Constants.EMBED_FIELD_MAX_WIDTH_LENGTH_3;
                 const displayName = displayNameRaw.length <= nameMaxLength ? displayNameRaw :
                     displayNameRaw.substring(0, nameMaxLength - 2) + '..';
-                let nameLine = `\u200E${displayName}\u200E`;
+                let nameLine = `\u200E${displayName}${nameMatchSuffix}\u200E`;
                 if (resolved && resolved.playerId !== null) {
-                    nameLine = `\u200E[${displayName}](${Constants.BATTLEMETRICS_PROFILE_URL}${resolved.playerId})\u200E`;
+                    nameLine = `\u200E[${displayName}${nameMatchSuffix}](${Constants.BATTLEMETRICS_PROFILE_URL}${resolved.playerId})\u200E`;
                 }
                 nameLine += '\n';
 
@@ -1159,14 +1193,17 @@ module.exports = {
             if (nameLines !== '' || statusLines !== '' || playtimeLines !== '') flush();
         }
 
-        return module.exports.getEmbed({
+        const teamOptions = {
             title: intl('teamMemberInfo'),
             color: Constants.COLOR_DEFAULT,
             thumbnail: DeviceImages.resource('team_info_logo.png'),
             footer: { text: footerTitle },
             fields: fields,
             timestamp: true
-        });
+        };
+        if (hasNameMatched) teamOptions.description = intl('battlemetricsNameMatchedLegend');
+
+        return module.exports.getEmbed(teamOptions);
     },
 
     getUpdateServerInformationEmbed: function (rustplus) {
@@ -1479,11 +1516,16 @@ module.exports = {
         let totalCharacters = 0;
 
         /* Players without positiveMatch show the hours on this server (see Battlemetrics.fetchTimesPlayed). */
+        const hasNameMatchedPlayers = playerIds.some(playerId =>
+            bmInstance.players[playerId] && bmInstance.players[playerId]['positiveMatch'] !== true);
         const hasNameMatches = playerIds.some(playerId =>
             bmInstance.players[playerId]['positiveMatch'] !== true &&
             typeof (bmInstance.getCachedRustTimePlayed(playerId)) === 'number');
         const title = module.exports.getBattlemetricsOnlinePlayersTitle(guildId, hasNameMatches);
-        const footer = { text: bmInstance.server_name };
+        const footerText = hasNameMatchedPlayers ?
+            `${bmInstance.server_name} · ${module.exports.battlemetricsMatchLegend(guildId)}` :
+            bmInstance.server_name;
+        const footer = { text: footerText };
 
         totalCharacters += title.length;
         totalCharacters += bmInstance.server_name.length;
@@ -1516,15 +1558,16 @@ module.exports = {
             const playtimePadded = playtimeStr.padStart(playtimeWidth);
 
             /* Reserve room for the numbers so every name truncates the same way. */
+            const nameMatchSuffix = module.exports.battlemetricsNameMatchSuffix(bmInstance.players[playerId]);
             const nameMaxLength = Math.max(4, Constants.EMBED_FIELD_MAX_WIDTH_LENGTH_2 -
-                (time.length + playtimeWidth + Constants.BATTLEMETRICS_PLAYTIME_RESERVED_LENGTH));
+                (time.length + playtimeWidth + Constants.BATTLEMETRICS_PLAYTIME_RESERVED_LENGTH + nameMatchSuffix.length));
 
             let name = bmInstance.players[playerId]['name'].replace('[', '(').replace(']', ')');
             name = name.length <= nameMaxLength ? name : name.substring(0, nameMaxLength - 2) + '..';
 
             /* Numbers in inline code (monospace) so they line up; LRM keeps the line LTR. */
             let playerStr = '\u200E`[' + time + '] ' + playtimePadded + '` ';
-            playerStr += `[${name}](${Constants.BATTLEMETRICS_PROFILE_URL + `${playerId}`})\n`;
+            playerStr += `[${name}${nameMatchSuffix}](${Constants.BATTLEMETRICS_PROFILE_URL + `${playerId}`})\n`;
 
             if (totalCharacters + playerStr.length >= Constants.EMBED_MAX_TOTAL_CHARACTERS) {
                 isEmbedFull = true;

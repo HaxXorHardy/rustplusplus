@@ -1069,5 +1069,9 @@
     "commandsTeamRemovePlayerIdDesc": "The Battlemetrics player ID.",
     "commandsTeamListDesc": "Show the manual team.",
     "manualTeamNameOrPlayerIdMissing": "Give a player name and/or a Battlemetrics player ID.",
-    "statusDisabled": "disabled (RPP_RUSTPLUS_ENABLED=false)"
+    "statusDisabled": "disabled (RPP_RUSTPLUS_ENABLED=false)",
+    "battlemetricsNameMatchedLegend": "~ = matched by name, not Steam-ID",
+    "battlemetricsMatchNameMatched": "name-matched (no Steam-ID match)",
+    "battlemetricsMatchSteamId": "Steam-ID matched",
+    "battlemetricsMatch": "Match"
 }

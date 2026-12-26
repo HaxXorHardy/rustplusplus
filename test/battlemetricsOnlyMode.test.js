@@ -79,6 +79,7 @@ function fakeBmInstance(overrides = {}) {
         },
         onlinePlayers: ['111'],
         offlinePlayers: ['222'],
+        getOnlinePlayerIdsOrderedByTime: () => ['111'],
         getOnlineTime: () => [60, '00:01'],
         getOfflineTime: () => [120, '00:02'],
         getCachedRustTimePlayed: () => 7200,
@@ -261,6 +262,7 @@ Test.describe('manual team and Battlemetrics-only servers', () => {
 
     Test.it('shows manual team members with Battlemetrics status and link', (t) => {
         const bm = fakeBmInstance();
+        bm.players['111'].positiveMatch = false;
         const server = BattlemetricsServer.createEntry(bm);
         server.manualTeam = [{ name: 'Alice', playerId: '111' }, { name: 'Ghost', playerId: null }];
         const instance = { activeServer: SERVER_ID, serverList: { [SERVER_ID]: server } };
@@ -273,9 +275,46 @@ Test.describe('manual team and Battlemetrics-only servers', () => {
         const values = embed.fields.map((field) => field.value).join('\n');
 
         Assert.strictEqual(embed.title, en.teamMemberInfo);
-        Assert.ok(values.includes('Alice'));
+        Assert.ok(values.includes('Alice~'));
         Assert.ok(values.includes('https://www.battlemetrics.com/players/111'));
         Assert.ok(values.includes('Ghost'));
+        Assert.strictEqual(embed.description, en.battlemetricsNameMatchedLegend);
+    });
+
+    Test.it('shortens long Battlemetrics server descriptions for Discord', (t) => {
+        const longDescription = `${'A very long server description line. '.repeat(30)}End.`;
+        const bm = fakeBmInstance({ server_rust_description: longDescription });
+        const entry = BattlemetricsServer.createEntry(bm);
+        const instance = { activeServer: SERVER_ID, serverList: { [SERVER_ID]: entry } };
+        const client = fakeClient(instance, { [BM_ID]: bm });
+        Client.client = client;
+        t.after(() => { Client.client = null; });
+
+        const overview = DiscordEmbeds.getUpdateServerInformationEmbed({
+            guildId: GUILD_ID, serverId: SERVER_ID
+        }).toJSON();
+        Assert.ok(overview.description.length <= 301);
+        Assert.ok(overview.description.endsWith('…'));
+    });
+
+    Test.it('marks name-matched players in the Battlemetrics online players message', (t) => {
+        const bm = fakeBmInstance();
+        bm.players['111'].positiveMatch = false;
+        const instance = {
+            activeServer: SERVER_ID,
+            serverList: { [SERVER_ID]: BattlemetricsServer.createEntry(bm) },
+            generalSettings: { displayInformationBattlemetricsAllOnlinePlayers: true },
+        };
+        const client = fakeClient(instance, { [BM_ID]: bm });
+        Client.client = client;
+        t.after(() => { Client.client = null; });
+
+        const embed = DiscordEmbeds.getUpdateBattlemetricsOnlinePlayersInformationEmbed(
+            { guildId: GUILD_ID, serverId: SERVER_ID }, BM_ID).toJSON();
+        const values = embed.fields.map((field) => field.value).join('\n');
+
+        Assert.ok(values.includes('Alice~'));
+        Assert.ok(embed.footer.text.includes(en.battlemetricsNameMatchedLegend));
     });
 
     Test.it('updates only Battlemetrics sections and removes Rust+ only information messages', async (t) => {
