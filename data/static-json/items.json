@@ -629,6 +629,11 @@
         "name": "Medieval Assault Rifle",
         "description": "Medieval themed high damage machine rifle."
     },
+    "474510804": {
+        "shortname": "hazmat.pickaxe",
+        "name": "Hazmat Pickaxe",
+        "description": "A pickaxe made from a recycled hazmat suit, useful for gathering ore from rocks."
+    },
     "476066818": {
         "shortname": "cassette",
         "name": "Cassette - Long",
@@ -667,12 +672,17 @@
     "504109620": {
         "shortname": "sculpture.ice",
         "name": "Ice Sculpture",
-        "description": "A block of ice you can sculpt and light up with electric power."
+        "description": "A block of ice you can sculpt."
     },
     "507284030": {
         "shortname": "cocoknight.armor.pants",
         "name": "Coconut Armor Pants",
         "description": "A shoddy piece of leg armor made from coconut and plants, provides some basic protection from melee and ranged attacks."
+    },
+    "518921775": {
+        "shortname": "hazmat.door.hinged.metal",
+        "name": "Hazmat Sheet Metal Door",
+        "description": "A hazmat medium strength door, vulnerable to explosives. A padded airtight barrier to keep radioactive grubs from getting in."
     },
     "524678627": {
         "shortname": "scraptea.advanced",
@@ -1004,6 +1014,11 @@
         "name": "Paintable Window",
         "description": "A window with paintable glass"
     },
+    "740465448": {
+        "shortname": "rock.sculptable",
+        "name": "Sculptable Rock",
+        "description": "A rock you can carve into whatever you like."
+    },
     "742745918": {
         "shortname": "industrial.splitter",
         "name": "Industrial Splitter",
@@ -1258,6 +1273,11 @@
         "shortname": "electric.rf.receiver",
         "name": "RF Receiver",
         "description": "An RF Receiver"
+    },
+    "890418251": {
+        "shortname": "hat.nutcracker",
+        "name": "Nutcracker Face Mask",
+        "description": "A Nutcracker-themed Metal Face Mask. Its mouth moves when you talk through the mic."
     },
     "890463581": {
         "shortname": "lock.code.cobalt",
@@ -3649,6 +3669,11 @@
         "name": "Frog Boots",
         "description": "Thank you for playing the game through its early access run. Enjoy these boots made from radiation resistant frog rubber."
     },
+    "-319568761": {
+        "shortname": "box.hazmat.large",
+        "name": "Hazmat Large Wood Box",
+        "description": "A padded airtight barrier for storing your valuable items. Stores up to 48 items."
+    },
     "-180129657": {
         "shortname": "box.wooden",
         "name": "Wood Storage Box",
@@ -5493,6 +5518,11 @@
         "shortname": "roadsign.jacket",
         "name": "Road Sign Jacket",
         "description": "A shoddy piece of body armor made from roadsigns."
+    },
+    "-1732699683": {
+        "shortname": "rock.sculptable.ice",
+        "name": "Sculptable Ice Rock",
+        "description": "An ice rock you can carve into whatever you like."
     },
     "-1315992997": {
         "shortname": "rocket.launcher.dragon",
